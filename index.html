@@ -72,7 +72,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px)}
 /* work */
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,52px)}
 .head p{max-width:30em;color:var(--mu)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,36px)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,36px)}
 .card{background:var(--wh);border:1px solid var(--line);border-radius:24px;padding:16px 16px 22px;box-shadow:0 20px 40px -28px rgba(10,26,60,.35);transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-4px);box-shadow:0 28px 50px -26px rgba(10,26,60,.4)}
 .cat-chip{display:inline-block;margin-bottom:14px;font-size:13px;font-weight:700;color:var(--bl);background:var(--ice);border-radius:99px;padding:4px 12px;white-space:nowrap}
@@ -100,7 +100,9 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px)}
 .box .btn:hover{background:var(--nv2)}
 footer{background:var(--nv);color:#9FB0D6;font-size:14px}
 footer .wrap{padding:30px max(5vw,16px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .hero .wrap,.ctc .wrap{grid-template-columns:minmax(0,1fr)}
  .hero .phone{margin:0 auto;max-width:290px}
  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -178,12 +180,22 @@ footer .wrap{padding:30px max(5vw,16px);display:flex;justify-content:space-betwe
 <script>
 {
 const cats=[
- {t:"Pet & home",n:"UGC",items:[
-  {v:"pet-roller",h:"Pet hair roller",d:"Unboxing, one pass on a hairy sofa, a happy owner.",tag:"Concept ad"},
+ {t:"Pet & home",items:[
+  {v:"pet-bed",h:"Covered dog bed",d:"A cozy reveal, the bed set up in a bright room, a happy dog settling in.",tag:"Concept ad"},
+  {v:"pet-roller",h:"Pet hair roller",d:"Unboxing, one pass on a hairy sofa, a happy owner.",tag:"Concept ad",c:2}
+ ]},
+ {t:"Car & gadgets",items:[
+  {v:"car-projector",h:"Car door logo projector",d:"Unboxing in the garage, quick install, the light hitting the ground at night.",tag:"Concept ad"}
+ ]},
+ {t:"Room decor",items:[
+  {v:"hero-lamp",h:"3D hero night lamp",d:"Lights off, the lamp glows red and fills a dark room.",tag:"Concept ad",c:2},
+  {v:"helmet-lamp",h:"Levitating helmet lamp",d:"From a cardboard concept to the finished floating lamp, a fan gift reveal.",tag:"Concept ad"}
+ ]},
+ {t:"Home & garden",items:[
   {v:"washer",h:"Cordless pressure washer",d:"Unboxing, a satisfying before and after clean, a family moment.",tag:"Concept ad",c:2}
  ]},
- {t:"Sport & footwear",n:"Problem → solution",items:[
-  {v:"spikes",h:"Sprint track spikes",d:"A worn-out pair, the new spikes in hand, a stress test on the track.",tag:"Spec ad",c:2}
+ {t:"Sport & footwear",items:[
+  {v:"spikes",h:"Sprint track spikes",d:"A worn-out pair, the new spikes in hand, a stress test on the track.",tag:"Spec ad"}
  ]}
 ];
 document.getElementById('cats').innerHTML=`<div class="grid">${cats.flatMap(c=>c.items.map(i=>`<div class="card"><span class="cat-chip">${c.t}</span><div class="phone${i.c===2?' c2':''}"><video src="media/${i.v}.mp4" poster="media/${i.v}.jpg" playsinline preload="none"></video><button class="play" aria-label="Play ${i.h}"></button></div><h4>${i.h}</h4><p>${i.d}</p><span class="tag${i.own?' own':''}">${i.tag}</span></div>`)).join('')}</div>`;

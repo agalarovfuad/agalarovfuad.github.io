@@ -1,2 +1,4 @@
+build/
 make_assets.sh
+make_showreel.py
 .DS_Store
