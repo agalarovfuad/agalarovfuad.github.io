@@ -70,7 +70,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px)}
 .cat:first-of-type{margin-top:0}
 .cat h3{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:26px}
 .cat h3 i{font-style:normal;font-size:14px;font-weight:800;background:var(--ye);border:2px solid var(--bk);border-radius:99px;padding:3px 12px;letter-spacing:0}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
 .cat-chip{display:inline-block;margin-bottom:12px;font-size:13px;font-weight:800;background:var(--ye);border:2px solid var(--bk);border-radius:99px;padding:2px 10px;white-space:nowrap}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card .phone{box-shadow:8px 8px 0 var(--or)}
@@ -157,7 +157,7 @@ footer .wrap{padding:28px max(5vw,16px);display:flex;justify-content:space-betwe
  </div>
  <div class="phone" id="reel">
   <video src="media/showreel.mp4" poster="media/showreel.jpg" playsinline preload="metadata"></video>
-  <button class="play" aria-label="Play the 45 second showreel"></button>
+  <button class="play" aria-label="Play the showreel"></button>
  </div>
 </div></header>
 
@@ -201,10 +201,6 @@ const cats=[
  ]},
  {t:"Sport & footwear",n:"Problem → solution",items:[
   {v:"spikes",h:"Sprint track spikes",d:"A worn-out pair, the new spikes in hand, a stress test on the track.",tag:"Spec ad",c:2}
- ]},
- {t:"Seasonal",n:"Reels",items:[
-  {v:"halloween-1",h:"Halloween projector lamp",d:"Hook caption, reveal and a room that turns into a light show.",tag:"My own store",own:1},
-  {v:"halloween-2",h:"Halloween projector, cut 2",d:"Ran on my own store in the weeks before Halloween and brought in strong sales.",tag:"My own store",own:1,c:2}
  ]}
 ];
 document.getElementById('cats').innerHTML=`<div class="grid">${cats.flatMap(c=>c.items.map(i=>`<div class="card"><span class="cat-chip">${c.t}</span><div class="phone${i.c===2?' c2':''}"><video src="media/${i.v}.mp4" poster="media/${i.v}.jpg" playsinline preload="none"></video><button class="play" aria-label="Play ${i.h}"></button></div><h4>${i.h}</h4><p>${i.d}</p><span class="tag${i.own?' own':''}">${i.tag}</span></div>`)).join('')}</div>`;
