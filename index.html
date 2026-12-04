@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuad Agalarov · AI Video Ads</title>
+<meta name="description" content="Short AI-made UGC-style video ads for e-commerce brands. 10 to 15 second vertical ads for TikTok, Reels and Meta, made from your product photos.">
+<meta property="og:title" content="Fuad Agalarov · AI Video Ads">
+<meta property="og:description" content="Short AI-made UGC-style video ads for e-commerce brands, made from your product photos.">
+<meta property="og:image" content="media/showreel.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a small studio's site that sells ads, loud like its own posters
+   IDEA the bold ad poster: flat colour fields, huge black type, phones as the product
+   PICTURE the showreel playing in a phone in the hero, then every ad in its own phone
+   COLOUR orange #FF4F1F hero, white work wall, yellow #FFD60A posters band, black process, cobalt #2B4BFF call to action
+   TYPE Inter Tight 900 display + Inter Tight 500/600 text
+   LAYOUT laptop: title and facts left, phone right; phone: title, phone, facts, buttons */
+:root{--or:#FF4F1F;--ye:#FFD60A;--co:#2B4BFF;--bk:#0F0F0F;--wh:#fff;--gr:#f3f1ec;--mu:#5b5b5b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--wh);color:var(--bk);font:500 17px/1.55 'Inter Tight',system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+h1,h2,h3{font-weight:900;letter-spacing:-.03em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(48px,7.4vw,96px)}
+h2{font-size:clamp(34px,4.6vw,56px)}
+h3{font-size:22px;letter-spacing:-.01em}
+p{margin:0}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:34em}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--bk);color:var(--wh)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px)}
+.logo{font-weight:900;font-size:20px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.logo span{color:var(--or)}
+.nl{display:flex;gap:22px;font-weight:600;font-size:15px}
+.nl a{text-decoration:none;opacity:.85}
+.nl a:hover{opacity:1;color:var(--ye)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;font-weight:800;font-size:17px;text-decoration:none;border:3px solid var(--bk);background:var(--bk);color:var(--wh);box-shadow:6px 6px 0 var(--co);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--co)}
+.btn:focus-visible{outline:3px solid var(--ye);outline-offset:3px}
+.btn.alt{background:transparent;color:var(--bk);box-shadow:none}
+.btn.sm{min-height:40px;padding:0 16px;font-size:15px;box-shadow:4px 4px 0 var(--or);border-color:var(--wh);background:var(--wh);color:var(--bk)}
+/* hero */
+.hero{background:var(--or)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1 span{display:inline-block;background:var(--bk);color:var(--ye);padding:0 .14em;transform:rotate(-1.5deg)}
+.hero .lead{margin-top:24px;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:34px 0}
+.fact{background:var(--wh);border:3px solid var(--bk);border-radius:12px;padding:12px 14px}
+.fact b{display:block;font-weight:900;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;white-space:nowrap}
+.fact small{font-size:14px;font-weight:600;color:#333}
+.cta{display:flex;gap:16px;flex-wrap:wrap}
+/* phone */
+.phone{position:relative;background:var(--bk);border-radius:34px;padding:10px;box-shadow:12px 12px 0 var(--bk)}
+.phone video,.phone img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:26px;background:#222}
+.hero .phone{max-width:340px;margin-left:auto;transform:rotate(2deg)}
+.play{position:absolute;inset:10px;border:0;border-radius:26px;background:transparent;cursor:pointer;display:grid;place-items:center}
+.play::after{content:"";width:72px;height:72px;border-radius:50%;background:var(--ye) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%230F0F0F'/%3E%3C/svg%3E") center/34px no-repeat;border:3px solid var(--bk);box-shadow:4px 4px 0 var(--bk)}
+.play.on::after{display:none}
+.play:focus-visible{outline:3px solid var(--co);outline-offset:-6px}
+/* work */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.head p{max-width:30em;color:var(--mu)}
+.cat{margin-top:clamp(36px,5vw,64px)}
+.cat:first-of-type{margin-top:0}
+.cat h3{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:26px}
+.cat h3 i{font-style:normal;font-size:14px;font-weight:800;background:var(--ye);border:2px solid var(--bk);border-radius:99px;padding:3px 12px;letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
+.cat-chip{display:inline-block;margin-bottom:12px;font-size:13px;font-weight:800;background:var(--ye);border:2px solid var(--bk);border-radius:99px;padding:2px 10px;white-space:nowrap}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card .phone{box-shadow:8px 8px 0 var(--or)}
+.card .phone.c2{box-shadow:8px 8px 0 var(--co)}
+.card h4{margin:18px 0 4px;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.card p{font-size:15px;color:var(--mu)}
+.tag{display:inline-block;margin-top:10px;font-size:13px;font-weight:800;border:2px solid var(--bk);border-radius:6px;padding:2px 8px}
+.tag.own{background:var(--or);color:var(--wh);border-color:var(--or)}
+/* posters */
+.posters{background:var(--ye)}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.pgrid img{width:100%;aspect-ratio:4/5;object-fit:cover;border:3px solid var(--bk);border-radius:10px;box-shadow:6px 6px 0 var(--bk)}
+.posters .head p{color:#3a3300}
+/* process */
+.proc{background:var(--bk);color:var(--wh)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.step{border-top:6px solid var(--or);padding-top:20px}
+.step:nth-child(2){border-color:var(--ye)}
+.step:nth-child(3){border-color:var(--co)}
+.step b{display:block;font-weight:900;font-size:56px;line-height:1;margin-bottom:12px;color:var(--wh)}
+.step h3{margin-bottom:8px}
+.step p{color:#cfcfcf;font-size:16px}
+.proc .head p{color:#bdbdbd}
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);align-items:stretch}
+.pack{border:3px solid var(--bk);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px;background:var(--wh)}
+.pack.hot{background:var(--bk);color:var(--wh);box-shadow:10px 10px 0 var(--or)}
+.pack .pr{font-weight:900;font-size:52px;letter-spacing:-.03em;line-height:1}
+.pack ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:16px}
+.pack li{padding-left:22px;position:relative}
+.pack li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--or);border-radius:2px}
+.pack.hot li::before{background:var(--ye)}
+.pack .lab{font-weight:800;font-size:14px;color:var(--mu)}
+.pack.hot .lab{color:var(--ye)}
+.note{margin-top:24px;font-size:16px;color:var(--mu)}
+/* contact */
+.ctc{background:var(--co);color:var(--wh)}
+.ctc .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ctc .lead{margin-top:20px;color:#e3e7ff}
+.box{background:var(--wh);color:var(--bk);border:3px solid var(--bk);border-radius:16px;padding:26px;box-shadow:10px 10px 0 var(--bk);display:grid;gap:12px}
+.box b{font-weight:900;font-size:26px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.box .btn{box-shadow:5px 5px 0 var(--or)}
+footer{background:var(--bk);color:#bdbdbd;font-size:14px}
+footer .wrap{padding:28px max(5vw,16px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){
+ .hero .wrap,.ctc .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero .phone{margin:0 auto;max-width:300px;transform:none}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps,.pk{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:820px){.nl{display:none}}
+@media(max-width:600px){
+ .hero .phone{order:2}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .card h4{font-size:16px}
+ .card p{font-size:14px}
+ .phone{border-radius:24px;padding:6px}
+ .phone video,.phone img{border-radius:19px}
+ .play{inset:6px}
+ .play::after{width:54px;height:54px;background-size:26px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.hero .phone{transition:none;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="#top">Fuad Agalarov<span>.</span></a>
+ <div class="nl"><a href="#work">Work</a><a href="#posters">Static ads</a><a href="#process">Process</a></div>
+ <a class="btn sm" href="#contact">Free test video</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+ <div>
+  <h1>AI video ads <span>that sell.</span></h1>
+  <p class="lead">Short UGC-style ads for e-commerce brands, made from your product photos. Unboxing, the product in use, a real reaction. No shoot, no shipping.</p>
+  <div class="facts">
+   <div class="fact"><b>10–15 s</b><small>vertical ads</small></div>
+   <div class="fact"><b>3 hooks</b><small>per concept</small></div>
+   <div class="fact"><b>3 days</b><small>delivery</small></div>
+   <div class="fact"><b>Free</b><small>test video</small></div>
+  </div>
+  <div class="cta"><a class="btn" href="#work">See the ads</a><a class="btn alt" href="#contact">Get a free test video</a></div>
+ </div>
+ <div class="phone" id="reel">
+  <video src="media/showreel.mp4" poster="media/showreel.jpg" playsinline preload="metadata"></video>
+  <button class="play" aria-label="Play the 45 second showreel"></button>
+ </div>
+</div></header>
+
+<section class="band" id="work"><div class="wrap">
+ <div class="head"><h2>The work</h2><p>Every ad below was made with AI from product photos. Tap any phone to play it with sound.</p></div>
+ <div id="cats"></div>
+</div></section>
+
+<section class="band posters" id="posters"><div class="wrap">
+ <div class="head"><h2>Static ads too</h2><p>Scroll-stopping posters and banners for Meta and Instagram, sized 4:5 and ready to run next to your video ads.</p></div>
+ <div class="pgrid">
+  <img src="media/p1-blender.jpg" alt="Poster ad for a portable blender: Blend anywhere, now $39" loading="lazy">
+  <img src="media/p2-mirror.jpg" alt="Poster ad for an LED vanity mirror: Your best light, 25% off" loading="lazy">
+  <img src="media/p3-projector.jpg" alt="Poster ad for a mini projector: Movie night anywhere, $89" loading="lazy">
+  <img src="media/p4-pet-glove.jpg" alt="Poster ad for a pet grooming glove: No more fur, $19" loading="lazy">
+ </div>
+</div></section>
+
+<section class="band proc" id="process"><div class="wrap">
+ <div class="head"><h2>How it works</h2><p>You send a link and a few photos. I handle the script, the video and the edit.</p></div>
+ <div class="steps">
+  <div class="step"><b>1</b><h3>Send your product</h3><p>A product link and 2 to 3 clear photos. Tell me the platform and the offer you're running.</p></div>
+  <div class="step"><b>2</b><h3>I write and make it</h3><p>Hook, script and scenes, generated and edited with captions and royalty-free music. Three hook versions per concept.</p></div>
+  <div class="step"><b>3</b><h3>You test and scale</h3><p>Delivered as ready-to-run 9:16 files in 3 days, with full usage rights for paid ads. Revisions included.</p></div>
+ </div>
+</div></section>
+
+<section class="band ctc" id="contact"><div class="wrap">
+ <div>
+  <h2>See it on your own product first.</h2>
+  <p class="lead">Send me your product and I'll make a free 8 to 10 second test video. If you like it, we go from there.</p>
+ </div>
+ <div class="box">
+  <span>Find me on Fiverr</span>
+  <b>fuadagalarov</b>
+  <a class="btn" href="https://www.fiverr.com/fuadagalarov" target="_blank" rel="noopener">Open my Fiverr profile</a>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <span>© 2026 Fuad Agalarov · AI video ads for e-commerce brands</span>
+ <span>All videos and images on this page were made with AI. Concept and spec ads are not client work.</span>
+</div></footer>
+
+<script>
+{
+const cats=[
+ {t:"Pet & home",n:"UGC",items:[
+  {v:"pet-roller",h:"Pet hair roller",d:"Unboxing, one pass on a hairy sofa, a happy owner.",tag:"Concept ad"},
+  {v:"washer",h:"Cordless pressure washer",d:"Unboxing, a satisfying before and after clean, a family moment.",tag:"Concept ad",c:2}
+ ]},
+ {t:"Sport & footwear",n:"Problem → solution",items:[
+  {v:"spikes",h:"Sprint track spikes",d:"A worn-out pair, the new spikes in hand, a stress test on the track.",tag:"Spec ad",c:2}
+ ]},
+ {t:"Seasonal",n:"Reels",items:[
+  {v:"halloween-1",h:"Halloween projector lamp",d:"Hook caption, reveal and a room that turns into a light show.",tag:"My own store",own:1},
+  {v:"halloween-2",h:"Halloween projector, cut 2",d:"Ran on my own store in the weeks before Halloween and brought in strong sales.",tag:"My own store",own:1,c:2}
+ ]}
+];
+document.getElementById('cats').innerHTML=`<div class="grid">${cats.flatMap(c=>c.items.map(i=>`<div class="card"><span class="cat-chip">${c.t}</span><div class="phone${i.c===2?' c2':''}"><video src="media/${i.v}.mp4" poster="media/${i.v}.jpg" playsinline preload="none"></video><button class="play" aria-label="Play ${i.h}"></button></div><h4>${i.h}</h4><p>${i.d}</p><span class="tag${i.own?' own':''}">${i.tag}</span></div>`)).join('')}</div>`;
+const vids=[...document.querySelectorAll('.phone video')];
+document.querySelectorAll('.phone').forEach(ph=>{
+ const v=ph.querySelector('video'),b=ph.querySelector('.play');
+ const show=()=>b.classList.toggle('on',!v.paused);
+ b.addEventListener('click',()=>{
+  if(v.paused){vids.forEach(o=>{if(o!==v)o.pause()});v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}else v.pause();
+ });
+ v.addEventListener('play',show);v.addEventListener('pause',show);v.addEventListener('ended',()=>{v.currentTime=0;show()});
+});
+}
+</script>
+</body>
+</html>
