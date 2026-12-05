@@ -234,22 +234,17 @@ h1 em,h2 em{font-style:normal;font-weight:180;letter-spacing:-.04em}
 .night .refl{opacity:.13}
 .shell.dk{background:rgba(255,255,255,.03);box-shadow:0 0 0 1px rgba(255,255,255,.07)}
 
-/* spec film (16:9) */
-.spec{row-gap:36px;margin-bottom:clamp(110px,12vw,190px);align-items:end}
-.sphead{grid-column:1/span 4;display:grid;gap:4px;border-top:1px solid var(--ink);padding-top:14px;align-content:start}
-.sphead h3{font-size:clamp(28px,2.6vw,40px);font-weight:600;letter-spacing:-.04em;line-height:1.05;margin:10px 0 6px}
-.sphead h3 em{font-style:normal;color:#8C8E93}
-.sphead p{font-size:15px;line-height:1.6;color:var(--stone);margin-top:10px;max-width:30em}
-.sphead .tag{margin:4px 0}
-.sphead .note{font-size:13px;line-height:1.5;color:var(--stone);margin-top:14px;max-width:32em}
-.spec .shell{grid-column:5/span 8}
-.stage.wide{padding:clamp(28px,3vw,44px);align-content:center}
+/* hero: wide 16:9 screen on the stage */
 .phone.screen{width:100%;border-radius:22px;padding:7px}
 .phone.screen::before{display:none}
 .phone.screen video{aspect-ratio:16/9;border-radius:16px}
 .phone.screen .play{inset:7px;border-radius:16px}
-@media(max-width:1180px){.sphead{grid-column:1/-1}.spec .shell{grid-column:1/-1}}
-@media(max-width:640px){.stage.wide{padding:12px}.phone.screen{border-radius:16px;padding:5px}.phone.screen video,.phone.screen .play{border-radius:12px}.phone.screen .play{inset:5px}}
+.hspot .device.wide{width:100%;max-width:640px}
+.device.wide .refl{height:70px}
+.device.wide .rf{padding:7px;border-radius:22px}
+.device.wide .refl img{aspect-ratio:16/9;border-radius:16px}
+.hspot .mlabel{width:100%;max-width:640px}
+@media(max-width:640px){.phone.screen{border-radius:16px;padding:5px}.phone.screen video,.phone.screen .play{border-radius:12px}.phone.screen .play{inset:5px}.device.wide .refl{height:40px}}
 
 /* numerals */
 .num{display:block;overflow:hidden;font:100 clamp(72px,6.4vw,104px)/.8 var(--f);letter-spacing:-.06em;color:var(--ink);margin:0 0 16px -.05em;padding-bottom:.04em;user-select:none;font-variant-numeric:tabular-nums}
@@ -482,11 +477,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
  </div>
  <figure class="hspot" id="hspot">
   <span class="beam" aria-hidden="true"></span><span class="haze" aria-hidden="true"></span><span class="dust" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span>
-  <div class="device">
-   <a class="phone" id="reel" href="#work" aria-label="See the ads" data-i18n-aria="reel.go"><span class="slides" id="slides"></span></a>
-   <div class="refl" aria-hidden="true"><div class="rf"><img id="reflimg" src="media/poster-pet-bed.jpg" alt=""></div></div>
+  <div class="device wide">
+   <div class="phone screen" id="reel"><video src="media/kingsloot-spec.mp4" poster="media/poster-kingsloot-spec.jpg" playsinline preload="metadata"></video><button class="play" aria-label="Play Kings Loot spec film" data-i18n-aria="play" data-i18n-item="spec.t"><span class="pb" aria-hidden="true"></span><i class="ring"></i></button></div>
+   <div class="refl" aria-hidden="true"><div class="rf"><img id="reflimg" src="media/poster-kingsloot-spec.jpg" alt=""></div></div>
   </div>
-  <figcaption class="mlabel"><b data-i18n="reel.cap">5 ads, made with AI</b><span class="cap" data-i18n="reel.tap">Tap to see the work</span></figcaption>
+  <figcaption class="mlabel"><b data-i18n="spec.t">Kings Loot spec film</b><span class="cap" data-i18n="hero.spec">Spec ad, not commissioned by Kings Loot</span></figcaption>
  </figure>
 </div></section>
 
@@ -496,17 +491,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
    <div class="wt rv"><h2 data-i18n="work.h">The <em>work</em></h2><p data-i18n="work.p">Every ad below was made with AI from product photos. Tap any phone to play it with sound.</p></div>
    <ol class="index rv" id="index" aria-label="Work"></ol>
   </div>
-  <article class="spec g rv" id="spec">
-   <div class="sphead">
-    <span class="tag spec" data-i18n="tag.spec">Spec ad</span>
-    <h3 data-i18n="spec.h">Kings Loot, <em>a spec film</em></h3>
-    <span class="cap" data-i18n="spec.cat">Bags &amp; leather goods</span>
-    <span class="cap" data-i18n="spec.fmt">16:9 brand film, 13 s</span>
-    <p data-i18n="spec.d">A man in motion with the Dayaway Duffle and the Day Bag, ending in a quiet showroom on the real Kings Loot logo.</p>
-    <p class="note" data-i18n="spec.n">Unsolicited spec piece, made to show what I would do for the brand. Not commissioned or endorsed by Kings Loot. Name and logo belong to their owner.</p>
-   </div>
-   <div class="shell"><div class="stage wide"><div class="phone screen"><video src="media/kingsloot-spec.mp4" poster="media/poster-kingsloot-spec.jpg" playsinline preload="none"></video><button class="play" aria-label="Play Kings Loot, a spec film" data-i18n-aria="play" data-i18n-item="spec.t"><span class="pb" aria-hidden="true"></span><i class="ring"></i></button></div></div></div>
-  </article>
   <div class="duo g" id="duo"></div>
  </div>
  <div class="room" data-tone="dark"><div class="wrap">
@@ -570,7 +554,7 @@ en:{
 "helmet-lamp.h":"Levitating helmet lamp","helmet-lamp.d":"From a cardboard concept to the finished floating lamp, a fan gift reveal.",
 "washer.h":"Cordless pressure washer","washer.d":"Unboxing, a satisfying before and after clean, a family moment.",
 "spikes.h":"Sprint track spikes","spikes.d":"A worn-out pair, the new spikes in hand, a stress test on the track.",
-"spec.h":"Kings Loot, <em>a spec film</em>","spec.t":"Kings Loot spec film","spec.cat":"Bags &amp; leather goods","spec.fmt":"16:9 brand film, 13 s",
+"hero.spec":"Spec ad, not commissioned by Kings Loot","spec.h":"Kings Loot, <em>a spec film</em>","spec.t":"Kings Loot spec film","spec.cat":"Bags &amp; leather goods","spec.fmt":"16:9 brand film, 13 s",
 "spec.d":"A man in motion with the Dayaway Duffle and the Day Bag, ending in a quiet showroom on the real Kings Loot logo.",
 "spec.n":"Unsolicited spec piece, made to show what I would do for the brand. Not commissioned or endorsed by Kings Loot. Name and logo belong to their owner.",
 "tag.concept":"Concept ad","tag.spec":"Spec ad",
@@ -606,7 +590,7 @@ az:{
 "helmet-lamp.h":"Havada üzən dəbilqə lampası","helmet-lamp.d":"Karton eskizdən hazır havada üzən lampaya qədər: fanat üçün hədiyyə təqdimatı.",
 "washer.h":"Simsiz yüksək təzyiqli yuyucu","washer.d":"Qutu açılışı, göz oxşayan \"əvvəl və sonra\" təmizliyi, ailə anı.",
 "spikes.h":"Sprint üçün mıxlı ayaqqabı","spikes.d":"Köhnəlmiş cüt, əldə yeni mıxlı ayaqqabılar, trekdə dözümlülük testi.",
-"spec.h":"Kings Loot, <em>spec film</em>","spec.t":"Kings Loot spec film","spec.cat":"Çantalar və dəri məmulatları","spec.fmt":"16:9 brend filmi, 13 san",
+"hero.spec":"Spec reklam, Kings Loot sifarişi deyil","spec.h":"Kings Loot, <em>spec film</em>","spec.t":"Kings Loot spec film","spec.cat":"Çantalar və dəri məmulatları","spec.fmt":"16:9 brend filmi, 13 san",
 "spec.d":"Dayaway Duffle və Day Bag ilə hərəkətdə olan kişi, sonda sakit şou-otaqda Kings Loot-un əsl loqosu.",
 "spec.n":"Sifarişsiz spec iş: brend üçün nə edə biləcəyimi göstərmək üçün hazırlanıb. Kings Loot tərəfindən sifariş və ya təsdiq edilməyib. Ad və loqo sahibinə məxsusdur.",
 "tag.concept":"Konsept reklam","tag.spec":"Spec reklam",
@@ -642,7 +626,7 @@ ru:{
 "helmet-lamp.h":"Парящая лампа-шлем","helmet-lamp.d":"От картонного макета до готовой парящей лампы: подарок для фаната.",
 "washer.h":"Беспроводная мойка высокого давления","washer.d":"Распаковка, приятная чистка «до и после», семейный момент.",
 "spikes.h":"Беговые шиповки для спринта","spikes.d":"Изношенная пара, новые шиповки в руках, стресс-тест на дорожке.",
-"spec.h":"Kings Loot, <em>спек-фильм</em>","spec.t":"Спек-фильм Kings Loot","spec.cat":"Сумки и кожгалантерея","spec.fmt":"Бренд-фильм 16:9, 13 с",
+"hero.spec":"Спек-ролик, не заказ Kings Loot","spec.h":"Kings Loot, <em>спек-фильм</em>","spec.t":"Спек-фильм Kings Loot","spec.cat":"Сумки и кожгалантерея","spec.fmt":"Бренд-фильм 16:9, 13 с",
 "spec.d":"Мужчина в движении с Dayaway Duffle и Day Bag, в финале тихий шоурум и настоящий логотип Kings Loot.",
 "spec.n":"Инициативная спек-работа, чтобы показать, что я могу сделать для бренда. Не заказана и не одобрена Kings Loot. Название и логотип принадлежат владельцу.",
 "tag.concept":"Концепт-ролик","tag.spec":"Спек-ролик",
@@ -678,7 +662,7 @@ tr:{
 "helmet-lamp.h":"Havada süzülen kask lambası","helmet-lamp.d":"Karton bir taslaktan bitmiş süzülen lambaya: bir hayran hediyesi tanıtımı.",
 "washer.h":"Kablosuz basınçlı yıkama makinesi","washer.d":"Kutu açılışı, içinizi rahatlatan bir öncesi ve sonrası temizlik, bir aile anı.",
 "spikes.h":"Sprint çivili koşu ayakkabısı","spikes.d":"Eskimiş bir çift, elde yeni çiviler, pistte bir dayanıklılık testi.",
-"spec.h":"Kings Loot, <em>bir spec film</em>","spec.t":"Kings Loot spec film","spec.cat":"Çanta ve deri ürünler","spec.fmt":"16:9 marka filmi, 13 sn",
+"hero.spec":"Spec reklam, Kings Loot siparişi değil","spec.h":"Kings Loot, <em>bir spec film</em>","spec.t":"Kings Loot spec film","spec.cat":"Çanta ve deri ürünler","spec.fmt":"16:9 marka filmi, 13 sn",
 "spec.d":"Dayaway Duffle ve Day Bag ile hareket halindeki bir adam, sonunda sakin bir showroomda gerçek Kings Loot logosu.",
 "spec.n":"Siparişsiz bir spec çalışma; marka için neler yapabileceğimi göstermek için hazırlandı. Kings Loot tarafından sipariş edilmedi veya onaylanmadı. İsim ve logo sahibine aittir.",
 "tag.concept":"Konsept reklam","tag.spec":"Spec reklam",
@@ -752,10 +736,6 @@ document.querySelectorAll('.phone').forEach(ph=>{
 
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* hero: the posters take turns on the stage phone */
-{const sl=$('slides'),ri=$('reflimg');sl.innerHTML=WORK.map((w,i)=>`<img src="media/poster-${w.v}.jpg" alt=""${i?' loading="lazy"':''}${i?'':' class="on"'}>`).join('');
- const im=[...sl.children];let k=0;
- if(!RM)setInterval(()=>{if(document.hidden)return;im[k].classList.remove('on');k=(k+1)%im.length;im[k].classList.add('on');ri.src=im[k].src},3200);}
 const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 
 /* lights up on scroll */
