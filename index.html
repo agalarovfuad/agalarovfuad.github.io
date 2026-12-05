@@ -761,13 +761,17 @@ if(FINE&&!RM){
 }
 /* visit log: one row per visit, video play and contact click, into Supabase (insert-only table) */
 const SB_URL='https://mnzvpswjeldihozzokpm.supabase.co',SB_KEY='sb_publishable_nR2o5i1oDP6xyXrQ2wKc6w_mIppUemk';
+// Ziyarətçinin şəhəri/ölkəsi (IP saxlanmır), sessiyada bir dəfə soruşulur
+const geo=(()=>{try{const c=sessionStorage.getItem('geo');if(c)return Promise.resolve(JSON.parse(c))}catch(e){}
+ return Promise.race([fetch('https://get.geojs.io/v1/ip/geo.json').then(r=>r.json()).then(d=>{const g={city:d.city||null,region:d.region||null,country:d.country||null,org:d.organization_name||null};
+  try{sessionStorage.setItem('geo',JSON.stringify(g))}catch(e){}return g}),new Promise(r=>setTimeout(()=>r({}),2500))]).catch(()=>({}))})();
 const track=(event,extra={})=>{
  if(!SB_URL||!SB_KEY||/^(localhost|127\.)/.test(location.hostname))return;
  const q=new URLSearchParams(location.search),ua=navigator.userAgent;
  const row={event,ref:q.get('ref')||q.get('utm_source')||null,path:location.pathname,referrer:document.referrer||null,
   lang:document.documentElement.lang,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||null,
   device:/Mobi|Android|iPhone|iPad/.test(ua)?'mobile':'desktop',screen:screen.width+'x'+screen.height,...extra};
- fetch(SB_URL+'/rest/v1/site_events',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)}).catch(()=>{});
+ geo.then(g=>fetch(SB_URL+'/rest/v1/site_events',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({...row,...g})})).catch(()=>{});
 };
 track('visit');
 document.querySelectorAll('.phone video').forEach(v=>v.addEventListener('play',()=>{if(!v.dataset.logged){v.dataset.logged=1;track('play',{video:v.src.split('/').pop().replace('.mp4','')})}}));
