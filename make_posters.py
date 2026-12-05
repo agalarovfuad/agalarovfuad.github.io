@@ -10,7 +10,7 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 W, H = 720, 1280
 # (video, kadrın faizi, tünd?)
 ADS = [("pet-bed", .75, False), ("pet-roller", .50, False), ("car-projector", .75, True),
-       ("hero-lamp", .25, True), ("helmet-lamp", .75, False), ("washer", .75, False)]
+       ("hero-lamp", .25, True), ("washer", .75, False)]
 
 def dur(v):
     return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(M / f"{v}.mp4")],

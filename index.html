@@ -272,6 +272,7 @@ h1 em,h2 em{font-style:normal;font-weight:180;letter-spacing:-.04em}
 .pair{row-gap:72px;margin-bottom:clamp(110px,12vw,190px);align-items:start}
 .pair .piece:nth-child(1){grid-column:1/span 6}
 .pair .piece:nth-child(2){grid-column:7/span 6;margin-top:clamp(60px,8vw,120px)}
+.pair .piece:only-child{grid-column:4/span 6}
 .pair .stage{min-height:clamp(560px,50vw,700px)}
 .pair .lbl{margin-top:28px}
 .pair .label{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px}
@@ -468,7 +469,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
    <a class="phone" id="reel" href="#work" aria-label="See the ads" data-i18n-aria="reel.go"><span class="slides" id="slides"></span></a>
    <div class="refl" aria-hidden="true"><div class="rf"><img id="reflimg" src="media/poster-pet-bed.jpg" alt=""></div></div>
   </div>
-  <figcaption class="mlabel"><b data-i18n="reel.cap">6 ads, made with AI</b><span class="cap" data-i18n="reel.tap">Tap to see the work</span></figcaption>
+  <figcaption class="mlabel"><b data-i18n="reel.cap">5 ads, made with AI</b><span class="cap" data-i18n="reel.tap">Tap to see the work</span></figcaption>
  </figure>
 </div></section>
 
@@ -529,7 +530,7 @@ en:{
 "hero.lead":"Short UGC-style ads for e-commerce brands, made from your product photos. Unboxing, the product in use, a real reaction. No shoot, no shipping.",
 "f1b":"10–15 s","f1s":"vertical ads","f2b":"3 hooks","f2s":"per concept","f3b":"3 days","f3s":"delivery","f4b":"Free","f4s":"test video",
 "hero.cta1":"See the ads","hero.cta2":"Get a free test video",
-"reel.cap":"6 ads, made with AI","reel.tap":"Tap to see the work","reel.go":"See the ads",
+"reel.cap":"5 ads, made with AI","reel.tap":"Tap to see the work","reel.go":"See the ads",
 "work.h":"The <em>work</em>",
 "work.p":"Every ad below was made with AI from product photos. Tap any phone to play it with sound.",
 "fmt":"9:16 vertical video",
@@ -562,7 +563,7 @@ az:{
 "hero.lead":"E-ticarət brendləri üçün məhsul fotolarınızdan hazırlanan qısa UGC üslublu reklamlar. Qutu açılışı, məhsul istifadədə, səmimi reaksiya. Çəkiliş yox, göndərmə yox.",
 "f1b":"10–15 san","f1s":"şaquli reklam","f2b":"3 hook","f2s":"hər konsept üçün","f3b":"3 gün","f3s":"təhvil","f4b":"Pulsuz","f4s":"test video",
 "hero.cta1":"Reklamlara bax","hero.cta2":"Pulsuz test video al",
-"reel.cap":"6 reklam, AI ilə hazırlanıb","reel.tap":"İşlərə baxmaq üçün toxunun","reel.go":"Reklamlara bax",
+"reel.cap":"5 reklam, AI ilə hazırlanıb","reel.tap":"İşlərə baxmaq üçün toxunun","reel.go":"Reklamlara bax",
 "work.h":"Gördüyüm <em>işlər</em>",
 "work.p":"Aşağıdakı hər reklam məhsul fotolarından AI ilə hazırlanıb. Səslə izləmək üçün istənilən telefona toxunun.",
 "fmt":"9:16 şaquli video",
@@ -595,7 +596,7 @@ ru:{
 "hero.lead":"Короткие UGC-ролики для e-commerce брендов по фото вашего товара. Распаковка, товар в деле, живая реакция. Без съёмок и без отправки образцов.",
 "f1b":"10–15 с","f1s":"вертикальные ролики","f2b":"3 хука","f2s":"на концепцию","f3b":"3 дня","f3s":"срок сдачи","f4b":"Бесплатно","f4s":"тест-видео",
 "hero.cta1":"Смотреть ролики","hero.cta2":"Получить тест-видео",
-"reel.cap":"6 роликов, сделано с AI","reel.tap":"Нажмите, чтобы смотреть работы","reel.go":"Смотреть ролики",
+"reel.cap":"5 роликов, сделано с AI","reel.tap":"Нажмите, чтобы смотреть работы","reel.go":"Смотреть ролики",
 "work.h":"Мои <em>работы</em>",
 "work.p":"Каждый ролик ниже создан с помощью AI по фото товара. Нажмите на любой телефон, чтобы посмотреть со звуком.",
 "fmt":"Вертикальное видео 9:16",
@@ -628,7 +629,7 @@ tr:{
 "hero.lead":"E-ticaret markaları için ürün fotoğraflarınızdan üretilen kısa UGC tarzı reklamlar. Kutu açılışı, ürün kullanımda, gerçek bir tepki. Çekim yok, kargo yok.",
 "f1b":"10–15 sn","f1s":"dikey reklam","f2b":"3 hook","f2s":"konsept başına","f3b":"3 gün","f3s":"teslim","f4b":"Ücretsiz","f4s":"test videosu",
 "hero.cta1":"Reklamları izle","hero.cta2":"Ücretsiz test videosu al",
-"reel.cap":"6 reklam, AI ile üretildi","reel.tap":"İşleri görmek için dokunun","reel.go":"Reklamları izle",
+"reel.cap":"5 reklam, AI ile üretildi","reel.tap":"İşleri görmek için dokunun","reel.go":"Reklamları izle",
 "work.h":"Yaptığım <em>işler</em>",
 "work.p":"Aşağıdaki her reklam, ürün fotoğraflarından AI ile üretildi. Sesli izlemek için herhangi bir telefona dokunun.",
 "fmt":"9:16 dikey video",
@@ -659,7 +660,6 @@ const WORK=[
  {v:"pet-roller",cat:"pet",tag:"concept"},
  {v:"car-projector",cat:"car",tag:"concept"},
  {v:"hero-lamp",cat:"decor",tag:"concept"},
- {v:"helmet-lamp",cat:"decor",tag:"concept"},
  {v:"washer",cat:"garden",tag:"concept"}
 ];
 const EN=I18N.en,pad=n=>String(n).padStart(2,'0');
@@ -712,7 +712,7 @@ document.querySelectorAll('.phone').forEach(ph=>{
 
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* hero: the six posters take turns on the stage phone */
+/* hero: the posters take turns on the stage phone */
 {const sl=$('slides'),ri=$('reflimg');sl.innerHTML=WORK.map((w,i)=>`<img src="media/poster-${w.v}.jpg" alt=""${i?' loading="lazy"':''}${i?'':' class="on"'}>`).join('');
  const im=[...sl.children];let k=0;
  if(!RM)setInterval(()=>{if(document.hidden)return;im[k].classList.remove('on');k=(k+1)%im.length;im[k].classList.add('on');ri.src=im[k].src},3200);}
