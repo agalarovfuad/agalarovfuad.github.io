@@ -234,6 +234,23 @@ h1 em,h2 em{font-style:normal;font-weight:180;letter-spacing:-.04em}
 .night .refl{opacity:.13}
 .shell.dk{background:rgba(255,255,255,.03);box-shadow:0 0 0 1px rgba(255,255,255,.07)}
 
+/* spec film (16:9) */
+.spec{row-gap:36px;margin-bottom:clamp(110px,12vw,190px);align-items:end}
+.sphead{grid-column:1/span 4;display:grid;gap:4px;border-top:1px solid var(--ink);padding-top:14px;align-content:start}
+.sphead h3{font-size:clamp(28px,2.6vw,40px);font-weight:600;letter-spacing:-.04em;line-height:1.05;margin:10px 0 6px}
+.sphead h3 em{font-style:normal;color:#8C8E93}
+.sphead p{font-size:15px;line-height:1.6;color:var(--stone);margin-top:10px;max-width:30em}
+.sphead .tag{margin:0 0 4px}
+.sphead .note{font-size:13px;line-height:1.5;color:var(--stone);margin-top:14px;max-width:32em}
+.spec .shell{grid-column:5/span 8}
+.stage.wide{padding:clamp(28px,3vw,44px);align-content:center}
+.phone.screen{width:100%;border-radius:22px;padding:7px}
+.phone.screen::before{display:none}
+.phone.screen video{aspect-ratio:16/9;border-radius:16px}
+.phone.screen .play{inset:7px;border-radius:16px}
+@media(max-width:1180px){.sphead{grid-column:1/-1}.spec .shell{grid-column:1/-1}}
+@media(max-width:640px){.stage.wide{padding:12px}.phone.screen{border-radius:16px;padding:5px}.phone.screen video,.phone.screen .play{border-radius:12px}.phone.screen .play{inset:5px}}
+
 /* numerals */
 .num{display:block;overflow:hidden;font:100 clamp(72px,6.4vw,104px)/.8 var(--f);letter-spacing:-.06em;color:var(--ink);margin:0 0 16px -.05em;padding-bottom:.04em;user-select:none;font-variant-numeric:tabular-nums}
 .num span{display:block}
@@ -488,6 +505,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
  <div class="wrap">
   <div class="pair g" id="pair"></div>
  </div>
+ <div class="wrap">
+  <article class="spec g rv" id="spec">
+   <div class="sphead">
+    <span class="tag spec" data-i18n="tag.spec">Spec ad</span>
+    <h3 data-i18n="spec.h">Kings Loot, <em>a spec film</em></h3>
+    <span class="cap" data-i18n="spec.cat">Bags &amp; leather goods</span>
+    <span class="cap" data-i18n="spec.fmt">16:9 brand film, 13 s</span>
+    <p data-i18n="spec.d">A man in motion with the Dayaway Duffle and the Day Bag, ending in a quiet showroom on the real Kings Loot logo.</p>
+    <p class="note" data-i18n="spec.n">Unsolicited spec piece, made to show what I would do for the brand. Not commissioned or endorsed by Kings Loot. Name and logo belong to their owner.</p>
+   </div>
+   <div class="shell"><div class="stage wide"><div class="phone screen"><video src="media/kingsloot-spec.mp4" poster="media/poster-kingsloot-spec.jpg" playsinline preload="none"></video><button class="play" aria-label="Play Kings Loot, a spec film" data-i18n-aria="play" data-i18n-item="spec.t"><span class="pb" aria-hidden="true"></span><i class="ring"></i></button></div></div></div>
+  </article>
+ </div>
 </section>
 
 <section class="proc" id="process"><div class="wrap g">
@@ -542,6 +572,9 @@ en:{
 "helmet-lamp.h":"Levitating helmet lamp","helmet-lamp.d":"From a cardboard concept to the finished floating lamp, a fan gift reveal.",
 "washer.h":"Cordless pressure washer","washer.d":"Unboxing, a satisfying before and after clean, a family moment.",
 "spikes.h":"Sprint track spikes","spikes.d":"A worn-out pair, the new spikes in hand, a stress test on the track.",
+"spec.h":"Kings Loot, <em>a spec film</em>","spec.t":"Kings Loot spec film","spec.cat":"Bags &amp; leather goods","spec.fmt":"16:9 brand film, 13 s",
+"spec.d":"A man in motion with the Dayaway Duffle and the Day Bag, ending in a quiet showroom on the real Kings Loot logo.",
+"spec.n":"Unsolicited spec piece, made to show what I would do for the brand. Not commissioned or endorsed by Kings Loot. Name and logo belong to their owner.",
 "tag.concept":"Concept ad","tag.spec":"Spec ad",
 "proc.h":"How it <em>works</em>",
 "proc.p":"You send a link and a few photos. I handle the script, the video and the edit.",
@@ -575,6 +608,9 @@ az:{
 "helmet-lamp.h":"Havada üzən dəbilqə lampası","helmet-lamp.d":"Karton eskizdən hazır havada üzən lampaya qədər: fanat üçün hədiyyə təqdimatı.",
 "washer.h":"Simsiz yüksək təzyiqli yuyucu","washer.d":"Qutu açılışı, göz oxşayan \"əvvəl və sonra\" təmizliyi, ailə anı.",
 "spikes.h":"Sprint üçün mıxlı ayaqqabı","spikes.d":"Köhnəlmiş cüt, əldə yeni mıxlı ayaqqabılar, trekdə dözümlülük testi.",
+"spec.h":"Kings Loot, <em>spec film</em>","spec.t":"Kings Loot spec film","spec.cat":"Çantalar və dəri məmulatları","spec.fmt":"16:9 brend filmi, 13 san",
+"spec.d":"Dayaway Duffle və Day Bag ilə hərəkətdə olan kişi, sonda sakit şou-otaqda Kings Loot-un əsl loqosu.",
+"spec.n":"Sifarişsiz spec iş: brend üçün nə edə biləcəyimi göstərmək üçün hazırlanıb. Kings Loot tərəfindən sifariş və ya təsdiq edilməyib. Ad və loqo sahibinə məxsusdur.",
 "tag.concept":"Konsept reklam","tag.spec":"Spec reklam",
 "proc.h":"Necə <em>işləyir</em>",
 "proc.p":"Siz link və bir neçə foto göndərirsiniz. Ssenari, video və montaj məndədir.",
@@ -608,6 +644,9 @@ ru:{
 "helmet-lamp.h":"Парящая лампа-шлем","helmet-lamp.d":"От картонного макета до готовой парящей лампы: подарок для фаната.",
 "washer.h":"Беспроводная мойка высокого давления","washer.d":"Распаковка, приятная чистка «до и после», семейный момент.",
 "spikes.h":"Беговые шиповки для спринта","spikes.d":"Изношенная пара, новые шиповки в руках, стресс-тест на дорожке.",
+"spec.h":"Kings Loot, <em>спек-фильм</em>","spec.t":"Спек-фильм Kings Loot","spec.cat":"Сумки и кожгалантерея","spec.fmt":"Бренд-фильм 16:9, 13 с",
+"spec.d":"Мужчина в движении с Dayaway Duffle и Day Bag, в финале тихий шоурум и настоящий логотип Kings Loot.",
+"spec.n":"Инициативная спек-работа, чтобы показать, что я могу сделать для бренда. Не заказана и не одобрена Kings Loot. Название и логотип принадлежат владельцу.",
 "tag.concept":"Концепт-ролик","tag.spec":"Спек-ролик",
 "proc.h":"Как это <em>работает</em>",
 "proc.p":"Вы присылаете ссылку и пару фото. Сценарий, видео и монтаж я беру на себя.",
@@ -641,6 +680,9 @@ tr:{
 "helmet-lamp.h":"Havada süzülen kask lambası","helmet-lamp.d":"Karton bir taslaktan bitmiş süzülen lambaya: bir hayran hediyesi tanıtımı.",
 "washer.h":"Kablosuz basınçlı yıkama makinesi","washer.d":"Kutu açılışı, içinizi rahatlatan bir öncesi ve sonrası temizlik, bir aile anı.",
 "spikes.h":"Sprint çivili koşu ayakkabısı","spikes.d":"Eskimiş bir çift, elde yeni çiviler, pistte bir dayanıklılık testi.",
+"spec.h":"Kings Loot, <em>bir spec film</em>","spec.t":"Kings Loot spec film","spec.cat":"Çanta ve deri ürünler","spec.fmt":"16:9 marka filmi, 13 sn",
+"spec.d":"Dayaway Duffle ve Day Bag ile hareket halindeki bir adam, sonunda sakin bir showroomda gerçek Kings Loot logosu.",
+"spec.n":"Siparişsiz bir spec çalışma; marka için neler yapabileceğimi göstermek için hazırlandı. Kings Loot tarafından sipariş edilmedi veya onaylanmadı. İsim ve logo sahibine aittir.",
 "tag.concept":"Konsept reklam","tag.spec":"Spec reklam",
 "proc.h":"Nasıl <em>çalışır</em>",
 "proc.p":"Siz bir link ve birkaç fotoğraf gönderin. Senaryo, video ve kurgu bende.",
@@ -674,6 +716,7 @@ $('duo').innerHTML=WORK.slice(0,2).map((w,i)=>`<article class="piece rv" id="w${
 $('room').innerHTML=WORK.slice(2,4).map((w,i)=>`<article class="rrow g rv" id="w${pad(i+3)}"><div class="rlabel">${lab(w,i+3)}</div>${stage(w,'night',dev(w))}</article>`).join('');
 $('pair').innerHTML=WORK.slice(4,6).map((w,i)=>`<article class="piece rv" id="w${pad(i+5)}">${stage(w,'',dev(w))}${lab(w,i+5)}</article>`).join('');
 $('index').innerHTML=WORK.map((w,i)=>`<li><a href="#w${pad(i+1)}"><span class="n">${pad(i+1)}</span><span class="t" data-i18n="${w.v}.h">${EN[w.v+'.h']}</span><span class="ar" aria-hidden="true">↓</span><img src="media/${w.v}.jpg" alt="" loading="lazy"></a></li>`).join('');
+$('index').insertAdjacentHTML('beforeend',`<li><a href="#spec"><span class="n">${pad(WORK.length+1)}</span><span class="t" data-i18n="spec.t">${EN['spec.t']}</span><span class="ar" aria-hidden="true">↓</span><img src="media/kingsloot-spec.jpg" alt="" loading="lazy"></a></li>`);
 
 function setLang(l){
  if(!I18N[l])l='en';const d=I18N[l];
