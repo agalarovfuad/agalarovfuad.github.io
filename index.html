@@ -761,6 +761,15 @@ if(FINE&&!RM){
 }
 /* visit log: one row per visit, video play and contact click, into Supabase (insert-only table) */
 const SB_URL='https://mnzvpswjeldihozzokpm.supabase.co',SB_KEY='sb_publishable_nR2o5i1oDP6xyXrQ2wKc6w_mIppUemk';
+// ?ref=kings-loot → "Hi Kings Loot team", e-poçt mövzusunda da brend adı
+(()=>{const r=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();
+ if(!/^[a-z0-9][a-z0-9-]{1,39}$/.test(r))return;
+ const name=r.split('-').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
+ const pill=document.querySelector('.hero .status span');
+ if(pill){pill.removeAttribute('data-i18n');pill.textContent='Hi '+name+' team, this page is for you';}
+ const m=document.querySelector('.cstage a[href^="mailto:"]');
+ if(m)m.href=m.href.replace(/subject=[^&]*/,'subject='+encodeURIComponent('Video ads for '+name));
+})();
 // Ziyarətçinin şəhəri/ölkəsi (IP saxlanmır), sessiyada bir dəfə soruşulur
 const geo=(()=>{try{const c=sessionStorage.getItem('geo');if(c)return Promise.resolve(JSON.parse(c))}catch(e){}
  return Promise.race([fetch('https://get.geojs.io/v1/ip/geo.json').then(r=>r.json()).then(d=>{const g={city:d.city||null,region:d.region||null,country:d.country||null,org:d.organization_name||null};
