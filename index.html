@@ -240,7 +240,7 @@ h1 em,h2 em{font-style:normal;font-weight:180;letter-spacing:-.04em}
 .sphead h3{font-size:clamp(28px,2.6vw,40px);font-weight:600;letter-spacing:-.04em;line-height:1.05;margin:10px 0 6px}
 .sphead h3 em{font-style:normal;color:#8C8E93}
 .sphead p{font-size:15px;line-height:1.6;color:var(--stone);margin-top:10px;max-width:30em}
-.sphead .tag{margin:0 0 4px}
+.sphead .tag{margin:4px 0}
 .sphead .note{font-size:13px;line-height:1.5;color:var(--stone);margin-top:14px;max-width:32em}
 .spec .shell{grid-column:5/span 8}
 .stage.wide{padding:clamp(28px,3vw,44px);align-content:center}
@@ -496,16 +496,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
    <div class="wt rv"><h2 data-i18n="work.h">The <em>work</em></h2><p data-i18n="work.p">Every ad below was made with AI from product photos. Tap any phone to play it with sound.</p></div>
    <ol class="index rv" id="index" aria-label="Work"></ol>
   </div>
-  <div class="duo g" id="duo"></div>
- </div>
- <div class="room" data-tone="dark"><div class="wrap">
-  <div class="rh g rv"><h2 data-i18n="room.h">After <em>dark</em></h2></div>
-  <div id="room"></div>
- </div></div>
- <div class="wrap">
-  <div class="pair g" id="pair"></div>
- </div>
- <div class="wrap">
   <article class="spec g rv" id="spec">
    <div class="sphead">
     <span class="tag spec" data-i18n="tag.spec">Spec ad</span>
@@ -517,6 +507,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
    </div>
    <div class="shell"><div class="stage wide"><div class="phone screen"><video src="media/kingsloot-spec.mp4" poster="media/poster-kingsloot-spec.jpg" playsinline preload="none"></video><button class="play" aria-label="Play Kings Loot, a spec film" data-i18n-aria="play" data-i18n-item="spec.t"><span class="pb" aria-hidden="true"></span><i class="ring"></i></button></div></div></div>
   </article>
+  <div class="duo g" id="duo"></div>
+ </div>
+ <div class="room" data-tone="dark"><div class="wrap">
+  <div class="rh g rv"><h2 data-i18n="room.h">After <em>dark</em></h2></div>
+  <div id="room"></div>
+ </div></div>
+ <div class="wrap">
+  <div class="pair g" id="pair"></div>
  </div>
 </section>
 
@@ -716,7 +714,6 @@ $('duo').innerHTML=WORK.slice(0,2).map((w,i)=>`<article class="piece rv" id="w${
 $('room').innerHTML=WORK.slice(2,4).map((w,i)=>`<article class="rrow g rv" id="w${pad(i+3)}"><div class="rlabel">${lab(w,i+3)}</div>${stage(w,'night',dev(w))}</article>`).join('');
 $('pair').innerHTML=WORK.slice(4,6).map((w,i)=>`<article class="piece rv" id="w${pad(i+5)}">${stage(w,'',dev(w))}${lab(w,i+5)}</article>`).join('');
 $('index').innerHTML=WORK.map((w,i)=>`<li><a href="#w${pad(i+1)}"><span class="n">${pad(i+1)}</span><span class="t" data-i18n="${w.v}.h">${EN[w.v+'.h']}</span><span class="ar" aria-hidden="true">↓</span><img src="media/${w.v}.jpg" alt="" loading="lazy"></a></li>`).join('');
-$('index').insertAdjacentHTML('beforeend',`<li><a href="#spec"><span class="n">${pad(WORK.length+1)}</span><span class="t" data-i18n="spec.t">${EN['spec.t']}</span><span class="ar" aria-hidden="true">↓</span><img src="media/kingsloot-spec.jpg" alt="" loading="lazy"></a></li>`);
 
 function setLang(l){
  if(!I18N[l])l='en';const d=I18N[l];
