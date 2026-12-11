@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senior AI Accountant · n8n system by Fuad Agalarov</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="Bills, expenses, invoicing, collections, bank reconciliation, payment runs and month-end close, on autopilot">
+<meta name="theme-color" content="#0E0F11">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>:root{--wall:#F1F1EE;--paper:#FAFAF8;--ink:#111315;--stone:#62656A;--rule:#D7D8D3;--plinth:#E4E4E0;--night:#0E0F11;--dim:#A2A4A9;--sig:#D8452B;
+ --f:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--m:'Geist Mono',ui-monospace,Menlo,monospace;--ease:cubic-bezier(.22,1,.36,1);--gut:max(4vw,20px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--f);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 var(--gut)}
+.nav{position:sticky;top:0;z-index:10;padding:12px}
+.navin{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 5px 5px 18px;border-radius:16px;background:rgba(22,23,26,.7);color:#F3F3F1;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 0 0 1px rgba(255,255,255,.09)}
+.logo{font:620 16px/1 var(--f);letter-spacing:-.02em;text-decoration:none;min-height:44px;display:flex;align-items:center;gap:10px}
+.logo svg{width:22px;height:22px}
+.back{font-size:15px;font-weight:500;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.08)}
+.back:hover{background:var(--sig)}
+.top{background:linear-gradient(180deg,#0B0C0E,#16171A);color:#F3F3F1;margin-top:-80px;padding:150px 0 72px}
+.no{font:500 13px/1 var(--m);color:var(--sig)}
+h1{margin:16px 0 0;font-size:clamp(40px,6vw,76px);font-weight:640;letter-spacing:-.055em;line-height:.95;text-wrap:balance}
+.sub{margin:18px 0 0;color:#B9BBC0;font-size:clamp(17px,1.5vw,20px);max-width:36em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:34px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.14);max-width:620px}
+.stats div{padding:14px 10px 0 0}
+.stats dt{font:580 clamp(22px,2.2vw,30px)/1.1 var(--f);letter-spacing:-.035em}
+.stats dd{margin:6px 0 0;font:500 12px/1.4 var(--m);color:var(--dim)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:6px 6px 6px 20px;border-radius:12px;text-decoration:none;font:560 15.5px/1.2 var(--f);transition:background .3s var(--ease),color .3s}
+.btn .ic{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font-size:17px;background:rgba(127,127,127,.14)}
+.btn.light{background:#F3F3F1;color:var(--ink)}
+.btn.line{color:#F3F3F1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.btn:hover{background:var(--sig);color:#fff;box-shadow:none}
+.doc{padding-top:64px;padding-bottom:40px}
+.doc h2{margin:56px 0 0;font-size:clamp(28px,3vw,38px);font-weight:640;letter-spacing:-.045em;line-height:1.05;padding-top:22px;border-top:1px solid var(--rule)}
+.doc h2:first-child{margin-top:0}
+.doc h3{margin:34px 0 0;font:600 15px/1.3 var(--m);color:var(--sig);letter-spacing:-.01em;text-transform:uppercase}
+.doc p{margin:16px 0 0}
+.doc ul,.doc ol{margin:14px 0 0;padding-left:1.3em}
+.doc li{margin:8px 0}
+.doc li::marker{color:var(--stone)}
+.doc ol>li{padding-left:4px}
+.doc strong{font-weight:620}
+.doc code{font:500 .86em/1 var(--m);background:var(--plinth);padding:3px 6px;border-radius:6px}
+.doc table{width:100%;border-collapse:collapse;margin-top:20px;font-size:15px;display:block;overflow-x:auto}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--rule)}
+.doc th{font:500 12.5px/1.3 var(--m);color:var(--stone);border-bottom-color:var(--ink)}
+.doc td:first-child{font-weight:600;white-space:nowrap}
+.doc hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:24px!important;padding-bottom:48px!important;border-top:1px solid var(--rule);color:var(--stone);font-size:14px;margin-top:40px}
+footer a{text-decoration:none;font-weight:560;color:var(--ink)}
+footer a:hover{color:var(--sig)}
+</style>
+</head>
+<body>
+<header class="nav"><div class="navin">
+ <a class="logo" href="../"><svg viewBox="60 58 84 84" aria-hidden="true"><path fill="currentColor" d="M70 60H134V78H90V140H70ZM96 88V118L122 103Z"/></svg>Fuad Agalarov</a>
+ <a class="back" href="../#automations">← All automations</a>
+</div></header>
+<main>
+<section class="top"><div class="wrap">
+ <span class="no">System 02 · n8n workflow</span>
+ <h1>Senior AI Accountant</h1>
+ <p class="sub">Bills, expenses, invoicing, collections, bank reconciliation, payment runs and month-end close, on autopilot</p>
+ <dl class="stats"><div><dt>190</dt><dd>nodes</dd></div><div><dt>14</dt><dd>features</dd></div><div><dt>$10–35</dt><dd>to run per month</dd></div></dl>
+ <div class="btns"><a class="btn light" href="mailto:agalarovfuad562@gmail.com?subject=Senior%20AI%20Accountant">Contact us<span class="ic" aria-hidden="true">→</span></a></div>
+</div></section>
+<article class="doc wrap">
+<h2 id="the-problem">The problem</h2>
+<p>A small or medium company spends days every month on bookkeeping:</p>
+<ul>
+<li>typing supplier invoices into a spreadsheet,</li>
+<li>checking VAT,</li>
+<li>chasing customers who haven't paid,</li>
+<li>matching the bank statement line by line,</li>
+<li>deciding which bills to pay this week,</li>
+<li>building month-end reports for the owner.</li>
+</ul>
+<p>Hiring an accountant costs a full salary. Mistakes such as duplicate
+payments, wrong VAT or a fake "new bank account" e-mail from a supplier
+cost even more.</p>
+<h2 id="what-the-system-does">What the system does</h2>
+<p>This workflow works like a senior accountant who never sleeps. It is
+built for companies in Azerbaijan: AZN, 18% VAT, VÖEN, and the official
+CBAR exchange rates. Google Sheets serves as the ledger, so the owner
+can see every number.</p>
+<h3 id="payables-and-expenses">Payables and expenses</h3>
+<ol type="1">
+<li><strong>Collects every document automatically.</strong> It picks up
+supplier invoices from a Gmail label, from a Google Drive folder, and
+from Telegram (photo or PDF). Staff send receipts with
+<code>#expense</code>.</li>
+<li><strong>Reads them with AI.</strong> It pulls text from PDFs and
+runs OCR on photos. An AI extractor returns structured data: supplier,
+VÖEN, IBAN, invoice number, dates, line items, net amount, VAT, total,
+and the suggested account from the company's own chart of accounts.</li>
+<li><strong>Checks like a senior accountant.</strong> For each document
+it checks:
+<ul>
+<li>the line and total maths,</li>
+<li>the 18% VAT,</li>
+<li>the VÖEN format and the buyer's VÖEN,</li>
+<li>the IBAN format,</li>
+<li>duplicates (same supplier and number, or same amount and date),</li>
+<li>expense-policy limits (meals, taxi, hotel),</li>
+<li>large amounts above a review threshold,</li>
+<li>low AI confidence,</li>
+<li>suppliers it hasn't seen before.</li>
+</ul></li>
+<li><strong>Fraud guard.</strong> If a known supplier suddenly shows a
+<strong>new IBAN</strong>, the document is put on hold and the owner
+gets a 🚨 alert. Nothing is booked until the new account is verified
+with a button.</li>
+<li><strong>Currency conversion.</strong> Foreign-currency documents are
+converted with the official CBAR rate of the invoice date.</li>
+<li><strong>Double-entry bookkeeping.</strong> Clean documents are
+booked automatically (expense / input VAT / accounts payable). The
+system <strong>learns each supplier's account</strong>, so the next bill
+from that supplier is booked the same way.</li>
+<li><strong>Budget control.</strong> Alerts at 80% and 100% of each
+category's monthly budget.</li>
+<li><strong>Owner decisions in Telegram.</strong> Anything doubtful
+arrives with ✅ Approve / ❌ Reject buttons. Only the owner's Telegram
+ID can press them, and every decision is written to an audit log.</li>
+</ol>
+<h3 id="receivables">Receivables</h3>
+<ol start="9" type="1">
+<li><strong>Sales invoices.</strong> Orders marked <code>ready</code> in
+a sheet become numbered invoices (INV-2026-0001…) in Azerbaijani or
+English, with VAT and bank details. Each is saved as a PDF, e-mailed to
+the customer, and booked (accounts receivable / sales / output
+VAT).</li>
+<li><strong>Collections.</strong> An AI writes each reminder in the
+company's tone:
+<ul>
+<li>a polite reminder 3 days after the due date,</li>
+<li>a firm reminder after 10 days,</li>
+<li>a final notice after 21 days, which is sent only after the owner
+presses the button.</li>
+</ul></li>
+</ol>
+<h3 id="cash">Cash</h3>
+<ol start="11" type="1">
+<li><strong>Bank reconciliation.</strong> The owner drops the bank
+statement CSV into a Drive folder. Every line is matched to an invoice
+or a bill (by reference, then by amount), FX gains and losses are
+booked, and lines it can't match get an AI booking suggestion.</li>
+<li><strong>Weekly payment run.</strong> Every Monday the system plans
+which bills to pay this week. Overdue bills come first, it keeps a
+minimum cash reserve, and it only uses verified IBANs. After the owner's
+OK it produces a <strong>bulk-payment CSV for the bank</strong>. It
+never moves money by itself.</li>
+<li><strong><code>/cash</code> command.</strong> Shows the current bank
+balance, what customers owe, what the company owes, and the projected
+balance in 30 days.</li>
+</ol>
+<h3 id="reporting">Reporting</h3>
+<ol start="14" type="1">
+<li><strong>Month-end close and AI CFO report.</strong> On the 1st of
+each month, or on <code>/report</code>, it builds:
+<ul>
+<li>trial balance,</li>
+<li>profit &amp; loss,</li>
+<li>balance sheet,</li>
+<li>VAT declaration draft,</li>
+<li>receivables and payables aging,</li>
+<li>a 13-week cash forecast,</li>
+<li>an anomaly scan. An AI CFO writes the commentary: wins, risks and
+actions. Everything goes out as a PDF by e-mail with a summary in
+Telegram.</li>
+</ul></li>
+</ol>
+<h2 id="who-its-for">Who it's for</h2>
+<p>Small and medium companies, startups, agencies, shops and accounting
+firms that handle many clients.</p>
+<h2 id="time-saved">Time saved</h2>
+<ul>
+<li>Typing a document by hand takes about 5–10 minutes; here it takes 0,
+and a review is one tap.</li>
+<li>Reconciliation shrinks from hours to minutes.</li>
+<li>The month-end close becomes automatic.</li>
+<li>For a company with 200–300 documents a month, that is roughly
+<strong>40–60 hours a month</strong>, plus protection against duplicate
+payments and IBAN fraud.</li>
+</ul>
+<h2 id="tech">Tech</h2>
+<p>n8n · OpenAI (GPT-6.1 Terra for OCR and extraction, GPT-6.1 Sol for
+the CFO report) · Gmail · Google Drive (archive, PDFs) · Google Docs
+(PDF rendering) · Google Sheets (ledger) · Telegram Bot API · CBAR
+exchange-rate feed</p>
+<h2 id="what-you-need-to-run-it">What you need to run it</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Service</th>
+<th>What it's for</th>
+<th>Free or paid</th>
+<th>Rough monthly cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>n8n</td>
+<td>Runs the workflow</td>
+<td>Self-hosted or n8n Cloud</td>
+<td>about $5–10 on your own server, or about €20+ on n8n Cloud</td>
+</tr>
+<tr class="even">
+<td>OpenAI API</td>
+<td>Reading documents, checks, reminders, CFO report</td>
+<td>Paid, per use</td>
+<td>about $3–15 for ~300 documents a month</td>
+</tr>
+<tr class="odd">
+<td>Gmail</td>
+<td>Collecting invoices, sending invoices and reports</td>
+<td>Free with a Google account</td>
+<td>$0</td>
+</tr>
+<tr class="even">
+<td>Google Drive + Docs + Sheets</td>
+<td>Archive, PDF invoices, ledger</td>
+<td>Free with a Google account</td>
+<td>$0</td>
+</tr>
+<tr class="odd">
+<td>Telegram bot</td>
+<td>Receipts from staff, approvals, alerts, <code>/cash</code>,
+<code>/report</code></td>
+<td>Free</td>
+<td>$0</td>
+</tr>
+<tr class="even">
+<td>CBAR exchange rates</td>
+<td>Official AZN rates</td>
+<td>Free, public, no key needed</td>
+<td>$0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical total:</strong> about <strong>$10–35 a
+month</strong>. Compare that with an accountant's salary. Prices are
+rough estimates from December 2026.</p>
+
+</article>
+<footer class="wrap"><a href="../">← Back to all work</a><span>© 2026 Fuad Agalarov</span></footer>
+</main>
+</body>
+</html>
