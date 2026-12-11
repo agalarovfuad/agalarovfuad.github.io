@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 420" width="2400" height="420" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2A2C31"/></pattern><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9z" fill="#6B6E74"/></marker></defs>
+<rect width="2400" height="420" fill="#141518"/><rect width="2400" height="420" fill="url(#g)"/>
+<path d="M160 240C240.0 240 240.0 240 316 240" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M400 240C480.0 240 480.0 240 556 240" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M640 240C720.0 240 720.0 240 796 240" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M880 240C960.0 240 960.0 240 1036 240" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M1120 240C1200.0 240 1200.0 100 1276 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M1120 240C1200.0 240 1200.0 300 1276 300" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M1360 100C1440.0 100 1440.0 100 1516 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M1360 300C1440.0 300 1440.0 300 1516 300" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M1600 300C1680.0 300 1680.0 300 1756 300" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M1840 300C1920.0 300 1920.0 200 1996 200" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M2080 200C2160.0 200 2160.0 200 2236 200" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<rect x="80" y="200" width="80" height="80" rx="16" fill="#1E2024" stroke="#E8B04B" stroke-width="2.5"/><rect x="80" y="200" width="80" height="8" rx="4" fill="#E8B04B" opacity=".9"/><text x="120" y="248" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">AI</text>
+<text x="120" y="304" text-anchor="middle" font-size="14" fill="#C9CACD">Generate post</text>
+<text x="120" y="322" text-anchor="middle" font-size="14" fill="#C9CACD">image</text>
+<rect x="320" y="200" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="320" y="200" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="360" y="248" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Drive</text>
+<text x="360" y="304" text-anchor="middle" font-size="14" fill="#C9CACD">Save image to</text>
+<text x="360" y="322" text-anchor="middle" font-size="14" fill="#C9CACD">Drive</text>
+<rect x="560" y="200" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="560" y="200" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="600" y="248" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Drive</text>
+<text x="600" y="304" text-anchor="middle" font-size="14" fill="#C9CACD">Make image public</text>
+<rect x="800" y="200" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="800" y="200" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="840" y="248" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="840" y="304" text-anchor="middle" font-size="14" fill="#C9CACD">Read scheduled</text>
+<text x="840" y="322" text-anchor="middle" font-size="14" fill="#C9CACD">posts</text>
+<rect x="1040" y="200" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1040" y="200" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1080" y="248" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="1080" y="304" text-anchor="middle" font-size="14" fill="#C9CACD">Build calendar</text>
+<text x="1080" y="322" text-anchor="middle" font-size="14" fill="#C9CACD">row</text>
+<rect x="1280" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1280" y="60" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1320" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="1320" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Calendar row only</text>
+<rect x="1520" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="1520" y="60" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="1560" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="1560" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Save package to</text>
+<text x="1560" y="182" text-anchor="middle" font-size="14" fill="#C9CACD">Calendar</text>
+<rect x="1280" y="260" width="80" height="80" rx="16" fill="#1E2024" stroke="#38BDF8" stroke-width="2.5"/><rect x="1280" y="260" width="80" height="8" rx="4" fill="#38BDF8" opacity=".9"/><text x="1320" y="308" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">TG</text>
+<text x="1320" y="364" text-anchor="middle" font-size="14" fill="#C9CACD">Send preview</text>
+<text x="1320" y="382" text-anchor="middle" font-size="14" fill="#C9CACD">image</text>
+<rect x="1520" y="260" width="80" height="80" rx="16" fill="#1E2024" stroke="#38BDF8" stroke-width="2.5"/><rect x="1520" y="260" width="80" height="8" rx="4" fill="#38BDF8" opacity=".9"/><text x="1560" y="308" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">TG</text>
+<text x="1560" y="364" text-anchor="middle" font-size="14" fill="#C9CACD">Ask for approval</text>
+<rect x="1760" y="260" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1760" y="260" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1800" y="308" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">IF</text>
+<text x="1800" y="364" text-anchor="middle" font-size="14" fill="#C9CACD">Came from Ideas</text>
+<text x="1800" y="382" text-anchor="middle" font-size="14" fill="#C9CACD">sheet?</text>
+<rect x="2000" y="160" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="2000" y="160" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="2040" y="208" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="2040" y="264" text-anchor="middle" font-size="14" fill="#C9CACD">Idea status → in</text>
+<text x="2040" y="282" text-anchor="middle" font-size="14" fill="#C9CACD">review</text>
+<rect x="2240" y="160" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="2240" y="160" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="2280" y="208" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="2280" y="264" text-anchor="middle" font-size="14" fill="#C9CACD">Update idea row</text>
+</svg>

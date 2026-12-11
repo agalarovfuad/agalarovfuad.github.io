@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2880 440" width="2880" height="440" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2A2C31"/></pattern><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9z" fill="#6B6E74"/></marker></defs>
+<rect width="2880" height="440" fill="#141518"/><rect width="2880" height="440" fill="url(#g)"/>
+<path d="M160 100C240.0 100 240.0 100 316 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M400 100C480.0 100 480.0 100 556 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M640 100C720.0 100 720.0 100 796 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M880 100C960.0 100 960.0 100 1036 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M1120 100C1200.0 100 1200.0 100 1276 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M1360 100C1440.0 100 1440.0 100 1516 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M1760 282C1760 230 1800 180 1800 142" fill="none" stroke="#7A6A45" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M1940 282C1940 230 1800 180 1800 142" fill="none" stroke="#7A6A45" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M1600 100C1680.0 100 1680.0 100 1756 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M1840 100C1920.0 100 1920.0 100 1996 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M2080 100C2160.0 100 2160.0 100 2236 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M2320 100C2400.0 100 2400.0 100 2476 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M2560 100C2640.0 100 2640.0 100 2716 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#a)"/>
+<rect x="80" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#D8452B" stroke-width="2.5"/><rect x="80" y="60" width="80" height="8" rx="4" fill="#D8452B" opacity=".9"/><text x="120" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Clock</text>
+<text x="120" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Every 3 hours:</text>
+<text x="120" y="182" text-anchor="middle" font-size="14" fill="#C9CACD">news</text>
+<rect x="320" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="320" y="60" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="360" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="360" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">News: Competitors</text>
+<rect x="560" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="560" y="60" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="600" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="600" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">News: Settings</text>
+<rect x="800" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="800" y="60" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="840" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="840" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Known articles</text>
+<rect x="1040" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1040" y="60" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1080" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="1080" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">News searches</text>
+<rect x="1280" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#B794F6" stroke-width="2.5"/><rect x="1280" y="60" width="80" height="8" rx="4" fill="#B794F6" opacity=".9"/><text x="1320" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">HTTP</text>
+<text x="1320" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Google News RSS</text>
+<rect x="1520" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1520" y="60" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1560" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="1560" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">New articles only</text>
+<rect x="1760" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#E8B04B" stroke-width="2.5"/><rect x="1760" y="60" width="80" height="8" rx="4" fill="#E8B04B" opacity=".9"/><text x="1800" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">AI</text>
+<text x="1800" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">AI news analyst</text>
+<circle cx="1760" cy="320" r="34" fill="#1E2024" stroke="#E8B04B" stroke-width="2.5"/><text x="1760" y="326" text-anchor="middle" font-size="16" font-weight="600" fill="#E8B04B">GPT</text>
+<text x="1760" y="384" text-anchor="middle" font-size="14" fill="#C9CACD">AI news analyst ·</text>
+<text x="1760" y="402" text-anchor="middle" font-size="14" fill="#C9CACD">Model</text>
+<circle cx="1940" cy="320" r="34" fill="#1E2024" stroke="#E8B04B" stroke-width="2.5"/><text x="1940" y="326" text-anchor="middle" font-size="16" font-weight="600" fill="#E8B04B">JSON</text>
+<text x="1940" y="384" text-anchor="middle" font-size="14" fill="#C9CACD">AI news analyst ·</text>
+<text x="1940" y="402" text-anchor="middle" font-size="14" fill="#C9CACD">JSON</text>
+<rect x="2000" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="2000" y="60" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="2040" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="2040" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">News rows</text>
+<rect x="2240" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="2240" y="60" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="2280" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="2280" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Save news</text>
+<rect x="2480" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="2480" y="60" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="2520" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Filter</text>
+<text x="2520" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Breaking news</text>
+<text x="2520" y="182" text-anchor="middle" font-size="14" fill="#C9CACD">only</text>
+<rect x="2720" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#38BDF8" stroke-width="2.5"/><rect x="2720" y="60" width="80" height="8" rx="4" fill="#38BDF8" opacity=".9"/><text x="2760" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">TG</text>
+<text x="2760" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">News alert</text>
+</svg>
