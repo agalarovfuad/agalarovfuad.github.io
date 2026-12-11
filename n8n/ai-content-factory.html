@@ -6,179 +6,218 @@
 <title>AI Content Factory · n8n system by Fuad Agalarov</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="description" content="Research → Write → Quality review → Visual → Schedule → Approve → Publish → Learn">
-<meta property="og:title" content="AI Content Factory">
+<meta property="og:title" content="AI Content Factory · n8n system by Fuad Agalarov">
 <meta property="og:description" content="Research → Write → Quality review → Visual → Schedule → Approve → Publish → Learn">
+<meta property="og:image" content="img/ai-content-factory-map.svg">
 <meta name="theme-color" content="#0E0F11">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
-<style>/* VOICE   calm, technical, confident: a product page for a serious automation system
-   IDEA    the n8n canvas itself: dark dotted workspace, coloured nodes, each stage lit as its own panel
-   PICTURE the real workflow map in the hero, then one drawn diagram per stage
-   COLOUR  night #0E0F11 / paper #FAFAF8, ink #111315, signal red #D8452B as the one accent; node colours only in diagrams
-   TYPE    Geist 100-800 + Geist Mono for small labels, as on the rest of the site */
-:root{--wall:#F1F1EE;--paper:#FAFAF8;--ink:#111315;--stone:#62656A;--rule:#D7D8D3;--plinth:#E4E4E0;--night:#0E0F11;--night2:#17181B;--night3:#1E2024;--dim:#A2A4A9;--sig:#D8452B;--sig2:#BE3920;
- --f:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--m:'Geist Mono',ui-monospace,Menlo,monospace;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.32,.72,0,1);--gut:max(4vw,20px)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
-img{max-width:100%;display:block}
-a{color:inherit}p{margin:0}
-:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
-h1,h2,h3{margin:0;font-weight:640;letter-spacing:-.045em;line-height:1;text-wrap:balance}
-h2 em,h1 em{font-style:normal;font-weight:180}
-.wrap{max-width:1280px;margin:0 auto;padding:0 var(--gut)}
-.cap{font:500 13px/1.4 var(--m);color:var(--stone)}
-/* nav */
-.nav{position:fixed;top:12px;left:0;right:0;z-index:40;padding:0 12px}
-.navin{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:5px 5px 5px 18px;border-radius:16px;background:rgba(22,23,26,.72);color:#F3F3F1;backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);box-shadow:0 0 0 1px rgba(255,255,255,.09),0 12px 32px -18px rgba(0,0,0,.6)}
-.logo{font:620 16px/1 var(--f);letter-spacing:-.02em;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center;gap:10px;white-space:nowrap}
-.logo svg{width:22px;height:22px}
-.nl{display:flex}
-.nl a{font-size:15px;font-weight:500;text-decoration:none;opacity:.72;min-height:44px;padding:0 13px;display:inline-flex;align-items:center;border-radius:10px;transition:opacity .3s,background .3s}
-.nl a:hover{opacity:1;background:rgba(255,255,255,.1)}
-.nbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:#F3F3F1;color:var(--ink);text-decoration:none;font:560 15px/1 var(--f);white-space:nowrap;transition:background .3s,color .3s}
-.nbtn:hover{background:var(--sig);color:#fff}
-@media(max-width:820px){.nl{display:none}}
-/* buttons */
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:6px 6px 6px 20px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font:560 15.5px/1.2 var(--f);transition:background .3s var(--ease),transform .5s var(--spring)}
-.btn .ic{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font-size:17px;background:rgba(127,127,127,.16);transition:transform .5s var(--spring)}
-.btn:hover{background:var(--sig);color:#fff}.btn:hover .ic{transform:translateX(3px)}
-.btn.light{background:#F3F3F1;color:var(--ink)}
-.btn.line{background:transparent;color:#F3F3F1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
-.btn.line:hover{background:rgba(255,255,255,.1)}
-/* hero */
-.hero{position:relative;isolation:isolate;overflow:clip;color:#F3F3F1;padding:clamp(120px,11vw,160px) 0 clamp(44px,5vw,64px);
- background:radial-gradient(60% 60% at 85% 0%,#202227,rgba(32,34,39,0) 60%),linear-gradient(180deg,#0B0C0E,#111215)}
-.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
-.no{font:500 13px/1 var(--m);color:var(--sig)}
-.hero h1{margin-top:18px;font-size:clamp(40px,5.4vw,80px);letter-spacing:-.055em;line-height:.95}
-.sub{margin-top:18px;color:#B9BBC0;font-size:clamp(17px,1.4vw,20px);max-width:32em}
-.pipe{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;counter-reset:p}
-.pipe li{counter-increment:p;font:500 13px/1 var(--m);padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.07);color:#D5D6D9}
-.pipe li::before{content:counter(p) " ";color:var(--sig)}
-.hero .btns{margin-top:30px}
-.map{margin:0}
-.mapin{padding:10px;border-radius:26px;background:linear-gradient(150deg,#2B2C30,#141518 50%,#202125);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 50px 90px -40px rgba(0,0,0,.9)}
-.mapin img{width:100%;border-radius:18px}
-.map figcaption{margin-top:12px;color:var(--dim)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:clamp(40px,4vw,56px) 0 0;padding:0;border-top:1px solid rgba(255,255,255,.14)}
-.stats div{padding:16px 12px 0 0}
-.stats dt{font:580 clamp(24px,2.4vw,34px)/1.1 var(--f);letter-spacing:-.035em;white-space:nowrap}
-.stats dd{margin:6px 0 0;font:500 12.5px/1.4 var(--m);color:var(--dim)}
-@media(max-width:960px){.hg{grid-template-columns:1fr}}
-/* sections */
-.sec{padding:clamp(72px,8vw,120px) 0}
-.sh{margin-bottom:clamp(32px,4vw,52px);max-width:52em}
-.sh h2{font-size:clamp(38px,5vw,72px);letter-spacing:-.055em;line-height:.95}
-.sh h2 em{color:#8C8E93}
-.sh p,.sh .intro p{margin-top:14px;color:var(--stone)}
-.why{background:var(--paper)}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.pn{padding:26px;border-radius:22px;background:var(--wall)}
-.pn .cap{display:block;color:var(--sig2);margin-bottom:10px}
-.pn p{margin-top:10px;font-size:16px}
-.pn ul{margin:10px 0 0;padding-left:1.15em;font-size:16px}.pn li{margin:6px 0}
-@media(max-width:960px){.trio{grid-template-columns:1fr}}
-/* stages */
-.dark{background:var(--night);color:#F3F3F1}
-.dark .sh h2 em{color:#7D7F85}.dark .sh p{color:var(--dim)}
-.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font:500 12.5px/1 var(--m);color:var(--dim)}
-.legend span{display:inline-flex;align-items:center;gap:8px}
-.legend i{width:12px;height:12px;border-radius:4px;display:block}
-.stage{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(20px,3vw,40px);align-items:start;padding:clamp(20px,2.4vw,30px) 0;border-top:1px solid rgba(255,255,255,.1)}
-.stx{display:grid;grid-template-columns:auto 1fr;gap:16px}
-.sn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(216,69,43,.16);color:#F0A595;font:600 16px/1 var(--m)}
-.stage h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.035em;line-height:1.1;margin-top:8px}
-.stage p{margin-top:10px;color:#B9BBC0;font-size:15.5px}
-.stage code{font:500 .85em var(--m);background:rgba(255,255,255,.08);padding:2px 5px;border-radius:5px;overflow-wrap:anywhere}
-.stage .cap{display:block;margin-top:12px;color:var(--dim)}
-.canvas{overflow-x:auto;border-radius:18px;background:#141518;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);scrollbar-color:#3A3C41 transparent}
-.canvas img{width:100%;height:auto}
-@media(max-width:960px){.stage{grid-template-columns:1fr}}
+<script>
+/* reveal gating: content is only hidden while the page script is alive. If it never confirms, everything is shown. */
+(function(d){d.classList.add('js');setTimeout(function(){if(!window.__lOK)d.classList.remove('js')},2500)})(document.documentElement);
+</script>
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<style>
+/* system page: the site's own pieces (site.css) plus a demo screen, diagrams and lists */
+button.btn{border:0;cursor:pointer;font-family:var(--f)}
+.hgrid.sysh{align-items:center}
+.hmap{grid-column:8/span 5;position:relative;z-index:2}
+.hmap .stage{min-height:0;padding:clamp(18px,2vw,28px);align-content:center}
+.hmap .stage img{position:relative;width:100%;border-radius:16px;box-shadow:0 40px 60px -40px rgba(0,0,0,.9)}
+.hmap .cap{display:block;margin-top:14px}
+.pipe{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.pipe li{font:500 13px/1 var(--m);padding:8px 10px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:#D9DADC}
+
+/* demo */
+.demo{align-items:start;row-gap:32px}
+.dpick{grid-column:1/span 4}
+.dpick h3{font-size:clamp(22px,1.8vw,28px);margin:14px 0 10px}
+.dpick>p{color:var(--stone);font-size:15.5px;max-width:26em}
+.opts{display:grid;gap:10px;margin:24px 0 22px;border:0;padding:0}
+.opts legend{padding:0;margin-bottom:8px}
+.opt{position:relative;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:start;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--rule);cursor:pointer;transition:box-shadow .35s var(--ease),transform .5s var(--spring)}
+.opt input{grid-row:1/3;margin:3px 0 0;accent-color:var(--sig);width:18px;height:18px}
+.opt b{font-weight:600;letter-spacing:-.015em}
+.opt span{grid-column:2;font-size:14.5px;line-height:1.45;color:var(--stone)}
+.opt:hover{transform:translateY(-2px)}
+.opt:has(input:checked){box-shadow:0 0 0 1.5px var(--ink)}
+.dnote{margin-top:16px;font-size:14px;line-height:1.5;color:var(--stone)}
+.dnote b{color:var(--ink);font-weight:600}
+.dscreen{grid-column:5/span 8}
+.dscreen .stage{min-height:clamp(520px,44vw,640px);padding:clamp(20px,2.4vw,34px);align-content:start;justify-items:stretch;color:#E6E6E3}
+.scrbar{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.scrbar .cap{color:var(--dim)}
+.scrbar .tag{margin:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);color:#E6E6E3}
+.idle{position:relative;display:grid;place-items:center;text-align:center;min-height:360px;color:var(--dim);font-size:16px}
+.idle p{max-width:22em}
+.run{position:relative}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.log li{display:grid;grid-template-columns:14px 110px minmax(0,1fr);gap:12px;align-items:baseline;padding:7px 0;font-size:14.5px;line-height:1.5;opacity:.16;transition:opacity .5s var(--ease)}
+.log li.on{opacity:1}
+.log li::before{content:"";width:8px;height:8px;border-radius:50%;background:#5A5D63;transform:translateY(-1px)}
+.log li.on.ok::before{background:#34A853}.log li.on.warn::before{background:#E8B04B}.log li.on.stop::before{background:var(--sig)}
+.log .lt{font:500 13px/1.5 var(--m);color:#F3F3F1}
+.log .lx{color:#C9CACD}
+.out{display:none;margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+.out.on{display:block;animation:rise .7s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.out .cap{color:var(--dim)}
+.tg,.doc{max-width:560px;border-radius:18px;background:#1E2024;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);padding:16px 18px;font-size:15px;line-height:1.55;color:#E6E6E3}
+.tgh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.tgh .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#38BDF8,#1E6FA8)}
+.tgh b{font-weight:600}.tgh .cap{margin-left:auto;font-size:12px}
+.tgm p+p{margin-top:8px}
+.tgbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tgb{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:rgba(56,189,248,.14);color:#BFE6FA;font:500 14.5px/1 var(--f);cursor:pointer;transition:background .3s var(--ease)}
+.tgb:hover,.tgb:focus-visible{background:rgba(56,189,248,.28)}
+.tgr{margin-top:12px;font-size:14px;color:#9FD9A6;min-height:1px}
+.tgr:empty{display:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.tab{min-height:34px;padding:0 12px;border:0;border-radius:8px;background:rgba(255,255,255,.06);color:#C9CACD;font:500 13px/1 var(--m);cursor:pointer}
+.tab.on{background:#F3F3F1;color:var(--ink)}
+.tp{display:none;padding:14px;border-radius:12px;background:#141518}.tp.on{display:block}
+.tp p+p{margin-top:8px}.tp .sl{font-weight:600;color:#F3F3F1}
+.kv{width:100%;border-collapse:collapse;margin:10px 0}
+.kv th,.kv td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top;font-size:14.5px}
+.kv th{width:38%;font:500 13px/1.6 var(--m);color:var(--dim);font-weight:500}
+.je{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.je th{text-align:left;font:500 12.5px/1.4 var(--m);color:var(--dim);padding:6px 8px 6px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.je td{padding:7px 8px 7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.pill{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:7px;font:500 13px/1 var(--m)}
+.pill.ok{background:rgba(52,168,83,.16);color:#9FD9A6}.pill.warn{background:rgba(232,176,75,.16);color:#F0CB86}
+.rec{margin-top:14px;padding:12px 14px;border-radius:12px;background:#141518}
+.rec p,.rec ol{margin:6px 0 0}.rec ol{padding-left:20px}
+
+/* does / won't */
+.dd{margin-top:clamp(90px,9vw,140px);row-gap:40px}
+.dd .ddh{grid-column:1/-1}
+.dd .ddh h2,.why h2{font-size:clamp(40px,5vw,80px);letter-spacing:-.055em;line-height:.95}
+.dd .ddh h2 em,.why h2 em{color:#8C8E93}
+.dcol{grid-column:span 6}
+.dcol ul{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--ink)}
+.dcol li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.5}
+.dcol li::before{content:"";width:22px;height:22px;border-radius:6px;margin-top:1px;background:var(--ink) no-repeat center/14px}
+.dcol.yes li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.dcol.no li::before{background-color:var(--sig);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E")}
+
+/* problem, audience, time */
+.why{margin-top:clamp(90px,9vw,140px);row-gap:36px}
+.why .ddh{grid-column:1/-1}
+.trio3{grid-column:span 4;border-top:1px solid var(--ink);padding-top:16px}
+.trio3 p,.trio3 li{font-size:15.5px;line-height:1.6;color:var(--stone)}
+.trio3 p+p,.trio3 ul{margin-top:10px}.trio3 ul{padding-left:18px}
+.trio3 strong{color:var(--ink);font-weight:600}
+
+/* how it works: the dark room, one row per stage */
+.room .rh p{grid-column:1/span 6;margin-top:24px;color:var(--dim);font-size:clamp(17px,1.3vw,19px);max-width:30em}
+.legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}
+.legend span{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 var(--m);color:var(--dim)}
+.legend i{width:10px;height:10px;border-radius:3px;display:block}
+.srow .rlabel{grid-column:1/span 4}
+.srow .label p,.srow .label li{font-size:15px;line-height:1.6;color:var(--dim)}
+.srow .label ul,.srow .label ol{padding-left:18px;margin:8px 0 0}
+.srow .label strong{color:#F3F3F1;font-weight:600}
+.srow .shell{grid-column:5/span 8}
+.srow .stage{min-height:0;padding:0;display:block;align-content:start}
+.canvas{position:relative;overflow-x:auto;border-radius:var(--r-st);scrollbar-color:#3A3C41 transparent}
+.canvas svg{display:block;width:100%;height:auto}
+
 /* features */
-.fgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.fgrid li{position:relative;padding:24px;border-radius:22px;background:var(--wall);transition:transform .6s var(--spring),box-shadow .4s}
-.fgrid li:hover{transform:translateY(-3px);box-shadow:0 24px 40px -30px rgba(17,19,21,.45)}
-.fgrid li.grp{grid-column:1/-1;padding:14px 0 0;background:none;font:500 13px/1 var(--m);color:var(--sig2);transform:none;box-shadow:none}
-.fi{width:44px;height:44px;padding:10px;border-radius:12px;background:var(--ink);fill:none;stroke:#F3F3F1;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.fn{position:absolute;top:24px;right:24px;font:500 13px/1 var(--m);color:#A9ABB0}
-.fgrid h3{margin-top:16px;font-size:20px;letter-spacing:-.025em;line-height:1.2}
-.fgrid p{margin-top:8px;font-size:15.5px;color:var(--stone)}
-.fgrid ul{margin:8px 0 0;padding-left:1.1em;font-size:15px;color:var(--stone)}.fgrid li li{margin:3px 0;padding:0;background:none}
-.fgrid code{font:500 .85em var(--m);background:var(--plinth);padding:2px 5px;border-radius:5px}
-@media(max-width:1000px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.fgrid{grid-template-columns:1fr}}
-/* tools and cost */
-.soft{background:var(--wall)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{font:500 13.5px/1 var(--m);padding:10px 13px;border-radius:10px;background:var(--paper);box-shadow:0 0 0 1px var(--rule)}
-.table{margin-top:28px;padding:clamp(18px,2.4vw,30px);border-radius:22px;background:var(--paper);box-shadow:0 0 0 1px var(--rule);overflow-x:auto}
-.table table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:620px}
-.table th,.table td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
-.table th{font:500 12.5px/1.3 var(--m);color:var(--stone);border-bottom-color:var(--ink)}
-.table td:first-child{font-weight:600}
-.table td:last-child{white-space:nowrap}
-.table p{margin-top:18px}
-/* contact */
-.ctc{background:var(--night);color:#F3F3F1;text-align:center;padding:clamp(88px,9vw,140px) 0 40px}
-.ctc h2{font-size:clamp(36px,5vw,72px);letter-spacing:-.055em;max-width:13em;margin:0 auto}
-.ctc h2 em{color:#7D7F85}
-.ctc .lead{margin:20px auto 0;color:#B9BBC0;max-width:32em}
-.ctc .btns{justify-content:center;margin-top:32px}
-.next{margin:clamp(64px,7vw,100px) auto 0;max-width:900px;display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
-.next>.cap{grid-column:1/-1;color:var(--dim)}
-.nx{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:18px 20px;border-radius:18px;text-decoration:none;background:var(--night3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:box-shadow .4s}
-.nx .cap{color:var(--sig)}.nx b{grid-column:1;font-weight:600;letter-spacing:-.02em}
-.nx .ar{grid-row:1/3;grid-column:2;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:background .3s}
-.nx:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}.nx:hover .ar{background:var(--sig)}
-@media(max-width:620px){.next{grid-template-columns:1fr}}
-footer{margin-top:clamp(56px,6vw,90px);padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--dim);font-size:14px}
-footer a{text-decoration:none;font-weight:560;color:#F3F3F1}footer a:hover{color:var(--sig)}
-/* reveal */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform 1.1s var(--spring)}
-.rv.in{opacity:1;transform:none}
-.no-js .rv{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+.feat{background:var(--paper);padding:clamp(110px,11vw,170px) 0 clamp(90px,9vw,140px)}
+.feat .ph{grid-column:1/span 8;margin-bottom:clamp(48px,5vw,80px)}
+.feat h2{font-size:clamp(48px,6.4vw,108px);letter-spacing:-.06em;line-height:.9}
+.feat h2 em{color:#8C8E93}
+.feat .ph p{margin-top:24px;max-width:30em;color:var(--stone);font-size:clamp(17px,1.3vw,19px)}
+.fgrid{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fgrid .grp{grid-column:1/-1;font:500 14px/1.4 var(--m);color:var(--stone);padding:26px 0 4px}
+.fgrid .grp:first-child{padding-top:0}
+.fc{position:relative;padding:22px 22px 24px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--rule)}
+.fc .fi{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fc .fn{position:absolute;top:22px;right:22px;font:500 13px/1 var(--m);color:var(--sig)}
+.fc h3{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:16px 0 8px}
+.fc p,.fc li{font-size:14.5px;line-height:1.6;color:var(--stone)}
+.fc p+p,.fc ul{margin-top:8px}.fc ul{padding-left:18px}
+.fc strong{color:var(--ink);font-weight:600}
+.cost{margin-top:clamp(90px,9vw,140px);row-gap:28px}
+.cost .ph{margin-bottom:0}
+.cost .chips2,.cost .tbl{grid-column:1/-1}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.chips2 span{font:500 13px/1 var(--m);padding:8px 10px;border-radius:7px;box-shadow:inset 0 0 0 1px var(--rule);color:var(--ink);background:#fff}
+.tbl{overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;font-size:15px;border-top:1px solid var(--ink)}
+.tbl th{text-align:left;font:500 13px/1.4 var(--m);color:var(--stone);padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+.tbl td{padding:12px 16px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl p{margin-top:16px;color:var(--stone);font-size:15px}
+
+/* other systems under the contact stage */
+.others{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:clamp(40px,4vw,64px)}
+.others a{flex:1 1 280px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:20px 22px;border-radius:22px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#F3F3F1;text-decoration:none;transition:transform .6s var(--spring),box-shadow .4s var(--ease)}
+.others a:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.others .cap{color:var(--dim)}.others b{font-weight:600;letter-spacing:-.02em}
+.others .ar{grid-row:1/3;grid-column:2;width:40px;height:40px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+
+@media(max-width:1180px){.hmap{grid-column:1/-1}.dpick{grid-column:1/-1}.dscreen{grid-column:1/-1}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.srow .rlabel{grid-column:1/-1;position:static;padding-bottom:20px}.srow .shell{grid-column:1/-1}}
+@media(max-width:900px){.dcol,.trio3{grid-column:1/-1}.room .rh p{grid-column:1/-1}.log li{grid-template-columns:14px minmax(0,1fr)}.log .lx{grid-column:2}}
+@media(max-width:640px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 </head>
-<body class="no-js">
-<header class="nav"><div class="navin">
- <a class="logo" href="../"><svg viewBox="60 58 84 84" aria-hidden="true"><path fill="currentColor" d="M70 60H134V78H90V140H70ZM96 88V118L122 103Z"/></svg>Fuad Agalarov</a>
- <nav class="nl" aria-label="On this page"><a href="#stages">How it works</a><a href="#features">Features</a><a href="#run">Running it</a></nav>
- <a class="nbtn" href="../#automations">All systems</a>
+<body>
+<header class="nav dark" id="nav"><div class="navin">
+ <a class="logo" href="../"><svg class="mk" viewBox="60 58 84 84" aria-hidden="true"><path fill="currentColor" d="M70 60H134V78H90V140H70ZM96 88V118L122 103Z"/></svg>Fuad Agalarov</a>
+ <nav class="nl" aria-label="Sections"><a href="#demo">Try it</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#cost">Cost</a><a href="../">All work</a></nav>
+ <a class="btn sm" href="mailto:agalarovfuad562@gmail.com?subject=AI%20Content%20Factory%20for%20my%20business"><span class="fx"></span><span>Contact us</span><span class="ic" aria-hidden="true"></span></a>
 </div></header>
 <main>
-<section class="hero"><div class="wrap hg">
- <div class="hc">
-  <span class="no">System 01 · n8n automation</span>
-  <h1>AI Content Factory</h1>
-  <p class="sub">Research → Write → Quality review → Visual → Schedule → Approve → Publish → Learn</p>
+<section class="hero" id="top" data-tone="dark"><span class="horizon" aria-hidden="true"></span><div class="wrap g hgrid sysh">
+ <div class="hcopy">
+  <p class="status cap"><i aria-hidden="true"></i><span>System 01 · n8n automation</span></p>
+  <h1>AI Content <em>Factory</em></h1>
+  <p class="lead">Research → Write → Quality review → Visual → Schedule → Approve → Publish → Learn</p>
   <ol class="pipe" aria-label="Stages"><li>Intake</li><li>Brand memory + source research</li><li>Writer ⇄ Editor quality loop</li><li>Visual + smart scheduling + approval</li><li>Approval buttons &amp; /plan</li><li>Publisher (every 15 minutes)</li><li>Weekly performance analysis + learning loop (Sunday 20:00)</li><li>Error alerts</li></ol>
-  <div class="btns"><a class="btn light" href="mailto:agalarovfuad562@gmail.com?subject=AI%20Content%20Factory">Contact us<span class="ic" aria-hidden="true">→</span></a><a class="btn line" href="#stages">See how it works<span class="ic" aria-hidden="true">↓</span></a></div>
+  <div class="cta"><a class="btn light down main" href="#demo"><span class="fx"></span><span>Try the demo</span><span class="ic" aria-hidden="true"></span></a><a class="btn ghost out" href="mailto:agalarovfuad562@gmail.com?subject=AI%20Content%20Factory%20for%20my%20business"><span class="fx"></span><span>Contact us</span><span class="ic" aria-hidden="true"></span></a></div>
+  <dl class="facts"><div><dt>106</dt><dd>nodes</dd></div><div><dt>8</dt><dd>stages</dd></div><div><dt>30–40 h</dt><dd>saved per month</dd></div><div><dt>$15–60</dt><dd>to run per month</dd></div></dl>
  </div>
- <figure class="map">
-  <div class="mapin"><img src="img/ai-content-factory-map.svg" alt="Overview of the whole AI Content Factory workflow in n8n, with its stages and 106 nodes"></div>
-  <figcaption class="cap">The whole workflow, drawn from its real node layout in n8n.</figcaption>
- </figure>
-</div>
-<div class="wrap"><dl class="stats"><div><dt>106</dt><dd>nodes</dd></div><div><dt>8</dt><dd>stages</dd></div><div><dt>11</dt><dd>features</dd></div><div><dt>30–40 h</dt><dd>saved per month</dd></div><div><dt>$15–60</dt><dd>to run per month</dd></div></dl></div>
-</section>
+ <figure class="hmap"><div class="shell dk"><div class="stage night"><span class="beam" aria-hidden="true"></span><span class="haze" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span><img src="img/ai-content-factory-map.svg" alt="Overview of the whole AI Content Factory workflow in n8n, with its stages and 106 nodes"></div></div>
+  <figcaption class="cap">The whole workflow, drawn from its real node layout in n8n.</figcaption></figure>
+</div></section>
 
-<section class="sec why"><div class="wrap">
- <div class="trio">
-  <div class="pn rv"><span class="cap">The problem</span><p>Small businesses, personal brands and agencies know they should post
+<section class="work" id="work"><div class="wrap">
+ <div class="g whead">
+  <div class="wt rv"><span class="cap">See it work</span><h2>Try the <em>demo</em></h2><p>Pick a sample input and run it. You see each step the real workflow takes, and the message or record it ends with.</p></div>
+ </div>
+ <div class="g demo" id="demo">
+  <div class="dpick rv">
+   <span class="cap">Try it yourself</span>
+   <h3>Run a sample</h3>
+   <p>Pick an idea to send to the bot. The demo shows every step the real workflow takes and the package it sends back.</p>
+   <fieldset class="opts"><legend class="cap">Choose an input</legend><label class="opt"><input type="radio" name="din" value="topic" checked><b>A topic</b><span>&quot;Why small cafés lose their regulars&quot;</span></label><label class="opt"><input type="radio" name="din" value="article"><b>An article link</b><span>An article about the four-day work week</span></label><label class="opt"><input type="radio" name="din" value="youtube"><b>A YouTube link</b><span>A 20-minute podcast episode about pricing</span></label></fieldset>
+   <button type="button" class="btn light main go"><span class="fx"></span><span>Run the demo</span><span class="ic" aria-hidden="true"></span></button>
+   <p class="dnote"><b>Sample data only.</b> Nothing is sent anywhere and no real account is touched. The steps and results show what the real workflow does with this kind of input.</p>
+  </div>
+  <div class="dscreen rv"><div class="shell dk"><div class="stage night"><span class="beam" aria-hidden="true"></span><span class="haze" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span>
+   <div class="scrbar"><span class="cap">AI Content Factory · <span class="dstate">Ready</span></span><span class="tag">Demo · sample data</span></div>
+   <div class="idle"><p>Pick an input on the left and press Run the demo. Each step lights up as the workflow reaches it.</p></div>
+   <div aria-live="polite"><div class="run" data-in="topic" hidden><ol class="log"><li class="ok"><span class="lt">Intake</span><span class="lx">Message received from the owner&#x27;s Telegram account. Messages from anyone else are ignored.</span></li><li class="ok"><span class="lt">Brand memory</span><span class="lx">Brand profile loaded: audience, tone, offer, banned words and last week&#x27;s lessons.</span></li><li class="ok"><span class="lt">Research</span><span class="lx">Searched the web for the topic. Kept 4 facts, each with its source link, and 5 possible hooks.</span></li><li class="ok"><span class="lt">Writer</span><span class="lx">Wrote the package: Instagram carousel, LinkedIn post, X post, TikTok script with a shot list, and an image prompt.</span></li><li class="warn"><span class="lt">Editor</span><span class="lx">Score 6.5 of 10. The X post opens too slowly. Sent back to the writer with notes.</span></li><li class="ok"><span class="lt">Writer</span><span class="lx">Rewrote the X post and tightened the first carousel slide.</span></li><li class="ok"><span class="lt">Editor</span><span class="lx">Score 8.7 of 10. Passed the bar of 8.</span></li><li class="ok"><span class="lt">Visual</span><span class="lx">Post image generated and saved to Google Drive.</span></li><li class="ok"><span class="lt">Schedule</span><span class="lx">Booked the next free best-time slot on each platform. LinkedIn stays on a weekday.</span></li><li class="ok"><span class="lt">Approval</span><span class="lx">Package sent to your Telegram with three buttons.</span></li></ol><div class="out"><span class="cap">Result</span><div class="tg"><div class="tgh"><span class="av" aria-hidden="true"></span><b>Content Factory</b><span class="cap">bot · now</span></div><div class="tgm"><p><b>New package ready.</b> Editor score 8.7 of 10. Image saved. Slots: Instagram Tue 19:00, X Tue 13:00, LinkedIn Wed 09:30.</p></div><div class="tabs" role="tablist"><button type="button" class="tab on" data-tab="0">Instagram</button><button type="button" class="tab" data-tab="1">LinkedIn</button><button type="button" class="tab" data-tab="2">X</button><button type="button" class="tab" data-tab="3">TikTok</button></div><div class="tp on" data-tab="0"><p class="sl">Slide 1 · Your regulars didn't leave for better coffee.</p><p>They left because nobody noticed them. Six small habits that make people come back. Swipe →</p></div><div class="tp" data-tab="1"><p>Most cafés count new customers. Few notice who stopped coming.</p><p>A regular who disappears takes their friends too. Three habits keep them: learn the name, remember the order, and ask after anyone you haven't seen for two weeks.</p></div><div class="tp" data-tab="2"><p>Cafés don't lose regulars to better coffee. They lose them to being forgotten. Learn the name. Remember the order.</p></div><div class="tp" data-tab="3"><p><b>Hook, 0–2 s:</b> "This is why your regulars stopped coming."</p><p><b>Shot 1:</b> a barista writes a name on a cup. <b>Shot 2:</b> the same customer, greeted by name.</p></div><div class="tgbs"><button type="button" class="tgb" data-act="approve">Approve</button><button type="button" class="tgb" data-act="angle">New angle</button><button type="button" class="tgb" data-act="reject">Reject</button></div><p class="tgr" aria-live="polite"></p></div></div></div><div class="run" data-in="article" hidden><ol class="log"><li class="ok"><span class="lt">Intake</span><span class="lx">Message received from the owner&#x27;s Telegram account. Messages from anyone else are ignored.</span></li><li class="ok"><span class="lt">Brand memory</span><span class="lx">Brand profile loaded: audience, tone, offer, banned words and last week&#x27;s lessons.</span></li><li class="ok"><span class="lt">Research</span><span class="lx">Read the full article, then searched the web to check its main claims. Kept the 3 that sources confirm.</span></li><li class="ok"><span class="lt">Writer</span><span class="lx">Wrote the package: Instagram carousel, LinkedIn post, X post, TikTok script with a shot list, and an image prompt.</span></li><li class="warn"><span class="lt">Editor</span><span class="lx">Score 6.5 of 10. The X post opens too slowly. Sent back to the writer with notes.</span></li><li class="ok"><span class="lt">Writer</span><span class="lx">Rewrote the X post and tightened the first carousel slide.</span></li><li class="ok"><span class="lt">Editor</span><span class="lx">Score 8.7 of 10. Passed the bar of 8.</span></li><li class="ok"><span class="lt">Visual</span><span class="lx">Post image generated and saved to Google Drive.</span></li><li class="ok"><span class="lt">Schedule</span><span class="lx">Booked the next free best-time slot on each platform. LinkedIn stays on a weekday.</span></li><li class="ok"><span class="lt">Approval</span><span class="lx">Package sent to your Telegram with three buttons.</span></li></ol><div class="out"><span class="cap">Result</span><div class="tg"><div class="tgh"><span class="av" aria-hidden="true"></span><b>Content Factory</b><span class="cap">bot · now</span></div><div class="tgm"><p><b>New package ready.</b> Editor score 8.7 of 10. Image saved. Slots: Instagram Tue 19:00, X Tue 13:00, LinkedIn Wed 09:30.</p></div><div class="tabs" role="tablist"><button type="button" class="tab on" data-tab="0">Instagram</button><button type="button" class="tab" data-tab="1">LinkedIn</button><button type="button" class="tab" data-tab="2">X</button><button type="button" class="tab" data-tab="3">TikTok</button></div><div class="tp on" data-tab="0"><p class="sl">Slide 1 · Four days, same pay. What changes?</p><p>What teams changed before they cut a day, in six slides. Sources on the last slide.</p></div><div class="tp" data-tab="1"><p>A four-day week is not a gift. It is a redesign of how work gets done.</p><p>The teams that made it work cut meetings first and measured output, not hours. That is where I would start, before changing any contract.</p></div><div class="tp" data-tab="2"><p>The four-day week isn't about Fridays. It's about cutting the work that never mattered.</p></div><div class="tp" data-tab="3"><p><b>Hook, 0–2 s:</b> "Would you take Fridays off for the same pay?"</p><p><b>Shot 1:</b> a calendar with Friday crossed out. <b>Shot 2:</b> a meeting list, cut in half.</p></div><div class="tgbs"><button type="button" class="tgb" data-act="approve">Approve</button><button type="button" class="tgb" data-act="angle">New angle</button><button type="button" class="tgb" data-act="reject">Reject</button></div><p class="tgr" aria-live="polite"></p></div></div></div><div class="run" data-in="youtube" hidden><ol class="log"><li class="ok"><span class="lt">Intake</span><span class="lx">Message received from the owner&#x27;s Telegram account. Messages from anyone else are ignored.</span></li><li class="ok"><span class="lt">Brand memory</span><span class="lx">Brand profile loaded: audience, tone, offer, banned words and last week&#x27;s lessons.</span></li><li class="ok"><span class="lt">Research</span><span class="lx">Pulled the full transcript of the video and picked its 3 strongest moments as angles.</span></li><li class="ok"><span class="lt">Writer</span><span class="lx">Wrote the package: Instagram carousel, LinkedIn post, X post, TikTok script with a shot list, and an image prompt.</span></li><li class="warn"><span class="lt">Editor</span><span class="lx">Score 6.5 of 10. The X post opens too slowly. Sent back to the writer with notes.</span></li><li class="ok"><span class="lt">Writer</span><span class="lx">Rewrote the X post and tightened the first carousel slide.</span></li><li class="ok"><span class="lt">Editor</span><span class="lx">Score 8.7 of 10. Passed the bar of 8.</span></li><li class="ok"><span class="lt">Visual</span><span class="lx">Post image generated and saved to Google Drive.</span></li><li class="ok"><span class="lt">Schedule</span><span class="lx">Booked the next free best-time slot on each platform. LinkedIn stays on a weekday.</span></li><li class="ok"><span class="lt">Approval</span><span class="lx">Package sent to your Telegram with three buttons.</span></li></ol><div class="out"><span class="cap">Result</span><div class="tg"><div class="tgh"><span class="av" aria-hidden="true"></span><b>Content Factory</b><span class="cap">bot · now</span></div><div class="tgm"><p><b>New package ready.</b> Editor score 8.7 of 10. Image saved. Slots: Instagram Tue 19:00, X Tue 13:00, LinkedIn Wed 09:30.</p></div><div class="tabs" role="tablist"><button type="button" class="tab on" data-tab="0">Instagram</button><button type="button" class="tab" data-tab="1">LinkedIn</button><button type="button" class="tab" data-tab="2">X</button><button type="button" class="tab" data-tab="3">TikTok</button></div><div class="tp on" data-tab="0"><p class="sl">Slide 1 · Stop pricing by the hour.</p><p>Three lessons from a 20-minute talk on pricing. Slide 4 changes how you quote.</p></div><div class="tp" data-tab="1"><p>Charging by the hour punishes you for getting faster.</p><p>The fix from this episode: price the result the client gets, show three options, and let the middle one do the selling.</p></div><div class="tp" data-tab="2"><p>If you get faster and earn less, the problem is your pricing, not you.</p></div><div class="tp" data-tab="3"><p><b>Hook, 0–2 s:</b> "You're getting faster and earning less. Here's why."</p><p><b>Shot 1:</b> a timer running. <b>Shot 2:</b> three price cards on a table.</p></div><div class="tgbs"><button type="button" class="tgb" data-act="approve">Approve</button><button type="button" class="tgb" data-act="angle">New angle</button><button type="button" class="tgb" data-act="reject">Reject</button></div><p class="tgr" aria-live="polite"></p></div></div></div></div>
+  </div></div></div>
+ </div>
+ <div class="g dd">
+  <div class="ddh rv"><span class="cap">Scope</span><h2>What it does, <em>and what it won't</em></h2></div>
+  <div class="dcol yes rv"><span class="cap">It does</span><ul><li>Turns one idea into posts for Instagram, LinkedIn, X and a TikTok script</li><li>Reads the source and checks facts on the web, with links</li><li>Has a second AI score every draft and send weak ones back, up to 3 times</li><li>Generates the post image and saves it to Google Drive</li><li>Books the best free time slot on each platform</li><li>Publishes approved posts and retries failures up to 3 times</li><li>Studies each week&#x27;s results and writes the lessons into your brand profile</li></ul></div>
+  <div class="dcol no rv"><span class="cap">It won't</span><ul><li>Post anything before you press Approve</li><li>Take ideas from anyone except your own Telegram account</li><li>Copy one text to every platform</li><li>Book two posts into the same slot</li><li>Post to TikTok by itself: TikTok has no public posting API for this, so you get the script as a reminder to film</li><li>Hide failures: every error reaches you in Telegram</li></ul></div>
+ </div>
+ <div class="g why">
+  <div class="ddh rv"><span class="cap">Why it exists</span><h2>The problem it <em>solves</em></h2></div>
+  <div class="trio3 rv"><span class="cap">The problem</span><p>Small businesses, personal brands and agencies know they should post
 every day on Instagram, LinkedIn, X and TikTok. In practice one good
 post takes 1–2 hours: finding an angle, checking facts, writing a
 different version for each platform, designing an image, picking a time
 and finally posting it by hand. Then nobody looks at the numbers, so the
 next post isn't any better. Most accounts go quiet after two weeks.</p>
 </div>
-  <div class="pn rv"><span class="cap">Who it's for</span><p>Founders, coaches, consultants, e-commerce brands, and agencies that
+  <div class="trio3 rv"><span class="cap">Who it's for</span><p>Founders, coaches, consultants, e-commerce brands, and agencies that
 manage content for several clients (one copy per client).</p>
 </div>
-  <div class="pn rv"><span class="cap">Time saved</span><ul>
+  <div class="trio3 rv"><span class="cap">Time saved</span><ul>
 <li>About 1.5–2 hours per post becomes about 2 minutes of review in
 Telegram.</li>
 <li>At 5 posts a week across 4 platforms, that is roughly <strong>30–40
@@ -189,78 +228,438 @@ feedback loop that keeps improving the content.</li>
  </div>
 </div></section>
 
-<section class="sec dark" id="stages"><div class="wrap">
- <div class="sh rv"><h2>How it <em>works</em></h2><p>8 stages, each one shown as it is built in n8n. Scroll a diagram sideways to see all of it.</p><div class="legend"><span><i style="background:#D8452B"></i>Triggers and schedules</span><span><i style="background:#E8B04B"></i>AI steps</span><span><i style="background:#34A853"></i>Google apps</span><span><i style="background:#38BDF8"></i>Telegram</span><span><i style="background:#B794F6"></i>Web and social APIs</span><span><i style="background:#8A8D93"></i>Logic and code</span></div></div>
- <article class="stage rv">
-  <div class="stx"><span class="sn">1</span><div><h3>Intake</h3><p>Telegram messages, button presses and the Ideas sheet all enter here.
+<section class="room" id="how" data-tone="dark"><div class="wrap">
+ <div class="g rh"><h2 class="rv">How it <em>works</em></h2><p class="rv">8 stages, each drawn from the real workflow in n8n. On a small screen, scroll a diagram sideways to see all of it.</p><div class="legend rv"><span><i style="background:#D8452B"></i>Triggers and schedules</span><span><i style="background:#E8B04B"></i>AI steps</span><span><i style="background:#34A853"></i>Google apps</span><span><i style="background:#38BDF8"></i>Telegram</span><span><i style="background:#B794F6"></i>Web and social APIs</span><span><i style="background:#8A8D93"></i>Logic and code</span></div></div>
+ <div class="g rrow srow">
+  <div class="rlabel rv"><span class="num" aria-hidden="true"><span>01</span></span><div class="label"><h3>Intake</h3><p>Telegram messages, button presses and the Ideas sheet all enter here.
 Only your Telegram user ID is accepted.</p>
 <span class="cap">8 nodes in this stage</span></div></div>
-  <div class="canvas"><img src="img/ai-content-factory-stage-1.svg" alt="Diagram of the Intake stage: 8 connected n8n nodes" loading="lazy" style="min-width:560px"></div>
- </article><article class="stage rv">
-  <div class="stx"><span class="sn">2</span><div><h3>Brand memory + source research</h3><p>Loads the brand profile (voice, audience, banned words, learnings
+  <div class="shell dk rv"><div class="stage night"><div class="canvas"><svg style="min-width:560px" aria-label="Diagram of the Intake stage: 8 connected n8n nodes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" font-family="Geist,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><pattern id="gai-0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2A2C31"/></pattern><marker id="aai-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9z" fill="#6B6E74"/></marker></defs>
+<rect width="1200" height="580" fill="#141518"/><rect width="1200" height="580" fill="url(#gai-0)"/>
+<path d="M160 100C240.0 100 240.0 100 316 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-0)"/>
+<path d="M400 100C480.0 100 480.0 260 556 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-0)"/>
+<path d="M400 100C600.0 100 600.0 260 796 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-0)"/>
+<path d="M160 460C240.0 460 240.0 460 316 460" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-0)"/>
+<path d="M400 460C480.0 460 480.0 460 556 460" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-0)"/>
+<path d="M640 460C720.0 460 720.0 260 796 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-0)"/>
+<path d="M880 260C960.0 260 960.0 260 1036 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-0)"/>
+<rect x="80" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#D8452B" stroke-width="2.5"/><rect x="80" y="60" width="80" height="8" rx="4" fill="#D8452B" opacity=".9"/><text x="120" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">TG</text>
+<text x="120" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Telegram Trigger</text>
+<rect x="320" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="320" y="60" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="360" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Route</text>
+<text x="360" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">What came in?</text>
+<rect x="560" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#38BDF8" stroke-width="2.5"/><rect x="560" y="220" width="80" height="8" rx="4" fill="#38BDF8" opacity=".9"/><text x="600" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">TG</text>
+<text x="600" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Confirm request</text>
+<rect x="80" y="420" width="80" height="80" rx="16" fill="#1E2024" stroke="#D8452B" stroke-width="2.5"/><rect x="80" y="420" width="80" height="8" rx="4" fill="#D8452B" opacity=".9"/><text x="120" y="468" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Clock</text>
+<text x="120" y="524" text-anchor="middle" font-size="14" fill="#C9CACD">Every hour: check</text>
+<text x="120" y="542" text-anchor="middle" font-size="14" fill="#C9CACD">Ideas sheet</text>
+<rect x="320" y="420" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="320" y="420" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="360" y="468" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="360" y="524" text-anchor="middle" font-size="14" fill="#C9CACD">Read new ideas</text>
+<rect x="560" y="420" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="560" y="420" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="600" y="468" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Limit</text>
+<text x="600" y="524" text-anchor="middle" font-size="14" fill="#C9CACD">Max 3 per run</text>
+<rect x="800" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="800" y="220" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="840" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="840" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Normalize request</text>
+<rect x="1040" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1040" y="220" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1080" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Loop</text>
+<text x="1080" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Loop over</text>
+<text x="1080" y="342" text-anchor="middle" font-size="14" fill="#C9CACD">requests</text>
+</svg></div></div></div>
+ </div><div class="g rrow srow">
+  <div class="rlabel rv"><span class="num" aria-hidden="true"><span>02</span></span><div class="label"><h3>Brand memory + source research</h3><p>Loads the brand profile (voice, audience, banned words, learnings
 from past performance), reads the source and runs an AI researcher with
 live web search.</p>
 <span class="cap">10 nodes in this stage</span></div></div>
-  <div class="canvas"><img src="img/ai-content-factory-stage-2.svg" alt="Diagram of the Brand memory + source research stage: 10 connected n8n nodes" loading="lazy" style="min-width:663px"></div>
- </article><article class="stage rv">
-  <div class="stx"><span class="sn">3</span><div><h3>Writer ⇄ Editor quality loop</h3><p>The writer creates platform-native content. A separate AI editor
+  <div class="shell dk rv"><div class="stage night"><div class="canvas"><svg style="min-width:663px" aria-label="Diagram of the Brand memory + source research stage: 10 connected n8n nodes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1580 700" role="img" font-family="Geist,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><pattern id="gai-1" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2A2C31"/></pattern><marker id="aai-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9z" fill="#6B6E74"/></marker></defs>
+<rect width="1580" height="700" fill="#141518"/><rect width="1580" height="700" fill="url(#gai-1)"/>
+<path d="M160 360C240.0 360 240.0 360 316 360" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-1)"/>
+<path d="M400 360C480.0 360 480.0 360 556 360" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-1)"/>
+<path d="M640 360C720.0 360 720.0 200 796 200" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-1)"/>
+<path d="M640 360C720.0 360 720.0 360 796 360" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-1)"/>
+<path d="M640 360C840.0 360 840.0 360 1036 360" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-1)"/>
+<path d="M880 200C960.0 200 960.0 360 1036 360" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-1)"/>
+<path d="M880 360C960.0 360 960.0 360 1036 360" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-1)"/>
+<path d="M1280 542C1280 490 1320 440 1320 402" fill="none" stroke="#7A6A45" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M1460 542C1460 490 1320 440 1320 402" fill="none" stroke="#7A6A45" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M1120 360C1200.0 360 1200.0 360 1276 360" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-1)"/>
+<rect x="80" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="80" y="60" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="120" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">·</text>
+<text x="120" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">All requests done</text>
+<rect x="80" y="320" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="80" y="320" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="120" y="368" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="120" y="424" text-anchor="middle" font-size="14" fill="#C9CACD">Read brand</text>
+<text x="120" y="442" text-anchor="middle" font-size="14" fill="#C9CACD">profile</text>
+<rect x="320" y="320" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="320" y="320" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="360" y="368" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="360" y="424" text-anchor="middle" font-size="14" fill="#C9CACD">Build request</text>
+<text x="360" y="442" text-anchor="middle" font-size="14" fill="#C9CACD">context</text>
+<rect x="560" y="320" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="560" y="320" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="600" y="368" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Route</text>
+<text x="600" y="424" text-anchor="middle" font-size="14" fill="#C9CACD">Source type?</text>
+<rect x="800" y="160" width="80" height="80" rx="16" fill="#1E2024" stroke="#B794F6" stroke-width="2.5"/><rect x="800" y="160" width="80" height="8" rx="4" fill="#B794F6" opacity=".9"/><text x="840" y="208" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">HTTP</text>
+<text x="840" y="264" text-anchor="middle" font-size="14" fill="#C9CACD">Get YouTube</text>
+<text x="840" y="282" text-anchor="middle" font-size="14" fill="#C9CACD">transcript</text>
+<rect x="800" y="320" width="80" height="80" rx="16" fill="#1E2024" stroke="#B794F6" stroke-width="2.5"/><rect x="800" y="320" width="80" height="8" rx="4" fill="#B794F6" opacity=".9"/><text x="840" y="368" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">HTTP</text>
+<text x="840" y="424" text-anchor="middle" font-size="14" fill="#C9CACD">Fetch article</text>
+<rect x="1040" y="320" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1040" y="320" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1080" y="368" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="1080" y="424" text-anchor="middle" font-size="14" fill="#C9CACD">Attach source</text>
+<text x="1080" y="442" text-anchor="middle" font-size="14" fill="#C9CACD">text</text>
+<rect x="1280" y="320" width="80" height="80" rx="16" fill="#1E2024" stroke="#E8B04B" stroke-width="2.5"/><rect x="1280" y="320" width="80" height="8" rx="4" fill="#E8B04B" opacity=".9"/><text x="1320" y="368" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">AI</text>
+<text x="1320" y="424" text-anchor="middle" font-size="14" fill="#C9CACD">AI Researcher</text>
+<text x="1320" y="442" text-anchor="middle" font-size="14" fill="#C9CACD">(web search)</text>
+<circle cx="1280" cy="580" r="34" fill="#1E2024" stroke="#E8B04B" stroke-width="2.5"/><text x="1280" y="586" text-anchor="middle" font-size="16" font-weight="600" fill="#E8B04B">GPT</text>
+<text x="1280" y="644" text-anchor="middle" font-size="14" fill="#C9CACD">AI Researcher</text>
+<text x="1280" y="662" text-anchor="middle" font-size="14" fill="#C9CACD">(web search) ·…</text>
+<circle cx="1460" cy="580" r="34" fill="#1E2024" stroke="#E8B04B" stroke-width="2.5"/><text x="1460" y="586" text-anchor="middle" font-size="16" font-weight="600" fill="#E8B04B">JSON</text>
+<text x="1460" y="644" text-anchor="middle" font-size="14" fill="#C9CACD">AI Researcher</text>
+<text x="1460" y="662" text-anchor="middle" font-size="14" fill="#C9CACD">(web search) ·…</text>
+</svg></div></div></div>
+ </div><div class="g rrow srow">
+  <div class="rlabel rv"><span class="num" aria-hidden="true"><span>03</span></span><div class="label"><h3>Writer ⇄ Editor quality loop</h3><p>The writer creates platform-native content. A separate AI editor
 scores it (0-10) on hook, clarity, brand voice, value and platform fit.
 If the score is below <code>min_quality_score</code> the draft goes back
 to the writer with concrete feedback (max 3 rounds).</p>
 <span class="cap">10 nodes in this stage</span></div></div>
-  <div class="canvas"><img src="img/ai-content-factory-stage-3.svg" alt="Diagram of the Writer ⇄ Editor quality loop stage: 10 connected n8n nodes" loading="lazy" style="min-width:604px"></div>
- </article><article class="stage rv">
-  <div class="stx"><span class="sn">4</span><div><h3>Visual + smart scheduling + approval</h3><p>Generates the image, stores it on Drive with a public link, finds the
+  <div class="shell dk rv"><div class="stage night"><div class="canvas"><svg style="min-width:604px" aria-label="Diagram of the Writer ⇄ Editor quality loop stage: 10 connected n8n nodes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 440" role="img" font-family="Geist,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><pattern id="gai-2" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2A2C31"/></pattern><marker id="aai-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9z" fill="#6B6E74"/></marker></defs>
+<rect width="1440" height="440" fill="#141518"/><rect width="1440" height="440" fill="url(#gai-2)"/>
+<path d="M320 282C320 230 360 180 360 142" fill="none" stroke="#7A6A45" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M500 282C500 230 360 180 360 142" fill="none" stroke="#7A6A45" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M160 100C240.0 100 240.0 100 316 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-2)"/>
+<path d="M400 100C480.0 100 480.0 100 556 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-2)"/>
+<path d="M800 282C800 230 840 180 840 142" fill="none" stroke="#7A6A45" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M980 282C980 230 840 180 840 142" fill="none" stroke="#7A6A45" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M640 100C720.0 100 720.0 100 796 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-2)"/>
+<path d="M880 100C960.0 100 960.0 100 1036 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-2)"/>
+<path d="M1120 100C1200.0 100 1200.0 100 1276 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-2)"/>
+<path d="M1360 100C2000.0 100 -560.0 100 76 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-2)"/>
+<rect x="80" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="80" y="60" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="120" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="120" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Prepare writer</text>
+<text x="120" y="182" text-anchor="middle" font-size="14" fill="#C9CACD">input</text>
+<rect x="320" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#E8B04B" stroke-width="2.5"/><rect x="320" y="60" width="80" height="8" rx="4" fill="#E8B04B" opacity=".9"/><text x="360" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">AI</text>
+<text x="360" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">AI Writer</text>
+<circle cx="320" cy="320" r="34" fill="#1E2024" stroke="#E8B04B" stroke-width="2.5"/><text x="320" y="326" text-anchor="middle" font-size="16" font-weight="600" fill="#E8B04B">GPT</text>
+<text x="320" y="384" text-anchor="middle" font-size="14" fill="#C9CACD">AI Writer · Model</text>
+<circle cx="500" cy="320" r="34" fill="#1E2024" stroke="#E8B04B" stroke-width="2.5"/><text x="500" y="326" text-anchor="middle" font-size="16" font-weight="600" fill="#E8B04B">JSON</text>
+<text x="500" y="384" text-anchor="middle" font-size="14" fill="#C9CACD">AI Writer · JSON</text>
+<rect x="560" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="560" y="60" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="600" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="600" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Attach draft</text>
+<rect x="800" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#E8B04B" stroke-width="2.5"/><rect x="800" y="60" width="80" height="8" rx="4" fill="#E8B04B" opacity=".9"/><text x="840" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">AI</text>
+<text x="840" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">AI Editor</text>
+<text x="840" y="182" text-anchor="middle" font-size="14" fill="#C9CACD">(quality score)</text>
+<circle cx="800" cy="320" r="34" fill="#1E2024" stroke="#E8B04B" stroke-width="2.5"/><text x="800" y="326" text-anchor="middle" font-size="16" font-weight="600" fill="#E8B04B">GPT</text>
+<text x="800" y="384" text-anchor="middle" font-size="14" fill="#C9CACD">AI Editor</text>
+<text x="800" y="402" text-anchor="middle" font-size="14" fill="#C9CACD">(quality score)…</text>
+<circle cx="980" cy="320" r="34" fill="#1E2024" stroke="#E8B04B" stroke-width="2.5"/><text x="980" y="326" text-anchor="middle" font-size="16" font-weight="600" fill="#E8B04B">JSON</text>
+<text x="980" y="384" text-anchor="middle" font-size="14" fill="#C9CACD">AI Editor</text>
+<text x="980" y="402" text-anchor="middle" font-size="14" fill="#C9CACD">(quality score)…</text>
+<rect x="1040" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1040" y="60" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1080" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="1080" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Quality gate</text>
+<rect x="1280" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1280" y="60" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1320" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">IF</text>
+<text x="1320" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Good enough?</text>
+</svg></div></div></div>
+ </div><div class="g rrow srow">
+  <div class="rlabel rv"><span class="num" aria-hidden="true"><span>04</span></span><div class="label"><h3>Visual + smart scheduling + approval</h3><p>Generates the image, stores it on Drive with a public link, finds the
 next free best-time slot per platform, saves the package to the Calendar
 sheet and sends it to you with approval buttons.</p>
 <span class="cap">12 nodes in this stage</span></div></div>
-  <div class="canvas"><img src="img/ai-content-factory-stage-4.svg" alt="Diagram of the Visual + smart scheduling + approval stage: 12 connected n8n nodes" loading="lazy" style="min-width:1008px"></div>
- </article><article class="stage rv">
-  <div class="stx"><span class="sn">5</span><div><h3>Approval buttons &amp; /plan</h3><p>Handles your button presses. Approve → posts go into the publishing
+  <div class="shell dk rv"><div class="stage night"><div class="canvas"><svg style="min-width:1008px" aria-label="Diagram of the Visual + smart scheduling + approval stage: 12 connected n8n nodes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 420" role="img" font-family="Geist,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><pattern id="gai-3" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2A2C31"/></pattern><marker id="aai-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9z" fill="#6B6E74"/></marker></defs>
+<rect width="2400" height="420" fill="#141518"/><rect width="2400" height="420" fill="url(#gai-3)"/>
+<path d="M160 240C240.0 240 240.0 240 316 240" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-3)"/>
+<path d="M400 240C480.0 240 480.0 240 556 240" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-3)"/>
+<path d="M640 240C720.0 240 720.0 240 796 240" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-3)"/>
+<path d="M880 240C960.0 240 960.0 240 1036 240" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-3)"/>
+<path d="M1120 240C1200.0 240 1200.0 100 1276 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-3)"/>
+<path d="M1120 240C1200.0 240 1200.0 300 1276 300" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-3)"/>
+<path d="M1360 100C1440.0 100 1440.0 100 1516 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-3)"/>
+<path d="M1360 300C1440.0 300 1440.0 300 1516 300" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-3)"/>
+<path d="M1600 300C1680.0 300 1680.0 300 1756 300" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-3)"/>
+<path d="M1840 300C1920.0 300 1920.0 200 1996 200" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-3)"/>
+<path d="M2080 200C2160.0 200 2160.0 200 2236 200" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-3)"/>
+<rect x="80" y="200" width="80" height="80" rx="16" fill="#1E2024" stroke="#E8B04B" stroke-width="2.5"/><rect x="80" y="200" width="80" height="8" rx="4" fill="#E8B04B" opacity=".9"/><text x="120" y="248" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">AI</text>
+<text x="120" y="304" text-anchor="middle" font-size="14" fill="#C9CACD">Generate post</text>
+<text x="120" y="322" text-anchor="middle" font-size="14" fill="#C9CACD">image</text>
+<rect x="320" y="200" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="320" y="200" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="360" y="248" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Drive</text>
+<text x="360" y="304" text-anchor="middle" font-size="14" fill="#C9CACD">Save image to</text>
+<text x="360" y="322" text-anchor="middle" font-size="14" fill="#C9CACD">Drive</text>
+<rect x="560" y="200" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="560" y="200" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="600" y="248" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Drive</text>
+<text x="600" y="304" text-anchor="middle" font-size="14" fill="#C9CACD">Make image public</text>
+<rect x="800" y="200" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="800" y="200" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="840" y="248" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="840" y="304" text-anchor="middle" font-size="14" fill="#C9CACD">Read scheduled</text>
+<text x="840" y="322" text-anchor="middle" font-size="14" fill="#C9CACD">posts</text>
+<rect x="1040" y="200" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1040" y="200" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1080" y="248" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="1080" y="304" text-anchor="middle" font-size="14" fill="#C9CACD">Build calendar</text>
+<text x="1080" y="322" text-anchor="middle" font-size="14" fill="#C9CACD">row</text>
+<rect x="1280" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1280" y="60" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1320" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="1320" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Calendar row only</text>
+<rect x="1520" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="1520" y="60" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="1560" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="1560" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Save package to</text>
+<text x="1560" y="182" text-anchor="middle" font-size="14" fill="#C9CACD">Calendar</text>
+<rect x="1280" y="260" width="80" height="80" rx="16" fill="#1E2024" stroke="#38BDF8" stroke-width="2.5"/><rect x="1280" y="260" width="80" height="8" rx="4" fill="#38BDF8" opacity=".9"/><text x="1320" y="308" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">TG</text>
+<text x="1320" y="364" text-anchor="middle" font-size="14" fill="#C9CACD">Send preview</text>
+<text x="1320" y="382" text-anchor="middle" font-size="14" fill="#C9CACD">image</text>
+<rect x="1520" y="260" width="80" height="80" rx="16" fill="#1E2024" stroke="#38BDF8" stroke-width="2.5"/><rect x="1520" y="260" width="80" height="8" rx="4" fill="#38BDF8" opacity=".9"/><text x="1560" y="308" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">TG</text>
+<text x="1560" y="364" text-anchor="middle" font-size="14" fill="#C9CACD">Ask for approval</text>
+<rect x="1760" y="260" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1760" y="260" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1800" y="308" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">IF</text>
+<text x="1800" y="364" text-anchor="middle" font-size="14" fill="#C9CACD">Came from Ideas</text>
+<text x="1800" y="382" text-anchor="middle" font-size="14" fill="#C9CACD">sheet?</text>
+<rect x="2000" y="160" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="2000" y="160" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="2040" y="208" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="2040" y="264" text-anchor="middle" font-size="14" fill="#C9CACD">Idea status → in</text>
+<text x="2040" y="282" text-anchor="middle" font-size="14" fill="#C9CACD">review</text>
+<rect x="2240" y="160" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="2240" y="160" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="2280" y="208" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="2280" y="264" text-anchor="middle" font-size="14" fill="#C9CACD">Update idea row</text>
+</svg></div></div></div>
+ </div><div class="g rrow srow">
+  <div class="rlabel rv"><span class="num" aria-hidden="true"><span>05</span></span><div class="label"><h3>Approval buttons &amp; /plan</h3><p>Handles your button presses. Approve → posts go into the publishing
 queue. New angle → the whole pipeline runs again with a different angle.
 Reject → archived. <code>/plan</code> shows what is scheduled.</p>
 <span class="cap">16 nodes in this stage</span></div></div>
-  <div class="canvas"><img src="img/ai-content-factory-stage-5.svg" alt="Diagram of the Approval buttons &amp; /plan stage: 16 connected n8n nodes" loading="lazy" style="min-width:705px"></div>
- </article><article class="stage rv">
-  <div class="stx"><span class="sn">6</span><div><h3>Publisher (every 15 minutes)</h3><p>Publishes every approved post whose time has come. Instagram via the
+  <div class="shell dk rv"><div class="stage night"><div class="canvas"><svg style="min-width:705px" aria-label="Diagram of the Approval buttons &amp; /plan stage: 16 connected n8n nodes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 760" role="img" font-family="Geist,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><pattern id="gai-4" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2A2C31"/></pattern><marker id="aai-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9z" fill="#6B6E74"/></marker></defs>
+<rect width="1680" height="760" fill="#141518"/><rect width="1680" height="760" fill="url(#gai-4)"/>
+<path d="M160 260C240.0 260 240.0 260 316 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-4)"/>
+<path d="M400 260C480.0 260 480.0 260 556 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-4)"/>
+<path d="M640 260C720.0 260 720.0 260 796 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-4)"/>
+<path d="M1120 100C1200.0 100 1200.0 100 1276 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-4)"/>
+<path d="M1360 100C1440.0 100 1440.0 100 1516 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-4)"/>
+<path d="M880 260C960.0 260 960.0 100 1036 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-4)"/>
+<path d="M880 260C960.0 260 960.0 260 1036 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-4)"/>
+<path d="M880 260C960.0 260 960.0 420 1036 420" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-4)"/>
+<path d="M1120 260C1200.0 260 1200.0 260 1276 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-4)"/>
+<path d="M1360 260C1440.0 260 1440.0 260 1516 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-4)"/>
+<path d="M1120 420C1200.0 420 1200.0 420 1276 420" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-4)"/>
+<path d="M1360 420C1440.0 420 1440.0 420 1516 420" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-4)"/>
+<path d="M160 640C240.0 640 240.0 640 316 640" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-4)"/>
+<path d="M400 640C480.0 640 480.0 640 556 640" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-4)"/>
+<rect x="80" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="80" y="220" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="120" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="120" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Parse button</text>
+<rect x="320" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#38BDF8" stroke-width="2.5"/><rect x="320" y="220" width="80" height="8" rx="4" fill="#38BDF8" opacity=".9"/><text x="360" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">TG</text>
+<text x="360" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Answer button</text>
+<rect x="560" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="560" y="220" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="600" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="600" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Find package</text>
+<rect x="800" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="800" y="220" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="840" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Route</text>
+<text x="840" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Decision</text>
+<rect x="1040" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1040" y="60" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1080" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="1080" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Mark approved</text>
+<rect x="1280" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="1280" y="60" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="1320" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="1320" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Save approval</text>
+<rect x="1520" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#38BDF8" stroke-width="2.5"/><rect x="1520" y="60" width="80" height="8" rx="4" fill="#38BDF8" opacity=".9"/><text x="1560" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">TG</text>
+<text x="1560" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Show approved</text>
+<rect x="1040" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1040" y="220" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1080" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="1080" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Mark for new</text>
+<text x="1080" y="342" text-anchor="middle" font-size="14" fill="#C9CACD">angle</text>
+<rect x="1280" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="1280" y="220" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="1320" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="1320" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Save rewrite</text>
+<text x="1320" y="342" text-anchor="middle" font-size="14" fill="#C9CACD">status</text>
+<rect x="1520" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1520" y="220" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1560" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="1560" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Build rewrite</text>
+<text x="1560" y="342" text-anchor="middle" font-size="14" fill="#C9CACD">request</text>
+<rect x="1040" y="380" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1040" y="380" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1080" y="428" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="1080" y="484" text-anchor="middle" font-size="14" fill="#C9CACD">Mark rejected</text>
+<rect x="1280" y="380" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="1280" y="380" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="1320" y="428" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="1320" y="484" text-anchor="middle" font-size="14" fill="#C9CACD">Save rejection</text>
+<rect x="1520" y="380" width="80" height="80" rx="16" fill="#1E2024" stroke="#38BDF8" stroke-width="2.5"/><rect x="1520" y="380" width="80" height="8" rx="4" fill="#38BDF8" opacity=".9"/><text x="1560" y="428" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">TG</text>
+<text x="1560" y="484" text-anchor="middle" font-size="14" fill="#C9CACD">Show rejected</text>
+<rect x="80" y="600" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="80" y="600" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="120" y="648" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="120" y="704" text-anchor="middle" font-size="14" fill="#C9CACD">Read approved</text>
+<text x="120" y="722" text-anchor="middle" font-size="14" fill="#C9CACD">queue</text>
+<rect x="320" y="600" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="320" y="600" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="360" y="648" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="360" y="704" text-anchor="middle" font-size="14" fill="#C9CACD">Format queue</text>
+<rect x="560" y="600" width="80" height="80" rx="16" fill="#1E2024" stroke="#38BDF8" stroke-width="2.5"/><rect x="560" y="600" width="80" height="8" rx="4" fill="#38BDF8" opacity=".9"/><text x="600" y="648" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">TG</text>
+<text x="600" y="704" text-anchor="middle" font-size="14" fill="#C9CACD">Send queue</text>
+</svg></div></div></div>
+ </div><div class="g rrow srow">
+  <div class="rlabel rv"><span class="num" aria-hidden="true"><span>06</span></span><div class="label"><h3>Publisher (every 15 minutes)</h3><p>Publishes every approved post whose time has come. Instagram via the
 Graph API (container → publish), LinkedIn with image, X post. TikTok has
 no public posting API for this, so you get the script as a filming
 reminder. Any failure is recorded on the row and sent to you; the post
 is retried next run (max 3 tries).</p>
 <span class="cap">17 nodes in this stage</span></div></div>
-  <div class="canvas"><img src="img/ai-content-factory-stage-6.svg" alt="Diagram of the Publisher (every 15 minutes) stage: 17 connected n8n nodes" loading="lazy" style="min-width:1108px"></div>
- </article><article class="stage rv">
-  <div class="stx"><span class="sn">7</span><div><h3>Weekly performance analysis + learning loop (Sunday 20:00)</h3><p>Pulls real metrics for last week's Instagram and X posts, ranks posts
+  <div class="shell dk rv"><div class="stage night"><div class="canvas"><svg style="min-width:1108px" aria-label="Diagram of the Publisher (every 15 minutes) stage: 17 connected n8n nodes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2640 720" role="img" font-family="Geist,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><pattern id="gai-5" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2A2C31"/></pattern><marker id="aai-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9z" fill="#6B6E74"/></marker></defs>
+<rect width="2640" height="720" fill="#141518"/><rect width="2640" height="720" fill="url(#gai-5)"/>
+<path d="M160 340C240.0 340 240.0 340 316 340" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M400 340C480.0 340 480.0 340 556 340" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M640 340C720.0 340 720.0 340 796 340" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M880 340C960.0 340 960.0 340 1036 340" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M1120 340C1200.0 340 1200.0 100 1276 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M1120 340C1200.0 340 1200.0 260 1276 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M1120 340C1200.0 340 1200.0 420 1276 420" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M1120 340C1200.0 340 1200.0 580 1276 580" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M1360 100C1440.0 100 1440.0 100 1516 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M1360 100C1680.0 100 1680.0 500 1996 500" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M1360 260C1440.0 260 1440.0 260 1516 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M1360 260C1680.0 260 1680.0 500 1996 500" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M1600 100C1800.0 100 1800.0 260 1996 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M1600 100C1800.0 100 1800.0 500 1996 500" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M1600 260C1800.0 260 1800.0 260 1996 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M1600 260C1800.0 260 1800.0 500 1996 500" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M1360 420C1680.0 420 1680.0 260 1996 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M1360 420C1680.0 420 1680.0 500 1996 500" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M1360 580C1680.0 580 1680.0 260 1996 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M1360 580C1680.0 580 1680.0 500 1996 500" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M2080 260C2160.0 260 2160.0 260 2236 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M2080 500C2160.0 500 2160.0 440 2236 440" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M2080 500C2160.0 500 2160.0 600 2236 600" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<path d="M2320 440C2400.0 440 2400.0 440 2476 440" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-5)"/>
+<rect x="80" y="300" width="80" height="80" rx="16" fill="#1E2024" stroke="#D8452B" stroke-width="2.5"/><rect x="80" y="300" width="80" height="8" rx="4" fill="#D8452B" opacity=".9"/><text x="120" y="348" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Clock</text>
+<text x="120" y="404" text-anchor="middle" font-size="14" fill="#C9CACD">Every 15 minutes</text>
+<rect x="320" y="300" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="320" y="300" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="360" y="348" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="360" y="404" text-anchor="middle" font-size="14" fill="#C9CACD">Publisher: read</text>
+<text x="360" y="422" text-anchor="middle" font-size="14" fill="#C9CACD">brand</text>
+<rect x="560" y="300" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="560" y="300" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="600" y="348" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="600" y="404" text-anchor="middle" font-size="14" fill="#C9CACD">Publisher: read</text>
+<text x="600" y="422" text-anchor="middle" font-size="14" fill="#C9CACD">approved</text>
+<rect x="800" y="300" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="800" y="300" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="840" y="348" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="840" y="404" text-anchor="middle" font-size="14" fill="#C9CACD">Find due posts</text>
+<rect x="1040" y="300" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1040" y="300" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1080" y="348" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Route</text>
+<text x="1080" y="404" text-anchor="middle" font-size="14" fill="#C9CACD">Which platform?</text>
+<rect x="1280" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#B794F6" stroke-width="2.5"/><rect x="1280" y="60" width="80" height="8" rx="4" fill="#B794F6" opacity=".9"/><text x="1320" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Meta</text>
+<text x="1320" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">IG: create media</text>
+<text x="1320" y="182" text-anchor="middle" font-size="14" fill="#C9CACD">container</text>
+<rect x="1520" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#B794F6" stroke-width="2.5"/><rect x="1520" y="60" width="80" height="8" rx="4" fill="#B794F6" opacity=".9"/><text x="1560" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Meta</text>
+<text x="1560" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">IG: publish</text>
+<rect x="1280" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#B794F6" stroke-width="2.5"/><rect x="1280" y="220" width="80" height="8" rx="4" fill="#B794F6" opacity=".9"/><text x="1320" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">HTTP</text>
+<text x="1320" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">LI: download</text>
+<text x="1320" y="342" text-anchor="middle" font-size="14" fill="#C9CACD">image</text>
+<rect x="1520" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#B794F6" stroke-width="2.5"/><rect x="1520" y="220" width="80" height="8" rx="4" fill="#B794F6" opacity=".9"/><text x="1560" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">in</text>
+<text x="1560" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">LI: publish post</text>
+<rect x="1280" y="380" width="80" height="80" rx="16" fill="#1E2024" stroke="#B794F6" stroke-width="2.5"/><rect x="1280" y="380" width="80" height="8" rx="4" fill="#B794F6" opacity=".9"/><text x="1320" y="428" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">X</text>
+<text x="1320" y="484" text-anchor="middle" font-size="14" fill="#C9CACD">X: publish post</text>
+<rect x="1280" y="540" width="80" height="80" rx="16" fill="#1E2024" stroke="#38BDF8" stroke-width="2.5"/><rect x="1280" y="540" width="80" height="8" rx="4" fill="#38BDF8" opacity=".9"/><text x="1320" y="588" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">TG</text>
+<text x="1320" y="644" text-anchor="middle" font-size="14" fill="#C9CACD">TikTok: filming</text>
+<text x="1320" y="662" text-anchor="middle" font-size="14" fill="#C9CACD">reminder</text>
+<rect x="2000" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="2000" y="220" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="2040" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="2040" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Record success</text>
+<rect x="2240" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="2240" y="220" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="2280" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="2280" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Save publish</text>
+<text x="2280" y="342" text-anchor="middle" font-size="14" fill="#C9CACD">result</text>
+<rect x="2000" y="460" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="2000" y="460" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="2040" y="508" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="2040" y="564" text-anchor="middle" font-size="14" fill="#C9CACD">Record failure</text>
+<rect x="2240" y="400" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="2240" y="400" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="2280" y="448" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="2280" y="504" text-anchor="middle" font-size="14" fill="#C9CACD">Failure row</text>
+<rect x="2480" y="400" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="2480" y="400" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="2520" y="448" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="2520" y="504" text-anchor="middle" font-size="14" fill="#C9CACD">Save failure</text>
+<rect x="2240" y="560" width="80" height="80" rx="16" fill="#1E2024" stroke="#38BDF8" stroke-width="2.5"/><rect x="2240" y="560" width="80" height="8" rx="4" fill="#38BDF8" opacity=".9"/><text x="2280" y="608" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">TG</text>
+<text x="2280" y="664" text-anchor="middle" font-size="14" fill="#C9CACD">Alert: publishing</text>
+<text x="2280" y="682" text-anchor="middle" font-size="14" fill="#C9CACD">problem</text>
+</svg></div></div></div>
+ </div><div class="g rrow srow">
+  <div class="rlabel rv"><span class="num" aria-hidden="true"><span>07</span></span><div class="label"><h3>Weekly performance analysis + learning loop (Sunday 20:00)</h3><p>Pulls real metrics for last week's Instagram and X posts, ranks posts
 by engagement, and an AI analyst explains what worked. The lessons are
 saved to the Brand sheet (<code>learnings</code>) so every future post
 is written with them, and 5 new ideas are queued in the Ideas sheet
 automatically.</p>
 <span class="cap">21 nodes in this stage</span></div></div>
-  <div class="canvas"><img src="img/ai-content-factory-stage-7.svg" alt="Diagram of the Weekly performance analysis + learning loop (Sunday 20:00) stage: 21 connected n8n nodes" loading="lazy" style="min-width:1209px"></div>
- </article><article class="stage rv">
-  <div class="stx"><span class="sn">8</span><div><h3>Error alerts</h3><p>If any step crashes, you get a Telegram message with the failed node
+  <div class="shell dk rv"><div class="stage night"><div class="canvas"><svg style="min-width:1209px" aria-label="Diagram of the Weekly performance analysis + learning loop (Sunday 20:00) stage: 21 connected n8n nodes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2880 600" role="img" font-family="Geist,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><pattern id="gai-6" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2A2C31"/></pattern><marker id="aai-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9z" fill="#6B6E74"/></marker></defs>
+<rect width="2880" height="600" fill="#141518"/><rect width="2880" height="600" fill="url(#gai-6)"/>
+<path d="M160 260C240.0 260 240.0 260 316 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<path d="M400 260C480.0 260 480.0 260 556 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<path d="M640 260C720.0 260 720.0 260 796 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<path d="M880 260C960.0 260 960.0 160 1036 160" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<path d="M880 260C960.0 260 960.0 360 1036 360" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<path d="M1120 160C1200.0 160 1200.0 160 1276 160" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<path d="M1120 360C1200.0 360 1200.0 360 1276 360" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<path d="M1360 160C1440.0 160 1440.0 160 1516 160" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<path d="M1360 360C1440.0 360 1440.0 360 1516 360" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<path d="M1600 160C1680.0 160 1680.0 260 1756 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<path d="M1600 360C1680.0 360 1680.0 260 1756 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<path d="M1840 260C1920.0 260 1920.0 260 1996 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<path d="M2240 442C2240 390 2280 340 2280 302" fill="none" stroke="#7A6A45" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M2420 442C2420 390 2280 340 2280 302" fill="none" stroke="#7A6A45" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M2080 260C2160.0 260 2160.0 260 2236 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<path d="M2560 100C2640.0 100 2640.0 100 2716 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<path d="M2560 260C2640.0 260 2640.0 260 2716 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<path d="M2560 420C2640.0 420 2640.0 420 2716 420" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<path d="M2320 260C2400.0 260 2400.0 100 2476 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<path d="M2320 260C2400.0 260 2400.0 260 2476 260" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<path d="M2320 260C2400.0 260 2400.0 420 2476 420" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-6)"/>
+<rect x="80" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#D8452B" stroke-width="2.5"/><rect x="80" y="220" width="80" height="8" rx="4" fill="#D8452B" opacity=".9"/><text x="120" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Clock</text>
+<text x="120" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Every Sunday</text>
+<text x="120" y="342" text-anchor="middle" font-size="14" fill="#C9CACD">20:00</text>
+<rect x="320" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="320" y="220" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="360" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="360" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Analytics: read</text>
+<text x="360" y="342" text-anchor="middle" font-size="14" fill="#C9CACD">brand</text>
+<rect x="560" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="560" y="220" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="600" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="600" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Analytics: read</text>
+<text x="600" y="342" text-anchor="middle" font-size="14" fill="#C9CACD">calendar</text>
+<rect x="800" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="800" y="220" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="840" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="840" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Posts from last 7</text>
+<text x="840" y="342" text-anchor="middle" font-size="14" fill="#C9CACD">days</text>
+<rect x="1040" y="120" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1040" y="120" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1080" y="168" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Filter</text>
+<text x="1080" y="224" text-anchor="middle" font-size="14" fill="#C9CACD">Instagram posts</text>
+<rect x="1040" y="320" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1040" y="320" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1080" y="368" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Filter</text>
+<text x="1080" y="424" text-anchor="middle" font-size="14" fill="#C9CACD">X posts</text>
+<rect x="1280" y="120" width="80" height="80" rx="16" fill="#1E2024" stroke="#B794F6" stroke-width="2.5"/><rect x="1280" y="120" width="80" height="8" rx="4" fill="#B794F6" opacity=".9"/><text x="1320" y="168" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Meta</text>
+<text x="1320" y="224" text-anchor="middle" font-size="14" fill="#C9CACD">IG: get insights</text>
+<rect x="1280" y="320" width="80" height="80" rx="16" fill="#1E2024" stroke="#B794F6" stroke-width="2.5"/><rect x="1280" y="320" width="80" height="8" rx="4" fill="#B794F6" opacity=".9"/><text x="1320" y="368" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">HTTP</text>
+<text x="1320" y="424" text-anchor="middle" font-size="14" fill="#C9CACD">X: get metrics</text>
+<rect x="1520" y="120" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1520" y="120" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1560" y="168" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="1560" y="224" text-anchor="middle" font-size="14" fill="#C9CACD">Normalize IG</text>
+<text x="1560" y="242" text-anchor="middle" font-size="14" fill="#C9CACD">metrics</text>
+<rect x="1520" y="320" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1520" y="320" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1560" y="368" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="1560" y="424" text-anchor="middle" font-size="14" fill="#C9CACD">Normalize X</text>
+<text x="1560" y="442" text-anchor="middle" font-size="14" fill="#C9CACD">metrics</text>
+<rect x="1760" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="1760" y="220" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="1800" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Merge</text>
+<text x="1800" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Combine metrics</text>
+<rect x="2000" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="2000" y="220" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="2040" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="2040" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Performance table</text>
+<rect x="2240" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#E8B04B" stroke-width="2.5"/><rect x="2240" y="220" width="80" height="8" rx="4" fill="#E8B04B" opacity=".9"/><text x="2280" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">AI</text>
+<text x="2280" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">AI Performance</text>
+<text x="2280" y="342" text-anchor="middle" font-size="14" fill="#C9CACD">Analyst</text>
+<circle cx="2240" cy="480" r="34" fill="#1E2024" stroke="#E8B04B" stroke-width="2.5"/><text x="2240" y="486" text-anchor="middle" font-size="16" font-weight="600" fill="#E8B04B">GPT</text>
+<text x="2240" y="544" text-anchor="middle" font-size="14" fill="#C9CACD">AI Performance</text>
+<text x="2240" y="562" text-anchor="middle" font-size="14" fill="#C9CACD">Analyst · Model</text>
+<circle cx="2420" cy="480" r="34" fill="#1E2024" stroke="#E8B04B" stroke-width="2.5"/><text x="2420" y="486" text-anchor="middle" font-size="16" font-weight="600" fill="#E8B04B">JSON</text>
+<text x="2420" y="544" text-anchor="middle" font-size="14" fill="#C9CACD">AI Performance</text>
+<text x="2420" y="562" text-anchor="middle" font-size="14" fill="#C9CACD">Analyst · JSON</text>
+<rect x="2480" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="2480" y="60" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="2520" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="2520" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Save learnings</text>
+<text x="2520" y="182" text-anchor="middle" font-size="14" fill="#C9CACD">row</text>
+<rect x="2720" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="2720" y="60" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="2760" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="2760" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Update brand</text>
+<text x="2760" y="182" text-anchor="middle" font-size="14" fill="#C9CACD">learnings</text>
+<rect x="2480" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="2480" y="220" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="2520" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="2520" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">New idea rows</text>
+<rect x="2720" y="220" width="80" height="80" rx="16" fill="#1E2024" stroke="#34A853" stroke-width="2.5"/><rect x="2720" y="220" width="80" height="8" rx="4" fill="#34A853" opacity=".9"/><text x="2760" y="268" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Sheets</text>
+<text x="2760" y="324" text-anchor="middle" font-size="14" fill="#C9CACD">Queue new ideas</text>
+<rect x="2480" y="380" width="80" height="80" rx="16" fill="#1E2024" stroke="#8A8D93" stroke-width="2.5"/><rect x="2480" y="380" width="80" height="8" rx="4" fill="#8A8D93" opacity=".9"/><text x="2520" y="428" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">{ }</text>
+<text x="2520" y="484" text-anchor="middle" font-size="14" fill="#C9CACD">Format weekly</text>
+<text x="2520" y="502" text-anchor="middle" font-size="14" fill="#C9CACD">report</text>
+<rect x="2720" y="380" width="80" height="80" rx="16" fill="#1E2024" stroke="#38BDF8" stroke-width="2.5"/><rect x="2720" y="380" width="80" height="8" rx="4" fill="#38BDF8" opacity=".9"/><text x="2760" y="428" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">TG</text>
+<text x="2760" y="484" text-anchor="middle" font-size="14" fill="#C9CACD">Send weekly</text>
+<text x="2760" y="502" text-anchor="middle" font-size="14" fill="#C9CACD">report</text>
+</svg></div></div></div>
+ </div><div class="g rrow srow">
+  <div class="rlabel rv"><span class="num" aria-hidden="true"><span>08</span></span><div class="label"><h3>Error alerts</h3><p>If any step crashes, you get a Telegram message with the failed node
 and error. Set this workflow as its own <em>Error workflow</em> in
 Workflow Settings and replace <code>YOUR_TELEGRAM_CHAT_ID</code>.</p>
 <span class="cap">2 nodes in this stage</span></div></div>
-  <div class="canvas"><img src="img/ai-content-factory-stage-8.svg" alt="Diagram of the Error alerts stage: 2 connected n8n nodes" loading="lazy" style="min-width:560px"></div>
- </article>
+  <div class="shell dk rv"><div class="stage night"><div class="canvas"><svg style="min-width:560px" aria-label="Diagram of the Error alerts stage: 2 connected n8n nodes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" role="img" font-family="Geist,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><pattern id="gai-7" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2A2C31"/></pattern><marker id="aai-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9z" fill="#6B6E74"/></marker></defs>
+<rect width="480" height="220" fill="#141518"/><rect width="480" height="220" fill="url(#gai-7)"/>
+<path d="M160 100C240.0 100 240.0 100 316 100" fill="none" stroke="#55585E" stroke-width="2.4" marker-end="url(#aai-7)"/>
+<rect x="80" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#D8452B" stroke-width="2.5"/><rect x="80" y="60" width="80" height="8" rx="4" fill="#D8452B" opacity=".9"/><text x="120" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">Error</text>
+<text x="120" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">On workflow error</text>
+<rect x="320" y="60" width="80" height="80" rx="16" fill="#1E2024" stroke="#38BDF8" stroke-width="2.5"/><rect x="320" y="60" width="80" height="8" rx="4" fill="#38BDF8" opacity=".9"/><text x="360" y="108" text-anchor="middle" font-size="17" font-weight="650" fill="#F3F3F1">TG</text>
+<text x="360" y="164" text-anchor="middle" font-size="14" fill="#C9CACD">Alert: workflow</text>
+<text x="360" y="182" text-anchor="middle" font-size="14" fill="#C9CACD">error</text>
+</svg></div></div></div>
+ </div>
 </div></section>
 
-<section class="sec" id="features"><div class="wrap">
- <div class="sh rv"><h2>What it <em>does</em></h2><div class="intro"><p>You send one idea to a Telegram bot: a topic, an article link or a
+<section class="feat" id="features"><div class="wrap">
+ <div class="g"><div class="ph rv"><span class="cap">11 features</span><h2>What it <em>does</em></h2><div><p>You send one idea to a Telegram bot: a topic, an article link or a
 YouTube link. You can also add a row to a Google Sheet. The system
 handles everything from there.</p>
 </div></div>
- <ul class="fgrid"><li class="rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4M5 5h14l1 8v6H4v-6z"/></svg><span class="fn">01</span><h3>Intake from anywhere</h3><p>Topics, article links and YouTube links come in through a private
+ <ul class="fgrid"><li class="fc rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4M5 5h14l1 8v6H4v-6z"/></svg><span class="fn">01</span><h3>Intake from anywhere</h3><p>Topics, article links and YouTube links come in through a private
 Telegram bot. Only the owner's Telegram ID is accepted. Ideas can also
 be queued in an <em>Ideas</em> sheet.</p>
-</li><li class="rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10"/></svg><span class="fn">02</span><h3>Brand memory</h3><p>Every run loads the brand profile: audience, tone of voice, offer,
+</li><li class="fc rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10"/></svg><span class="fn">02</span><h3>Brand memory</h3><p>Every run loads the brand profile: audience, tone of voice, offer,
 call to action, language, banned words, visual style, and the lessons
 learned from past performance.</p>
-</li><li class="rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 1 0 14a7 7 0 0 1 0-14zM16 16l4 4"/></svg><span class="fn">03</span><h3>Real research, not guessing</h3><p>The system reads the source itself: the full YouTube transcript or
+</li><li class="fc rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 1 0 14a7 7 0 0 1 0-14zM16 16l4 4"/></svg><span class="fn">03</span><h3>Real research, not guessing</h3><p>The system reads the source itself: the full YouTube transcript or
 the article text. An AI researcher with live web search then finds the
 strongest angle, key facts with their sources, and 3–5 hooks.</p>
-</li><li class="rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg><span class="fn">04</span><h3>Platform-native writing</h3><p>An AI writer produces a complete package:</p>
+</li><li class="fc rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg><span class="fn">04</span><h3>Platform-native writing</h3><p>An AI writer produces a complete package:</p>
 <ul>
 <li>an Instagram caption and carousel slides,</li>
 <li>a LinkedIn post,</li>
@@ -269,17 +668,17 @@ strongest angle, key facts with their sources, and 3–5 hooks.</p>
 <li>an image prompt. Each piece follows the rules of its own platform.
 It is not one text copied four times.</li>
 </ul>
-</li><li class="rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9c-4-2-7-5-7-9V6zM9 12l2 2l4-4"/></svg><span class="fn">05</span><h3>Writer ⇄ Editor quality loop</h3><p>A second AI acts as a strict editor. It scores the package from 0 to
+</li><li class="fc rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9c-4-2-7-5-7-9V6zM9 12l2 2l4-4"/></svg><span class="fn">05</span><h3>Writer ⇄ Editor quality loop</h3><p>A second AI acts as a strict editor. It scores the package from 0 to
 10 on hook, clarity, brand voice, value and platform fit. If the score
 is below the owner's bar, the draft goes back to the writer with
 concrete feedback. It can go back up to 3 times. Weak content never
 reaches the owner.</p>
-</li><li class="rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5l4 4l3-3l4 4M15 9h.01"/></svg><span class="fn">06</span><h3>Visuals</h3><p>The post image is generated with OpenAI's image model and stored in
+</li><li class="fc rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5l4 4l3-3l4 4M15 9h.01"/></svg><span class="fn">06</span><h3>Visuals</h3><p>The post image is generated with OpenAI's image model and stored in
 Google Drive with a shareable link.</p>
-</li><li class="rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"/></svg><span class="fn">07</span><h3>Smart scheduling</h3><p>For each platform the system picks the next free "best time" slot
+</li><li class="fc rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"/></svg><span class="fn">07</span><h3>Smart scheduling</h3><p>For each platform the system picks the next free "best time" slot
 from the brand settings. It never books two posts in one slot and keeps
 LinkedIn to weekdays.</p>
-</li><li class="rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5l4 1a2 2 0 0 1 2 2l-1 7H9l-4-5l1-1l3 1"/></svg><span class="fn">08</span><h3>Human approval</h3><p>The finished package arrives in Telegram with three buttons:</p>
+</li><li class="fc rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5l4 1a2 2 0 0 1 2 2l-1 7H9l-4-5l1-1l3 1"/></svg><span class="fn">08</span><h3>Human approval</h3><p>The finished package arrives in Telegram with three buttons:</p>
 <ul>
 <li>✅ <strong>Approve</strong> queues it for publishing,</li>
 <li>✍️ <strong>New angle</strong> reruns the whole pipeline with a
@@ -287,7 +686,7 @@ different angle,</li>
 <li>❌ <strong>Reject</strong> archives it. <code>/plan</code> shows the
 upcoming queue.</li>
 </ul>
-</li><li class="rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8l-6 16l-3-6zM11 14l9-10"/></svg><span class="fn">09</span><h3>Auto-publishing with retries</h3><p>Every 15 minutes, approved posts go out at their slot:</p>
+</li><li class="fc rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8l-6 16l-3-6zM11 14l9-10"/></svg><span class="fn">09</span><h3>Auto-publishing with retries</h3><p>Every 15 minutes, approved posts go out at their slot:</p>
 <ul>
 <li>Instagram through the Graph API (create a media container, then
 publish),</li>
@@ -297,20 +696,18 @@ post is retried on the next run (up to 3 tries). TikTok offers no public
 posting API for this use, so the owner gets the script as a filming
 reminder at the right time.</li>
 </ul>
-</li><li class="rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg><span class="fn">10</span><h3>Learning loop</h3><p>Every Sunday the system pulls real metrics for the week's Instagram
+</li><li class="fc rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg><span class="fn">10</span><h3>Learning loop</h3><p>Every Sunday the system pulls real metrics for the week's Instagram
 and X posts and ranks them by engagement. An AI analyst explains what
 worked and why. The lessons are written back into the Brand sheet, so
 every future post uses them, and 5 new ideas are queued
 automatically.</p>
-</li><li class="rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg><span class="fn">11</span><h3>Error alerts</h3><p>If any step fails, the owner gets a Telegram message with the failed
+</li><li class="fc rv"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg><span class="fn">11</span><h3>Error alerts</h3><p>If any step fails, the owner gets a Telegram message with the failed
 step and the error.</p>
-</li></ul>
-</div></section>
-
-<section class="sec soft" id="run"><div class="wrap">
- <div class="sh rv"><h2>Tools and <em>running cost</em></h2><p>Everything the system uses, with a rough monthly cost for each service.</p></div>
- <div class="chips rv"><span>OpenAI</span><span>Telegram</span><span>Google Sheets</span><span>Google Drive</span><span>Instagram</span><span>LinkedIn</span><span>X</span><span>Supadata</span></div>
- <div class="table rv"><table>
+</li></ul></div>
+ <div class="g cost" id="cost">
+  <div class="ph rv" style="grid-column:1/span 8"><span class="cap">Running it</span><h2>Tools and <em>cost</em></h2><p>Everything the system uses, with a rough monthly cost for each service.</p></div>
+  <div class="chips2 rv"><span>OpenAI</span><span>Telegram</span><span>Google Sheets</span><span>Google Drive</span><span>Instagram</span><span>LinkedIn</span><span>X</span><span>Supadata</span></div>
+  <div class="tbl rv"><table>
 <thead>
 <tr class="header">
 <th>Service</th>
@@ -375,20 +772,129 @@ Page)</td>
 month</strong>, depending on how many posts you make and where n8n runs.
 Prices are rough estimates from December 2026 and change over time.</p>
 </div>
+ </div>
 </div></section>
-
-<section class="ctc"><div class="wrap">
- <h2 class="rv">Want this system <em>for your business?</em></h2>
- <p class="lead rv">I set it up for your accounts, your data and your way of working.</p>
- <div class="btns rv"><a class="btn light" href="mailto:agalarovfuad562@gmail.com?subject=AI%20Content%20Factory">Contact us<span class="ic" aria-hidden="true">→</span></a></div>
- <div class="next rv"><span class="cap">Other systems</span><a class="nx" href="senior-ai-accountant.html"><span class="cap">System 02</span><b>Senior AI Accountant</b><span class="ar" aria-hidden="true">→</span></a><a class="nx" href="competitor-market-intelligence.html"><span class="cap">System 03</span><b>Competitor &amp; Market Intelligence</b><span class="ar" aria-hidden="true">→</span></a></div>
- <footer><a href="../">← All work</a><span>© 2026 Fuad Agalarov</span></footer>
-</div></section>
+<section class="ctc" id="contact" data-tone="dark">
+ <div class="wrap g ch">
+  <h2 class="rv">Want this system <em>for your business?</em></h2>
+  <p class="lead rv">I set it up for your accounts, your data and your way of working, then show you how to run it.</p>
+ </div>
+ <div class="cstage" id="cstage">
+  <span class="beam" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span>
+  <div class="wrap">
+   <span class="cap">Write to me directly</span>
+   <span class="user">Fuad Agalarov</span>
+   <span class="user-r" aria-hidden="true">Fuad Agalarov</span>
+   <a class="btn light out main" href="mailto:agalarovfuad562@gmail.com?subject=AI%20Content%20Factory%20for%20my%20business"><span class="fx"></span><span>Contact us</span><span class="ic" aria-hidden="true"></span></a>
+  </div>
+ </div>
+ <div class="wrap others"><a href="senior-ai-accountant.html"><span class="cap">System 02</span><b>Senior AI Accountant</b><span class="ar" aria-hidden="true">→</span></a><a href="competitor-market-intelligence.html"><span class="cap">System 03</span><b>Competitor &amp; Market Intelligence</b><span class="ar" aria-hidden="true">→</span></a></div>
+ <footer><div class="wrap">
+  <span>© 2026 Fuad Agalarov · AI video ads, n8n automations, Shorts editing</span>
+  <span>All videos and images were made with AI. Concept and spec ads are not client work. Demos use sample data.</span>
+ </div></footer>
+</section>
 </main>
 <script>
-{document.body.classList.remove('no-js');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));}
+var ACTS={"approve": "Approved. The posts are queued for their slots and go out on time. You get a Telegram message after each one.", "angle": "Starting again from research with a different angle. The new package comes back here when it is ready.", "reject": "Rejected and archived. Nothing will be posted."};
+
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* lights up on scroll */
+const els=document.querySelectorAll('.rv,.steps,.cstage');
+if(!('IntersectionObserver' in window)||RM){els.forEach(e=>e.classList.add('in'));document.querySelectorAll('.steps li').forEach(li=>li.classList.add('lit'))}
+else{
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);
+  if(t.classList.contains('steps'))t.querySelectorAll('li').forEach((li,i)=>setTimeout(()=>li.classList.add('lit'),350+i*520));
+ }),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+ els.forEach(e=>io.observe(e));
+}
+
+/* nav changes tone over dark rooms */
+if('IntersectionObserver' in window){
+ const nav=$('nav'),dark=new Set();
+ const tio=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?dark.add(e.target):dark.delete(e.target));nav.classList.toggle('dark',dark.size>0)},{rootMargin:'-36px 0px -92% 0px'});
+ document.querySelectorAll('[data-tone="dark"]').forEach(s=>tio.observe(s));
+}
+
+/* buttons: magnetic pull + ripple */
+if(!RM){
+ document.querySelectorAll('.btn').forEach(b=>{
+  if(FINE){
+   b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left-r.width/2)*.16).toFixed(1)+'px');b.style.setProperty('--my',((e.clientY-r.top-r.height/2)*.32).toFixed(1)+'px')});
+   b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','0px');b.style.setProperty('--my','0px')});
+  }
+  b.addEventListener('pointerdown',e=>{const h=b.querySelector('.fx');if(!h)return;const r=h.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height)*2.2;s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;h.appendChild(s);setTimeout(()=>s.remove(),800)});
+ });
+}
+
+/* the contact light leans toward the pointer (desktop only) */
+if(FINE&&!RM&&$('cstage')){
+ const el=$('cstage');
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;el.style.setProperty('--lx',(.5+(x-.5)*.4).toFixed(3))});
+ el.addEventListener('pointerleave',()=>el.style.setProperty('--lx','.5'));
+}
+
+/* video: one at a time, with sound */
+const vids=[...document.querySelectorAll('.phone video')];
+document.querySelectorAll('.phone').forEach(ph=>{
+ const v=ph.querySelector('video'),b=ph.querySelector('.play');if(!v||!b)return;
+ const show=()=>b.classList.toggle('on',!v.paused);
+ b.addEventListener('click',()=>{
+  if(v.paused){vids.forEach(o=>{if(o!==v)o.pause()});v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}else v.pause();
+ });
+ v.addEventListener('click',()=>v.pause());
+ v.addEventListener('play',show);v.addEventListener('pause',show);v.addEventListener('ended',()=>{v.load();show()});
+});
+
+/* ?ref=kings-loot → "Hi Kings Loot team", and the brand name in the e-mail subject */
+(()=>{const r=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();
+ if(!/^[a-z0-9][a-z0-9-]{1,39}$/.test(r))return;
+ const name=r.split('-').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
+ const pill=document.querySelector('.hero .status span');
+ if(pill)pill.textContent='Hi '+name+' team, this page is for you';
+ const m=document.querySelector('.cstage a[href^="mailto:"]');
+ if(m)m.href=m.href.replace(/subject=[^&]*/,'subject='+encodeURIComponent('Work for '+name));
+})();
+
+/* visit log: one row per visit, video play and contact click, into Supabase (insert-only table), as on the ad page */
+const SB_URL='https://mnzvpswjeldihozzokpm.supabase.co',SB_KEY='sb_publishable_nR2o5i1oDP6xyXrQ2wKc6w_mIppUemk';
+const geo=(()=>{try{const c=sessionStorage.getItem('geo');if(c)return Promise.resolve(JSON.parse(c))}catch(e){}
+ return Promise.race([fetch('https://get.geojs.io/v1/ip/geo.json').then(r=>r.json()).then(d=>{const g={city:d.city||null,region:d.region||null,country:d.country||null,org:d.organization_name||null};
+  try{sessionStorage.setItem('geo',JSON.stringify(g))}catch(e){}return g}),new Promise(r=>setTimeout(()=>r({}),2500))]).catch(()=>({}))})();
+const track=(event,extra={})=>{
+ if(!SB_URL||!SB_KEY||!/github\.io$/.test(location.hostname))return;
+ const q=new URLSearchParams(location.search),ua=navigator.userAgent;
+ const row={event,ref:q.get('ref')||q.get('utm_source')||null,path:location.pathname,referrer:document.referrer||null,
+  device:/Mobi|Android|iPhone|iPad/.test(ua)?'mobile':'desktop',screen:screen.width+'x'+screen.height,...extra};
+ geo.then(g=>fetch(SB_URL+'/rest/v1/site_events',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({...row,...g})})).catch(()=>{});
+};
+track('visit');
+document.querySelectorAll('.phone video').forEach(v=>v.addEventListener('play',()=>{if(!v.dataset.logged){v.dataset.logged=1;track('play',{video:v.src.split('/').pop().replace('.mp4','')})}}));
+document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.addEventListener('click',()=>track('contact')));
+
+(function(){
+ var D=document.querySelector('.demo');if(!D)return;
+ var go=D.querySelector('.go'),idle=D.querySelector('.idle'),st=D.querySelector('.dstate'),timers=[];
+ var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function reset(){timers.forEach(clearTimeout);timers=[];
+  D.querySelectorAll('.run').forEach(function(r){r.hidden=true;r.querySelectorAll('.log li').forEach(function(l){l.classList.remove('on')});
+   r.querySelector('.out').classList.remove('on');r.querySelectorAll('.tgr').forEach(function(p){p.textContent=''})});
+  idle.hidden=false;st.textContent='Ready'}
+ go.addEventListener('click',function(){reset();idle.hidden=true;
+  var v=D.querySelector('input[name="din"]:checked').value,r=D.querySelector('.run[data-in="'+v+'"]'),lis=r.querySelectorAll('.log li'),step=red?0:650;
+  r.hidden=false;st.textContent='Running';
+  lis.forEach(function(l,i){timers.push(setTimeout(function(){l.classList.add('on')},step*(i+1)))});
+  timers.push(setTimeout(function(){r.querySelector('.out').classList.add('on');st.textContent='Finished · try the buttons'},step*(lis.length+1)+(red?0:250)))});
+ D.querySelectorAll('input[name="din"]').forEach(function(i){i.addEventListener('change',reset)});
+ D.addEventListener('click',function(e){
+  var b=e.target.closest('.tgb');if(b){b.closest('.tg').querySelector('.tgr').textContent=ACTS[b.getAttribute('data-act')]||''}
+  var t=e.target.closest('.tab');if(t){var w=t.closest('.out');w.querySelectorAll('.tab,.tp').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-tab')===t.getAttribute('data-tab'))})}});
+})();
+
+window.__lOK=true;
 </script>
 </body>
 </html>

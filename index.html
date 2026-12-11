@@ -3,364 +3,247 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fuad Agalarov · AI video ads, n8n automations and Shorts editing</title>
+<title>Fuad Agalarov · AI video ads, n8n automations and Shorts</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="description" content="All of Fuad Agalarov's work in one place: AI video ads for e-commerce brands, advanced n8n automation systems, and YouTube Shorts editing.">
-<meta property="og:title" content="Fuad Agalarov · All work">
-<meta property="og:description" content="AI video ads, n8n automation systems and YouTube Shorts editing, in one place.">
+<meta name="description" content="AI video ads for e-commerce brands, advanced n8n automation systems for businesses, and YouTube Shorts editing.">
+<meta property="og:title" content="Fuad Agalarov · AI video ads, n8n automations and Shorts">
+<meta property="og:description" content="AI video ads for e-commerce brands, advanced n8n automation systems for businesses, and YouTube Shorts editing.">
 <meta property="og:image" content="media/poster-kingsloot-spec.jpg">
 <meta name="theme-color" content="#0E0F11">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<script>
+/* reveal gating: content is only hidden while the page script is alive. If it never confirms, everything is shown. */
+(function(d){d.classList.add('js');setTimeout(function(){if(!window.__lOK)d.classList.remove('js')},2500)})(document.documentElement);
+</script>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 <style>
-:root{
- --wall:#F1F1EE;--paper:#FAFAF8;--ink:#111315;--stone:#62656A;--rule:#D7D8D3;--plinth:#E4E4E0;
- --night:#0E0F11;--night2:#17181B;--night3:#1E2024;--silver:#A9ABB0;--dim:#A2A4A9;--sig:#D8452B;--sig2:#BE3920;
- --f:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--m:'Geist Mono',ui-monospace,Menlo,monospace;
- --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.32,.72,0,1);--gut:max(4vw,20px)
-}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--wall);color:var(--ink);font:400 17px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
-img,video{max-width:100%;display:block}
-a{color:inherit}p{margin:0}
-h1,h2,h3{margin:0;font-weight:640;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
-h1 em,h2 em{font-style:normal;font-weight:180}
-.wrap{max-width:1320px;margin:0 auto;padding:0 var(--gut)}
-.cap{font:500 13px/1.4 var(--m);letter-spacing:-.01em;color:var(--stone)}
-:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+/* hub: the same gallery, now with three rooms. Everything not here comes from site.css. */
+.hgrid{align-items:end}
+.tiles{grid-column:8/span 5;display:grid;gap:12px;position:relative;z-index:2}
+.tile{display:block;padding:6px;border-radius:34px;background:rgba(255,255,255,.03);box-shadow:0 0 0 1px rgba(255,255,255,.07);color:#F3F3F1;text-decoration:none;transition:transform .7s var(--spring),box-shadow .5s var(--ease)}
+.tile .tin{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 18px;padding:20px 20px 20px 22px;border-radius:28px;
+ background:radial-gradient(60% 60% at 85% 0%,#1E2024 0%,rgba(30,32,36,0) 70%),linear-gradient(180deg,#121316,#0C0D0F);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(255,255,255,.04)}
+.tile .n{grid-row:1/3;font:100 clamp(48px,4vw,64px)/.8 var(--f);letter-spacing:-.06em;color:#F3F3F1;transition:color .6s var(--ease)}
+.tile h3{font-size:clamp(19px,1.5vw,22px);font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.tile p{grid-column:2;font-size:14.5px;line-height:1.5;color:var(--dim)}
+.tile .ar{grid-row:1/3;grid-column:3;width:40px;height:40px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:background .45s var(--ease),transform .6s var(--spring)}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+.tile:hover .n{color:var(--sig)}.tile:hover .ar{background:var(--sig);transform:translateY(2px)}
+.tile .new{display:inline-block;margin-left:8px;vertical-align:3px;padding:3px 7px;border-radius:6px;background:var(--sig);color:#fff;font:500 11px/1 var(--m);letter-spacing:0}
 
-/* nav */
-.nav{position:fixed;top:12px;left:0;right:0;z-index:40;padding:0 12px}
-.navin{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:5px 5px 5px 18px;border-radius:16px;background:rgba(22,23,26,.66);color:#F3F3F1;
- backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);box-shadow:0 0 0 1px rgba(255,255,255,.09),0 12px 32px -18px rgba(0,0,0,.6);transition:background .5s var(--ease),color .5s var(--ease)}
-.nav.light .navin{background:rgba(250,250,248,.8);color:var(--ink);box-shadow:0 0 0 1px rgba(17,19,21,.07),0 12px 32px -18px rgba(17,19,21,.35)}
-.logo{font:620 16px/1 var(--f);letter-spacing:-.02em;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center;gap:10px;white-space:nowrap}
-.logo svg{width:22px;height:22px}
-.nl{display:flex}
-.nl a{font-size:15px;font-weight:500;text-decoration:none;opacity:.72;min-height:44px;padding:0 13px;display:inline-flex;align-items:center;border-radius:10px;transition:opacity .3s,background .3s}
-.nl a:hover{opacity:1;background:rgba(127,127,127,.14)}
-.nbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:#F3F3F1;color:var(--ink);text-decoration:none;font:560 15px/1 var(--f);transition:background .3s,color .3s}
-.nav.light .nbtn{background:var(--ink);color:#fff}
-.nbtn:hover,.nav.light .nbtn:hover{background:var(--sig);color:#fff}
-@media(max-width:860px){.nl{display:none}}
+/* 01 ads: the plinths in rows of three */
+.ads{row-gap:clamp(64px,7vw,100px);margin-bottom:clamp(80px,9vw,140px);align-items:start}
+.ads .piece{grid-column:span 4}
+.ads .piece:nth-child(3n+2){margin-top:clamp(40px,5vw,80px)}
+.ads .stage{min-height:clamp(500px,44vw,620px)}
+.ads .stage .device{--w:clamp(190px,15vw,230px)}
+.ads .lbl{margin-top:24px}
+.film{margin-bottom:clamp(90px,10vw,150px);align-items:end}
+.film .shell{grid-column:1/span 8}
+.film .stage{padding:clamp(40px,4vw,64px) clamp(20px,3vw,48px) 0}
+.film .device.wide{--w:100%;width:100%;max-width:760px}
+.film .lbl{grid-column:9/span 4}
+.more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:28px}
+.more p{max-width:30em;color:var(--stone)}
+.more .cta{margin-top:0}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:6px 6px 6px 20px;border-radius:12px;border:0;background:var(--ink);color:#fff;text-decoration:none;font:560 15.5px/1.2 var(--f);letter-spacing:-.01em;cursor:pointer;transition:background .35s var(--ease),transform .5s var(--spring)}
-.btn .ic{width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,.13);display:grid;place-items:center;font-size:17px;transition:transform .5s var(--spring)}
-.btn:hover{background:var(--sig)}.btn:hover .ic{transform:translateX(3px)}
-.btn:active{transform:scale(.97)}
-.btn.light{background:#F3F3F1;color:var(--ink)}.btn.light .ic{background:rgba(17,19,21,.07)}
-.btn.light:hover{background:var(--sig);color:#fff}
-.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
-.btn.line .ic{background:rgba(127,127,127,.12)}
-.btn.line:hover{background:var(--sig);color:#fff;box-shadow:none}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
+/* 02 automations: the dark room, one row per system */
+.room .rh p{grid-column:1/span 6;margin-top:24px;color:var(--dim);font-size:clamp(17px,1.3vw,19px);max-width:30em}
+.sys .stage{min-height:0;padding:clamp(22px,2.6vw,40px);align-content:center}
+.sys .stage img{position:relative;width:100%;border-radius:18px;box-shadow:0 40px 60px -40px rgba(0,0,0,.9)}
+.sys .mini{display:flex;flex-wrap:wrap;gap:8px 26px;margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+.sys .mini dt{font:560 clamp(20px,1.7vw,26px)/1.1 var(--f);letter-spacing:-.035em;white-space:nowrap}
+.sys .mini dd{margin:4px 0 0;font-size:14px;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chips span{font:500 13px/1 var(--m);padding:8px 10px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:#D9DADC}
+.sys .cta{margin-top:24px}
+.kf{grid-column:6/span 7;list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;counter-reset:k}
+.kf li{counter-increment:k;display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px;color:#D9DADC}
+.kf li::before{content:counter(k,decimal-leading-zero);font:500 13px/1.6 var(--m);color:var(--sig)}
+.note{margin-top:clamp(40px,4vw,64px);font-size:14px;color:var(--dim)}
 
-/* hero + panel */
-.hero{position:relative;isolation:isolate;overflow:clip;color:#F3F3F1;padding:clamp(124px,12vw,170px) 0 clamp(80px,8vw,120px);
- background:radial-gradient(60% 60% at 80% 0%,#202227 0%,rgba(32,34,39,0) 60%),radial-gradient(50% 50% at 0% 100%,#16171B 0%,rgba(22,23,27,0) 70%),linear-gradient(180deg,#0B0C0E,#111215)}
-.hero::before{content:"";position:absolute;z-index:-1;left:50%;top:-40%;width:120%;height:120%;transform:translateX(-50%);pointer-events:none;
- background:conic-gradient(from 158deg at 50% 0%,transparent 0deg,rgba(255,246,234,.06) 10deg,rgba(255,250,242,.12) 22deg,rgba(255,246,234,.06) 34deg,transparent 44deg);-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent);mask-image:linear-gradient(180deg,#000 40%,transparent)}
-.status{display:inline-flex;align-items:center;gap:12px;color:var(--dim);margin-bottom:28px}
-.status i{width:8px;height:8px;background:var(--sig);box-shadow:0 0 0 4px rgba(216,69,43,.18)}
-.hero h1{font-size:clamp(46px,7.6vw,120px);line-height:.92;letter-spacing:-.058em;font-weight:620;max-width:11em}
-.hero h1 em{background:linear-gradient(180deg,#F1F2F3,#B9BBC0 46%,#7D7F85);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{margin-top:26px;font-size:clamp(17px,1.35vw,20px);line-height:1.6;max-width:36em;color:#B9BBC0}
-.panel{margin-top:clamp(48px,5vw,72px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.tile{position:relative;display:flex;flex-direction:column;min-height:290px;padding:22px;border-radius:24px;text-decoration:none;overflow:hidden;isolation:isolate;
- background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);transition:transform .7s var(--spring),box-shadow .5s var(--ease),background .5s var(--ease)}
-.tile:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 30px 60px -30px rgba(0,0,0,.8);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03))}
-.tile .top{display:flex;justify-content:space-between;align-items:center;color:var(--dim)}
-.tile .arr{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#F3F3F1;transition:background .4s,transform .6s var(--spring)}
-.tile:hover .arr{background:var(--sig);transform:translateY(3px)}
-.tile h3{margin-top:auto;font-size:clamp(26px,2.3vw,34px);letter-spacing:-.04em;color:#F3F3F1}
-.tile p{margin-top:10px;color:#A9ABB0;font-size:15.5px;line-height:1.5;max-width:26em}
-.tile .kpi{display:flex;gap:22px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
-.tile .kpi b{display:block;font:580 22px/1.1 var(--f);letter-spacing:-.03em;color:#F3F3F1}
-.tile .kpi span{font:500 12px/1.4 var(--m);color:var(--dim)}
-.tile .peek{position:absolute;z-index:-1;right:-14px;top:52px;display:flex;gap:8px;opacity:.5;transition:opacity .6s var(--ease),transform .9s var(--spring)}
-.tile:hover .peek{opacity:.75;transform:translateY(-6px)}
-.tile .peek img{width:64px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:0 10px 24px -10px #000}
-.tile .peek img:nth-child(2){margin-top:22px}.tile .peek img:nth-child(3){margin-top:8px}
-.tile .peek::after{content:"";position:absolute;inset:-2px;background:linear-gradient(90deg,#141518 0%,rgba(20,21,24,0) 40%),linear-gradient(0deg,#141518 0%,rgba(20,21,24,0) 55%)}
-.flow{position:absolute;z-index:-1;right:18px;top:62px;width:210px;opacity:.55;transition:opacity .6s}
-.tile:hover .flow{opacity:.85}
-.tile .badge{font:500 12px/1 var(--m);padding:6px 9px;border-radius:7px;background:rgba(216,69,43,.18);color:#F0A595}
-@media(max-width:960px){.panel{grid-template-columns:1fr}.tile{min-height:250px}}
+/* 03 shorts: the process steps, four of them */
+.proc .steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.proc .after{grid-column:1/-1;margin-top:clamp(56px,6vw,90px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding-top:28px}
+.proc .after p{max-width:34em;color:var(--stone)}
+.proc .after .cta{margin-top:0}
+.btn.dark{background:var(--ink);color:#fff}
 
-/* sections */
-.sec{padding:clamp(88px,9vw,140px) 0}
-.sh{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,40px);align-items:end;margin-bottom:clamp(44px,5vw,72px)}
-.sh .n{font:100 clamp(80px,10vw,150px)/.8 var(--f);letter-spacing:-.07em;color:#CDCEC9}
-.sh h2{font-size:clamp(42px,6vw,92px);letter-spacing:-.055em;line-height:.92}
-.sh h2 em{color:#8C8E93}
-.sh p{margin-top:16px;max-width:38em;color:var(--stone)}
-@media(max-width:700px){.sh{grid-template-columns:1fr}.sh .n{font-size:72px}}
-.ads{background:var(--paper);border-radius:36px 36px 0 0;margin-top:-34px;position:relative;z-index:2}
+@media(max-width:1180px){.tiles{grid-column:8/span 5}.ads .piece{grid-column:span 6}.ads .piece:nth-child(n){margin-top:0}.film .shell{grid-column:1/-1}.film .lbl{grid-column:1/span 8;margin-top:28px}.proc .steps.four{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px}}
+@media(max-width:900px){.tiles{grid-column:1/-1}.kf{grid-column:1/-1;grid-template-columns:1fr}.room .rh p{grid-column:1/-1}.proc .steps.four{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.ads .piece{grid-column:1/-1}}
 
-/* ads */
-.feat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;margin-bottom:clamp(28px,3vw,40px)}
-.media{position:relative;overflow:hidden;background:#222327;border-radius:22px;box-shadow:0 30px 60px -36px rgba(17,19,21,.6)}
-.media img,.media video{width:100%;height:100%;object-fit:cover}
-.media.wide{aspect-ratio:16/9}
-.media.tall{aspect-ratio:9/16;border-radius:20px}
-.pl{position:absolute;inset:0;border:0;padding:0;background:transparent;cursor:pointer;display:grid;place-items:center}
-.pl span{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.88);position:relative;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);transition:transform .5s var(--spring),background .3s}
-.pl span::after{content:"";position:absolute;left:50%;top:50%;margin:-10px 0 0 -6px;border-left:17px solid var(--ink);border-top:10px solid transparent;border-bottom:10px solid transparent}
-.pl:hover span{transform:scale(1.1);background:var(--sig)}.pl:hover span::after{border-left-color:#fff}
-.pl.on{display:none}
-.lbl h3{font-size:clamp(24px,2.4vw,36px);letter-spacing:-.04em}
-.lbl .cap{display:block;margin-top:10px}
-.lbl p{margin-top:12px;color:var(--stone);font-size:16px}
-.tag{display:inline-block;margin-top:14px;font:500 12px/1 var(--m);padding:6px 9px;border-radius:7px;background:var(--plinth);color:var(--stone)}
-.tag.red{background:rgba(216,69,43,.12);color:var(--sig2)}
-.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
-.strip .lbl h3{font-size:18px;letter-spacing:-.02em;margin-top:14px;line-height:1.2}
-.strip .lbl .cap{margin-top:6px}
-@media(max-width:1000px){.feat{grid-template-columns:1fr}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:560px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.more{margin-top:clamp(40px,4vw,60px);display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--rule)}
-.more p{color:var(--stone);max-width:34em}
-
-/* automations */
-.auto{background:var(--night);color:#F3F3F1}
-.auto .sh .n{color:#2A2C30}.auto .sh h2 em{color:#7D7F85}.auto .sh p{color:var(--dim)}
-.cards{display:grid;gap:18px}
-.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(22px,3vw,48px);padding:clamp(24px,3vw,40px);border-radius:28px;
- background:linear-gradient(180deg,var(--night3),var(--night2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:box-shadow .5s var(--ease)}
-.card:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
-.card .no{font:500 13px/1 var(--m);color:var(--sig)}
-.card h3{margin-top:14px;font-size:clamp(30px,3.3vw,48px);letter-spacing:-.05em}
-.card .tl{margin-top:14px;color:#B9BBC0;font-size:16.5px;max-width:30em}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:26px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.12)}
-.stats div{padding:14px 10px 0 0}
-.stats dt{font:580 clamp(22px,2vw,28px)/1.1 var(--f);letter-spacing:-.035em}
-.stats dd{margin:6px 0 0;font:500 12px/1.4 var(--m);color:var(--dim)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
-.chips span{font:500 12.5px/1 var(--m);padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.07);color:#D5D6D9}
-.card .btns{margin-top:28px}
-.thumb{display:block;margin-top:22px;padding:6px;border-radius:18px;background:#141518;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:box-shadow .4s}.thumb:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}.thumb img{width:100%;border-radius:13px}
-.feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
-.feats li{padding:16px;border-radius:16px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-.feats b{display:block;font:580 15.5px/1.3 var(--f);letter-spacing:-.01em}
-.feats span{display:block;margin-top:6px;font-size:14px;line-height:1.5;color:#A2A4A9}
-.ftitle{grid-column:1/-1;font:500 13px/1 var(--m);color:var(--dim);padding:2px 0 6px}
-@media(max-width:1000px){.card{grid-template-columns:1fr}}
-@media(max-width:560px){.feats{grid-template-columns:1fr}}
-.note{margin-top:28px;color:var(--dim);font-size:14.5px;max-width:52em}
-
-/* shorts */
-.shorts{background:var(--wall)}
-.sbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,3vw,48px);padding:clamp(24px,3vw,44px);border-radius:28px;background:var(--paper);box-shadow:0 0 0 1px var(--rule)}
-.sbox h3{font-size:clamp(28px,3vw,42px);letter-spacing:-.045em}
-.sbox p{margin-top:14px;color:var(--stone)}
-.sbox ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:s}
-.sbox li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:16px;border-radius:16px;background:var(--wall)}
-.sbox li::before{content:counter(s,decimal-leading-zero);font:500 13px/44px var(--m);text-align:center;border-radius:10px;background:var(--paper);color:var(--sig)}
-.sbox li b{display:block;font-weight:600;letter-spacing:-.01em;margin-top:2px}
-.sbox li span{display:block;font-size:15px;color:var(--stone);margin-top:4px}
-.sbox .btns{margin-top:28px}
-@media(max-width:900px){.sbox{grid-template-columns:1fr}}
-
-/* contact */
-.ctc{background:var(--night);color:#F3F3F1;text-align:center;padding:clamp(96px,10vw,150px) 0 40px}
-.ctc h2{font-size:clamp(40px,6vw,88px);letter-spacing:-.055em;max-width:12em;margin:0 auto}
-.ctc h2 em{color:#7D7F85}
-.ctc .lead{margin:22px auto 0}
-.ctc .btns{justify-content:center;margin-top:36px}
-footer{margin-top:clamp(80px,8vw,120px);padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;color:var(--dim);font-size:13.5px;text-align:left}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1.2s var(--spring)}
-.rv.in{opacity:1;transform:none}
-.no-js .rv{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
-<body class="no-js">
-<header class="nav" id="nav"><div class="navin">
- <a class="logo" href="#top"><svg viewBox="60 58 84 84" aria-hidden="true"><path fill="currentColor" d="M70 60H134V78H90V140H70ZM96 88V118L122 103Z"/></svg>Fuad Agalarov</a>
+<body>
+<header class="nav dark" id="nav"><div class="navin">
+ <a class="logo" href="#top"><svg class="mk" viewBox="60 58 84 84" aria-hidden="true"><path fill="currentColor" d="M70 60H134V78H90V140H70ZM96 88V118L122 103Z"/></svg>Fuad Agalarov</a>
  <nav class="nl" aria-label="Sections"><a href="#work">Video ads</a><a href="#automations">Automations</a><a href="#shorts">Shorts</a></nav>
- <a class="nbtn" href="#contact">Contact</a>
+ <a class="btn sm" href="#contact"><span class="fx"></span><span>Contact us</span><span class="ic" aria-hidden="true"></span></a>
 </div></header>
-
 <main>
-<section class="hero" id="top" data-tone="dark"><div class="wrap">
- <p class="status cap"><i aria-hidden="true"></i>Open for new projects</p>
- <h1>All my work, <em>in one place.</em></h1>
- <p class="lead">I make AI video ads for e-commerce brands, build advanced n8n automation systems for businesses, and edit YouTube Shorts. Pick a section to see the work.</p>
-
- <div class="panel" role="list">
-  <a class="tile" href="#work" role="listitem">
-   <span class="peek" aria-hidden="true"><img src="media/poster-pet-bed.jpg" alt=""><img src="media/poster-car-projector.jpg" alt=""><img src="media/poster-washer.jpg" alt=""></span>
-   <span class="top"><span class="cap">01 · Video</span><span class="arr" aria-hidden="true">↓</span></span>
-   <h3>AI Video Ads</h3>
-   <p>Short UGC-style ads made from product photos, for TikTok, Reels and Meta.</p>
-   <span class="kpi"><span><b>6</b>ads on show</span><span><b>3 days</b>delivery</span></span>
-  </a>
-  <a class="tile" href="#automations" role="listitem">
-   <svg class="flow" viewBox="0 0 210 110" fill="none" aria-hidden="true">
-    <g stroke="rgba(255,255,255,.35)" stroke-width="1.2"><path d="M34 22H70M106 22C124 22 124 55 142 55M106 88C124 88 124 55 142 55M34 22C52 22 52 88 70 88M178 55H196"/></g>
-    <g fill="#1E2024" stroke="rgba(255,255,255,.5)" stroke-width="1.2"><rect x="4" y="10" width="30" height="24" rx="6"/><rect x="70" y="10" width="36" height="24" rx="6"/><rect x="70" y="76" width="36" height="24" rx="6"/><rect x="142" y="43" width="36" height="24" rx="6"/></g>
-    <circle cx="196" cy="55" r="5" fill="#D8452B"/>
-   </svg>
-   <span class="top"><span class="cap">02 · Automation</span><span class="arr" aria-hidden="true">↓</span></span>
-   <h3>n8n Automations</h3>
-   <p>Complete AI systems for content, accounting and competitor research.</p>
-   <span class="kpi"><span><b>3</b>systems</span><span><b>423</b>nodes in total</span></span>
-  </a>
-  <a class="tile" href="#shorts" role="listitem">
-   <span class="top"><span class="cap">03 · Editing</span><span class="badge">New</span></span>
-   <h3>YouTube Shorts editing</h3>
-   <p>Long videos and podcast episodes cut into vertical Shorts with captions.</p>
-   <span class="kpi"><span><b>9:16</b>vertical</span><span><b>Captions</b>included</span></span>
-  </a>
+<section class="hero" id="top" data-tone="dark"><span class="horizon" aria-hidden="true"></span><div class="wrap g hgrid">
+ <div class="hcopy">
+  <p class="status cap"><i aria-hidden="true"></i><span>Open for new projects</span></p>
+  <h1>All my work, <em>in one place.</em></h1>
+  <p class="lead">I make AI video ads for e-commerce brands, build advanced n8n automation systems for businesses, and edit YouTube Shorts. Pick a room to see the work.</p>
+  <div class="cta"><a class="btn light down main" href="#work"><span class="fx"></span><span>See the work</span><span class="ic" aria-hidden="true"></span></a><a class="btn ghost" href="#contact"><span class="fx"></span><span>Contact us</span><span class="ic" aria-hidden="true"></span></a></div>
+  <dl class="facts"><div><dt>6</dt><dd>ads on show</dd></div><div><dt>3</dt><dd>n8n systems</dd></div><div><dt>423</dt><dd>nodes built</dd></div><div><dt>3 days</dt><dd>ad delivery</dd></div></dl>
  </div>
+ <nav class="tiles" aria-label="Sections"><a class="tile" href="#work"><span class="tin"><span class="n" aria-hidden="true">01</span><h3>AI video ads</h3><p>Short ads made from product photos, for TikTok, Reels and Meta.</p><span class="ar" aria-hidden="true">↓</span></span></a><a class="tile" href="#automations"><span class="tin"><span class="n" aria-hidden="true">02</span><h3>n8n automations</h3><p>Three complete AI systems: content, accounting and competitor research.</p><span class="ar" aria-hidden="true">↓</span></span></a><a class="tile" href="#shorts"><span class="tin"><span class="n" aria-hidden="true">03</span><h3>Shorts editing<span class="new">New</span></h3><p>Long videos cut into vertical Shorts with captions.</p><span class="ar" aria-hidden="true">↓</span></span></a></nav>
 </div></section>
-
-<!-- 01 · AI video ads (id "work" keeps old links working) -->
-<section class="sec ads" id="work"><div class="wrap">
- <div class="sh rv"><span class="n" aria-hidden="true">01</span><div><h2>AI video <em>ads</em></h2><p>Short ads made with AI from product photos: unboxing, the product in use, a real reaction. No shoot and no shipping. Tap any video to play it.</p></div></div>
-
- <div class="feat rv">
-  <div class="media wide"><video src="media/kingsloot-spec.mp4" poster="media/poster-kingsloot-spec.jpg" playsinline preload="none"></video><button class="pl" aria-label="Play Kings Loot spec film"><span></span></button></div>
-  <div class="lbl"><h3>Kings Loot spec film</h3><span class="cap">Bags &amp; leather goods · 16:9 brand film, 13 s</span><p>A man in motion with the Dayaway Duffle and the Day Bag, ending in a quiet showroom on the brand's logo.</p><span class="tag red">Spec ad, not commissioned by Kings Loot</span></div>
+<section class="work" id="work"><div class="wrap">
+ <div class="g whead">
+  <div class="wt rv"><span class="cap">Room 01</span><h2>AI video <em>ads</em></h2><p>Short ads made with AI from product photos: unboxing, the product in use, a real reaction. No shoot and no shipping. Press play on any of them.</p></div>
+  <ol class="index rv" aria-label="Ads on show"><li><a href="#a1"><span class="n">01</span><span class="t">Kings Loot spec film</span><span class="ar" aria-hidden="true">↓</span><img src="media/poster-kingsloot-spec.jpg" alt="" loading="lazy"></a></li><li><a href="#a2"><span class="n">02</span><span class="t">Covered dog bed</span><span class="ar" aria-hidden="true">↓</span><img src="media/poster-pet-bed.jpg" alt="" loading="lazy"></a></li><li><a href="#a3"><span class="n">03</span><span class="t">Pet hair roller</span><span class="ar" aria-hidden="true">↓</span><img src="media/poster-pet-roller.jpg" alt="" loading="lazy"></a></li><li><a href="#a4"><span class="n">04</span><span class="t">Car door logo projector</span><span class="ar" aria-hidden="true">↓</span><img src="media/poster-car-projector.jpg" alt="" loading="lazy"></a></li><li><a href="#a5"><span class="n">05</span><span class="t">3D hero night lamp</span><span class="ar" aria-hidden="true">↓</span><img src="media/poster-hero-lamp.jpg" alt="" loading="lazy"></a></li><li><a href="#a6"><span class="n">06</span><span class="t">Cordless pressure washer</span><span class="ar" aria-hidden="true">↓</span><img src="media/poster-washer.jpg" alt="" loading="lazy"></a></li></ol>
  </div>
-
- <div class="strip">
-  <article class="rv"><div class="media tall"><video src="media/pet-bed.mp4" poster="media/poster-pet-bed.jpg" playsinline preload="none"></video><button class="pl" aria-label="Play Covered dog bed ad"><span></span></button></div><div class="lbl"><h3>Covered dog bed</h3><span class="cap">Pet &amp; home · Concept ad</span></div></article>
-  <article class="rv"><div class="media tall"><video src="media/pet-roller.mp4" poster="media/poster-pet-roller.jpg" playsinline preload="none"></video><button class="pl" aria-label="Play Pet hair roller ad"><span></span></button></div><div class="lbl"><h3>Pet hair roller</h3><span class="cap">Pet &amp; home · Concept ad</span></div></article>
-  <article class="rv"><div class="media tall"><video src="media/car-projector.mp4" poster="media/poster-car-projector.jpg" playsinline preload="none"></video><button class="pl" aria-label="Play Car door logo projector ad"><span></span></button></div><div class="lbl"><h3>Car door logo projector</h3><span class="cap">Car &amp; gadgets · Concept ad</span></div></article>
-  <article class="rv"><div class="media tall"><video src="media/hero-lamp.mp4" poster="media/poster-hero-lamp.jpg" playsinline preload="none"></video><button class="pl" aria-label="Play 3D hero night lamp ad"><span></span></button></div><div class="lbl"><h3>3D hero night lamp</h3><span class="cap">Room decor · Concept ad</span></div></article>
-  <article class="rv"><div class="media tall"><video src="media/washer.mp4" poster="media/poster-washer.jpg" playsinline preload="none"></video><button class="pl" aria-label="Play Cordless pressure washer ad"><span></span></button></div><div class="lbl"><h3>Cordless pressure washer</h3><span class="cap">Home &amp; garden · Concept ad</span></div></article>
+ <div class="g film rv" id="a1">
+  <div class="shell dk"><div class="stage night"><span class="beam" aria-hidden="true"></span><span class="haze" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span><div class="device wide"><div class="phone screen"><video src="media/kingsloot-spec.mp4" poster="media/poster-kingsloot-spec.jpg" playsinline preload="none"></video><button class="play" aria-label="Play Kings Loot spec film"><span class="pb" aria-hidden="true"></span><i class="ring"></i></button></div><div class="refl" aria-hidden="true"><div class="rf"><img src="media/poster-kingsloot-spec.jpg" alt="" loading="lazy"></div></div></div></div></div>
+  <div class="lbl"><span class="num" aria-hidden="true"><span>01</span></span><div class="label"><h3>Kings Loot spec film</h3><span class="cap">Bags &amp; leather goods</span><span class="cap">16:9 brand film · 13 s</span><p>A man in motion with the Dayaway Duffle and the Day Bag, ending in a quiet showroom on the brand's logo.</p><span class="tag spec">Spec ad, not commissioned</span></div></div>
  </div>
-
- <div class="more rv">
-  <p>The full ad portfolio has every video with its story, the process, and four languages.</p>
-  <div class="btns"><a class="btn" href="ads/">Open the full ad portfolio<span class="ic" aria-hidden="true">→</span></a><a class="btn line" href="#contact">Get a free test video<span class="ic" aria-hidden="true">→</span></a></div>
- </div>
+ <div class="g ads"><article class="piece rv" id="a2"><div class="shell"><div class="stage"><span class="beam" aria-hidden="true"></span><span class="haze" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span><div class="device"><div class="phone"><video src="media/pet-bed.mp4" poster="media/poster-pet-bed.jpg" playsinline preload="none"></video><button class="play" aria-label="Play Covered dog bed"><span class="pb" aria-hidden="true"></span><i class="ring"></i></button></div><div class="refl" aria-hidden="true"><div class="rf"><img src="media/poster-pet-bed.jpg" alt="" loading="lazy"></div></div></div><span class="peek" aria-hidden="true"><b>Play</b><span>9:16 · with sound</span></span></div></div>
+   <div class="lbl"><span class="num" aria-hidden="true"><span>02</span></span><div class="label"><h3>Covered dog bed</h3><span class="cap">Pet &amp; home</span><span class="cap">9:16 vertical · TikTok, Reels, Meta</span><span class="tag">Concept ad</span></div></div></article><article class="piece rv" id="a3"><div class="shell"><div class="stage"><span class="beam" aria-hidden="true"></span><span class="haze" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span><div class="device"><div class="phone"><video src="media/pet-roller.mp4" poster="media/poster-pet-roller.jpg" playsinline preload="none"></video><button class="play" aria-label="Play Pet hair roller"><span class="pb" aria-hidden="true"></span><i class="ring"></i></button></div><div class="refl" aria-hidden="true"><div class="rf"><img src="media/poster-pet-roller.jpg" alt="" loading="lazy"></div></div></div><span class="peek" aria-hidden="true"><b>Play</b><span>9:16 · with sound</span></span></div></div>
+   <div class="lbl"><span class="num" aria-hidden="true"><span>03</span></span><div class="label"><h3>Pet hair roller</h3><span class="cap">Pet &amp; home</span><span class="cap">9:16 vertical · TikTok, Reels, Meta</span><span class="tag">Concept ad</span></div></div></article><article class="piece rv" id="a4"><div class="shell"><div class="stage"><span class="beam" aria-hidden="true"></span><span class="haze" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span><div class="device"><div class="phone"><video src="media/car-projector.mp4" poster="media/poster-car-projector.jpg" playsinline preload="none"></video><button class="play" aria-label="Play Car door logo projector"><span class="pb" aria-hidden="true"></span><i class="ring"></i></button></div><div class="refl" aria-hidden="true"><div class="rf"><img src="media/poster-car-projector.jpg" alt="" loading="lazy"></div></div></div><span class="peek" aria-hidden="true"><b>Play</b><span>9:16 · with sound</span></span></div></div>
+   <div class="lbl"><span class="num" aria-hidden="true"><span>04</span></span><div class="label"><h3>Car door logo projector</h3><span class="cap">Car &amp; gadgets</span><span class="cap">9:16 vertical · TikTok, Reels, Meta</span><span class="tag">Concept ad</span></div></div></article><article class="piece rv" id="a5"><div class="shell"><div class="stage"><span class="beam" aria-hidden="true"></span><span class="haze" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span><div class="device"><div class="phone"><video src="media/hero-lamp.mp4" poster="media/poster-hero-lamp.jpg" playsinline preload="none"></video><button class="play" aria-label="Play 3D hero night lamp"><span class="pb" aria-hidden="true"></span><i class="ring"></i></button></div><div class="refl" aria-hidden="true"><div class="rf"><img src="media/poster-hero-lamp.jpg" alt="" loading="lazy"></div></div></div><span class="peek" aria-hidden="true"><b>Play</b><span>9:16 · with sound</span></span></div></div>
+   <div class="lbl"><span class="num" aria-hidden="true"><span>05</span></span><div class="label"><h3>3D hero night lamp</h3><span class="cap">Room decor</span><span class="cap">9:16 vertical · TikTok, Reels, Meta</span><span class="tag">Concept ad</span></div></div></article><article class="piece rv" id="a6"><div class="shell"><div class="stage"><span class="beam" aria-hidden="true"></span><span class="haze" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span><div class="device"><div class="phone"><video src="media/washer.mp4" poster="media/poster-washer.jpg" playsinline preload="none"></video><button class="play" aria-label="Play Cordless pressure washer"><span class="pb" aria-hidden="true"></span><i class="ring"></i></button></div><div class="refl" aria-hidden="true"><div class="rf"><img src="media/poster-washer.jpg" alt="" loading="lazy"></div></div></div><span class="peek" aria-hidden="true"><b>Play</b><span>9:16 · with sound</span></span></div></div>
+   <div class="lbl"><span class="num" aria-hidden="true"><span>06</span></span><div class="label"><h3>Cordless pressure washer</h3><span class="cap">Home &amp; garden</span><span class="cap">9:16 vertical · TikTok, Reels, Meta</span><span class="tag">Concept ad</span></div></div></article></div>
+ <div class="more rv"><p>The full ad portfolio has every video with its story, the process, and four languages.</p><div class="cta"><a class="btn dark" href="ads/"><span class="fx"></span><span>Open the ad portfolio</span><span class="ic" aria-hidden="true"></span></a><a class="btn light" href="mailto:agalarovfuad562@gmail.com?subject=Free%20test%20video%20for%20my%20brand"><span class="fx"></span><span>Get a free test video</span><span class="ic" aria-hidden="true"></span></a></div></div>
 </div></section>
-
-<!-- 02 · n8n automations -->
-<section class="sec auto" id="automations" data-tone="dark"><div class="wrap">
- <div class="sh rv"><span class="n" aria-hidden="true">02</span><div><h2>n8n <em>automations</em></h2><p>Three complete systems, not simple chatbots. Each one replaces hours of manual work every week and keeps a human in control of the important decisions. Contact us to get one set up for your business.</p></div></div>
-
- <div class="cards">
-  <article class="card rv">
-   <div>
-    <span class="no">System 01</span>
-    <h3>AI Content Factory</h3>
-    <p class="tl">One idea in Telegram becomes researched, reviewed and scheduled posts for four platforms, published after your approval.</p>
-    <a class="thumb" href="n8n/ai-content-factory.html" aria-label="See the AI Content Factory workflow map"><img src="n8n/img/ai-content-factory-map.svg" alt="Map of the AI Content Factory workflow, drawn from the real n8n file" loading="lazy"></a>
-    <dl class="stats"><div><dt>106</dt><dd>nodes</dd></div><div><dt>30–40 h</dt><dd>saved per month</dd></div><div><dt>$15–60</dt><dd>to run per month</dd></div></dl>
-    <div class="chips"><span>OpenAI</span><span>Telegram</span><span>Google Sheets</span><span>Google Drive</span><span>Instagram</span><span>LinkedIn</span><span>X</span><span>Supadata</span></div>
-    <div class="btns"><a class="btn light" href="n8n/ai-content-factory.html">Read the full breakdown<span class="ic" aria-hidden="true">→</span></a><a class="btn line" href="mailto:agalarovfuad562@gmail.com?subject=AI%20Content%20Factory">Contact us<span class="ic" aria-hidden="true">→</span></a></div>
-   </div>
-   <ul class="feats">
-    <li class="ftitle">Key features</li>
-    <li><b>Ideas from anywhere</b><span>A topic, an article link or a YouTube link sent to a private Telegram bot.</span></li>
-    <li><b>Real research</b><span>Reads the source and searches the web for facts, angles and hooks.</span></li>
-    <li><b>Platform-native posts</b><span>Separate texts for Instagram, LinkedIn, X and a TikTok script.</span></li>
-    <li><b>AI editor loop</b><span>A second AI scores each draft and sends weak ones back for rewriting.</span></li>
-    <li><b>One-tap approval</b><span>Approve, ask for a new angle or reject, right in Telegram.</span></li>
-    <li><b>Publishes and learns</b><span>Posts at the best time, then studies weekly results to improve.</span></li>
-   </ul>
-  </article>
-
-  <article class="card rv">
-   <div>
-    <span class="no">System 02</span>
-    <h3>Senior AI Accountant</h3>
-    <p class="tl">Bills, expenses, sales invoices, collections, bank reconciliation, payment runs and month-end close, built for companies in Azerbaijan.</p>
-    <a class="thumb" href="n8n/senior-ai-accountant.html" aria-label="See the Senior AI Accountant workflow map"><img src="n8n/img/senior-ai-accountant-map.svg" alt="Map of the Senior AI Accountant workflow, drawn from the real n8n file" loading="lazy"></a>
-    <dl class="stats"><div><dt>190</dt><dd>nodes</dd></div><div><dt>14</dt><dd>features</dd></div><div><dt>$10–35</dt><dd>to run per month</dd></div></dl>
-    <div class="chips"><span>OpenAI</span><span>Gmail</span><span>Google Drive</span><span>Google Docs</span><span>Google Sheets</span><span>Telegram</span><span>CBAR rates</span></div>
-    <div class="btns"><a class="btn light" href="n8n/senior-ai-accountant.html">Read the full breakdown<span class="ic" aria-hidden="true">→</span></a><a class="btn line" href="mailto:agalarovfuad562@gmail.com?subject=Senior%20AI%20Accountant">Contact us<span class="ic" aria-hidden="true">→</span></a></div>
-   </div>
-   <ul class="feats">
-    <li class="ftitle">Key features</li>
-    <li><b>Collects every document</b><span>Invoices from Gmail, Google Drive and Telegram photos or PDFs.</span></li>
-    <li><b>Checks like a senior</b><span>Maths, 18% VAT, VÖEN, IBAN, duplicates and expense limits.</span></li>
-    <li><b>Fraud guard</b><span>A changed supplier IBAN puts the bill on hold until the owner confirms.</span></li>
-    <li><b>Double-entry ledger</b><span>Books documents automatically and learns each supplier's account.</span></li>
-    <li><b>Collections and payments</b><span>Polite reminders, then a weekly payment plan that needs the owner's OK.</span></li>
-    <li><b>Month-end close</b><span>P&amp;L, balance sheet, VAT draft and an AI CFO report as a PDF.</span></li>
-   </ul>
-  </article>
-
-  <article class="card rv">
-   <div>
-    <span class="no">System 03</span>
-    <h3>Competitor &amp; Market Intelligence</h3>
-    <p class="tl">Watches every competitor every day: prices, products, site and hiring changes, news, ads and reviews, with weekly strategy reports.</p>
-    <a class="thumb" href="n8n/competitor-market-intelligence.html" aria-label="See the Competitor and Market Intelligence workflow map"><img src="n8n/img/competitor-market-intelligence-map.svg" alt="Map of the Competitor and Market Intelligence workflow, drawn from the real n8n file" loading="lazy"></a>
-    <dl class="stats"><div><dt>127</dt><dd>nodes</dd></div><div><dt>25–40 h</dt><dd>saved per month</dd></div><div><dt>$15–50</dt><dd>to run per month</dd></div></dl>
-    <div class="chips"><span>OpenAI</span><span>Jina Reader</span><span>Google News</span><span>Meta Ad Library</span><span>Google Places</span><span>Google Sheets</span><span>Gmail</span><span>Telegram</span></div>
-    <div class="btns"><a class="btn light" href="n8n/competitor-market-intelligence.html">Read the full breakdown<span class="ic" aria-hidden="true">→</span></a><a class="btn line" href="mailto:agalarovfuad562@gmail.com?subject=Competitor%20%26%20Market%20Intelligence">Contact us<span class="ic" aria-hidden="true">→</span></a></div>
-   </div>
-   <ul class="feats">
-    <li class="ftitle">Key features</li>
-    <li><b>Price and product tracking</b><span>New and removed products, price changes in % and promotions, daily.</span></li>
-    <li><b>Site and hiring changes</b><span>Spots real page changes and explains what they mean.</span></li>
-    <li><b>News radar</b><span>Scores fresh news about competitors and your market every 3 hours.</span></li>
-    <li><b>Ad spy</b><span>New, ended and long-running ads from the Meta Ad Library, explained.</span></li>
-    <li><b>Review mining</b><span>Turns competitors' customer complaints into opportunities.</span></li>
-    <li><b>Strategy reports</b><span>Weekly and monthly reports, plus instant sales battlecards.</span></li>
-   </ul>
-  </article>
+<section class="room" id="automations" data-tone="dark">
+ <div class="wrap">
+  <div class="g rh rv"><h2>n8n <em>automations</em></h2><p>Three complete systems, not simple chatbots. Each one replaces hours of manual work every week and keeps a person in control of the important decisions. Open one to see every stage and try a demo.</p></div>
+  <article class="rrow g sys rv" id="s1">
+  <div class="rlabel"><span class="num" aria-hidden="true"><span>01</span></span><div class="label"><h3>AI Content Factory</h3><span class="cap">Content · 4 platforms</span><p>One idea in Telegram becomes researched, reviewed and scheduled posts for four platforms, published after your approval.</p>
+   <dl class="mini"><div><dt>106</dt><dd>nodes</dd></div><div><dt>30–40 h</dt><dd>saved per month</dd></div><div><dt>$15–60</dt><dd>to run per month</dd></div></dl><div class="chips"><span>OpenAI</span><span>Telegram</span><span>Google Sheets</span><span>Google Drive</span><span>Instagram</span><span>LinkedIn</span><span>X</span></div>
+   <div class="cta"><a class="btn light" href="n8n/ai-content-factory.html"><span class="fx"></span><span>Open the system</span><span class="ic" aria-hidden="true"></span></a><a class="btn ghost" href="n8n/ai-content-factory.html#demo"><span class="fx"></span><span>Try the demo</span><span class="ic" aria-hidden="true"></span></a></div></div></div>
+  <a class="shell dk" href="n8n/ai-content-factory.html" aria-label="Open AI Content Factory"><div class="stage night"><span class="beam" aria-hidden="true"></span><span class="haze" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span><img src="n8n/img/ai-content-factory-map.svg" alt="Map of the AI Content Factory workflow, drawn from the real n8n file" loading="lazy"></div></a>
+  <ul class="kf"><li>Ideas from Telegram, links or YouTube</li><li>Real research with sources</li><li>A different text for each platform</li><li>An AI editor sends weak drafts back</li><li>One-tap approval in Telegram</li><li>Publishes, then learns from results</li></ul>
+ </article><article class="rrow g sys rv" id="s2">
+  <div class="rlabel"><span class="num" aria-hidden="true"><span>02</span></span><div class="label"><h3>Senior AI Accountant</h3><span class="cap">Finance · built for Azerbaijan</span><p>Bills, expenses, sales invoices, collections, bank reconciliation, payment runs and month-end close, with AZN, 18% VAT and VÖEN.</p>
+   <dl class="mini"><div><dt>190</dt><dd>nodes</dd></div><div><dt>14</dt><dd>features</dd></div><div><dt>$10–35</dt><dd>to run per month</dd></div></dl><div class="chips"><span>OpenAI</span><span>Gmail</span><span>Google Drive</span><span>Google Sheets</span><span>Telegram</span><span>CBAR rates</span></div>
+   <div class="cta"><a class="btn light" href="n8n/senior-ai-accountant.html"><span class="fx"></span><span>Open the system</span><span class="ic" aria-hidden="true"></span></a><a class="btn ghost" href="n8n/senior-ai-accountant.html#demo"><span class="fx"></span><span>Try the demo</span><span class="ic" aria-hidden="true"></span></a></div></div></div>
+  <a class="shell dk" href="n8n/senior-ai-accountant.html" aria-label="Open Senior AI Accountant"><div class="stage night"><span class="beam" aria-hidden="true"></span><span class="haze" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span><img src="n8n/img/senior-ai-accountant-map.svg" alt="Map of the Senior AI Accountant workflow, drawn from the real n8n file" loading="lazy"></div></a>
+  <ul class="kf"><li>Reads invoices and receipts</li><li>Checks maths, VAT, VÖEN and IBAN</li><li>Holds bills with a changed IBAN</li><li>Double-entry ledger in Sheets</li><li>Reminders and payment plans</li><li>Month-end close and CFO report</li></ul>
+ </article><article class="rrow g sys rv" id="s3">
+  <div class="rlabel"><span class="num" aria-hidden="true"><span>03</span></span><div class="label"><h3>Competitor &amp; Market Intelligence</h3><span class="cap">Research · every day</span><p>Watches every competitor every day: prices, products, site and hiring changes, news, ads and reviews, with weekly strategy reports.</p>
+   <dl class="mini"><div><dt>127</dt><dd>nodes</dd></div><div><dt>25–40 h</dt><dd>saved per month</dd></div><div><dt>$15–50</dt><dd>to run per month</dd></div></dl><div class="chips"><span>OpenAI</span><span>Jina Reader</span><span>Google News</span><span>Meta Ad Library</span><span>Google Places</span><span>Telegram</span></div>
+   <div class="cta"><a class="btn light" href="n8n/competitor-market-intelligence.html"><span class="fx"></span><span>Open the system</span><span class="ic" aria-hidden="true"></span></a><a class="btn ghost" href="n8n/competitor-market-intelligence.html#demo"><span class="fx"></span><span>Try the demo</span><span class="ic" aria-hidden="true"></span></a></div></div></div>
+  <a class="shell dk" href="n8n/competitor-market-intelligence.html" aria-label="Open Competitor &amp; Market Intelligence"><div class="stage night"><span class="beam" aria-hidden="true"></span><span class="haze" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span><img src="n8n/img/competitor-market-intelligence-map.svg" alt="Map of the Competitor &amp; Market Intelligence workflow, drawn from the real n8n file" loading="lazy"></div></a>
+  <ul class="kf"><li>Daily price and product tracking</li><li>Site and hiring changes explained</li><li>News radar every 3 hours</li><li>Competitor ads, explained</li><li>Complaints turned into chances</li><li>Weekly reports and battlecards</li></ul>
+ </article>
+  <p class="note rv">Running costs are rough estimates from December 2026 and depend on volume and hosting. Each system page lists every service it needs.</p>
  </div>
- <p class="note rv">Running costs are rough estimates from December 2026 and depend on volume and hosting. Each breakdown lists every service needed.</p>
+</section>
+<section class="proc" id="shorts"><div class="wrap g">
+ <div class="ph rv"><span class="cap">Room 03 · New</span><h2>Shorts <em>editing</em></h2><p>I turn your long videos and podcast episodes into vertical Shorts, so one recording keeps working on YouTube Shorts, Reels and TikTok.</p></div>
+ <ol class="steps four" id="steps">
+  <li><span class="n" aria-hidden="true">1</span><h3>Send a link</h3><p>A YouTube video or a podcast episode.</p></li>
+  <li><span class="n" aria-hidden="true">2</span><h3>I pick and cut</h3><p>The strongest moments, each starting with a hook.</p></li>
+  <li><span class="n" aria-hidden="true">3</span><h3>Reframe and caption</h3><p>Vertical 9:16, with captions that are easy to read on mute.</p></li>
+  <li><span class="n" aria-hidden="true">4</span><h3>Ready to post</h3><p>Files for YouTube Shorts, Instagram Reels and TikTok.</p></li>
+ </ol>
+ <div class="after rv"><p>Samples are on the way. Until then, I'm happy to make one Short from your own video so you can judge the quality.</p><div class="cta"><a class="btn dark" href="mailto:agalarovfuad562@gmail.com?subject=Shorts%20from%20my%20videos"><span class="fx"></span><span>Ask about Shorts</span><span class="ic" aria-hidden="true"></span></a></div></div>
 </div></section>
-
-<!-- 03 · Shorts editing -->
-<section class="sec shorts" id="shorts"><div class="wrap">
- <div class="sh rv"><span class="n" aria-hidden="true">03</span><div><h2>YouTube Shorts <em>editing</em></h2><p>A newer service. I turn your long videos and podcast episodes into vertical Shorts, so one recording keeps working on Shorts, Reels and TikTok.</p></div></div>
- <div class="sbox rv">
-  <div>
-   <h3>Your best moments, cut for the feed.</h3>
-   <p>Send me a link to a long video. I find the strongest moments, cut them with a hook in the first seconds, reframe them to 9:16 and add clear captions.</p>
-   <p>Samples are on the way. Until then, I'm happy to make one Short from your own video so you can judge the quality.</p>
-   <div class="btns"><a class="btn" href="mailto:agalarovfuad562@gmail.com?subject=Shorts%20from%20my%20videos">Ask about Shorts<span class="ic" aria-hidden="true">→</span></a></div>
+<section class="ctc" id="contact" data-tone="dark">
+ <div class="wrap g ch">
+  <h2 class="rv">Have a project <em>in mind?</em></h2>
+  <p class="lead rv">Ads, an automation or Shorts. Write to me and tell me what you need.</p>
+ </div>
+ <div class="cstage" id="cstage">
+  <span class="beam" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span>
+  <div class="wrap">
+   <span class="cap">Write to me directly</span>
+   <span class="user">Fuad Agalarov</span>
+   <span class="user-r" aria-hidden="true">Fuad Agalarov</span>
+   <a class="btn light out main" href="mailto:agalarovfuad562@gmail.com?subject=Project%20inquiry"><span class="fx"></span><span>Contact us</span><span class="ic" aria-hidden="true"></span></a>
   </div>
-  <ol>
-   <li><div><b>Send a link</b><span>A YouTube video or a podcast episode.</span></div></li>
-   <li><div><b>I pick and cut</b><span>The strongest moments, each starting with a hook.</span></div></li>
-   <li><div><b>Reframe and caption</b><span>Vertical 9:16 with captions that are easy to read on mute.</span></div></li>
-   <li><div><b>Ready to post</b><span>Files for YouTube Shorts, Instagram Reels and TikTok.</span></div></li>
-  </ol>
  </div>
-</div></section>
-
-<!-- contact -->
-<section class="ctc" id="contact" data-tone="dark"><div class="wrap">
- <h2 class="rv">Have a project <em>in mind?</em></h2>
- <p class="lead rv">Ads, an automation or Shorts. Write to me and tell me what you need.</p>
- <div class="btns rv"><a class="btn light" href="mailto:agalarovfuad562@gmail.com?subject=Project%20inquiry">Write to me<span class="ic" aria-hidden="true">→</span></a></div>
- <footer>
-  <span>© 2026 Fuad Agalarov · AI video ads, n8n automations and Shorts editing</span>
-  <span>All videos and images were made with AI. Concept and spec ads are not client work.</span>
- </footer>
-</div></section>
+ 
+ <footer><div class="wrap">
+  <span>© 2026 Fuad Agalarov · AI video ads, n8n automations, Shorts editing</span>
+  <span>All videos and images were made with AI. Concept and spec ads are not client work. Demos use sample data.</span>
+ </div></footer>
+</section>
 </main>
-
 <script>
-document.body.classList.remove('no-js');
-// play videos in place, one at a time
-const vids=[...document.querySelectorAll('.media video')];
-document.querySelectorAll('.pl').forEach(b=>b.addEventListener('click',()=>{
- const v=b.previousElementSibling;
- vids.forEach(o=>{if(o!==v&&!o.paused){o.pause();}});
- v.controls=true;v.play();b.classList.add('on');
-}));
-// reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-// nav tone: dark over dark sections
-const nav=document.getElementById('nav'),darks=[...document.querySelectorAll('[data-tone="dark"]')];
-function tone(){const y=40;const over=darks.some(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y});nav.classList.toggle('light',!over)}
-addEventListener('scroll',tone,{passive:true});tone();
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* lights up on scroll */
+const els=document.querySelectorAll('.rv,.steps,.cstage');
+if(!('IntersectionObserver' in window)||RM){els.forEach(e=>e.classList.add('in'));document.querySelectorAll('.steps li').forEach(li=>li.classList.add('lit'))}
+else{
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);
+  if(t.classList.contains('steps'))t.querySelectorAll('li').forEach((li,i)=>setTimeout(()=>li.classList.add('lit'),350+i*520));
+ }),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+ els.forEach(e=>io.observe(e));
+}
+
+/* nav changes tone over dark rooms */
+if('IntersectionObserver' in window){
+ const nav=$('nav'),dark=new Set();
+ const tio=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?dark.add(e.target):dark.delete(e.target));nav.classList.toggle('dark',dark.size>0)},{rootMargin:'-36px 0px -92% 0px'});
+ document.querySelectorAll('[data-tone="dark"]').forEach(s=>tio.observe(s));
+}
+
+/* buttons: magnetic pull + ripple */
+if(!RM){
+ document.querySelectorAll('.btn').forEach(b=>{
+  if(FINE){
+   b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left-r.width/2)*.16).toFixed(1)+'px');b.style.setProperty('--my',((e.clientY-r.top-r.height/2)*.32).toFixed(1)+'px')});
+   b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','0px');b.style.setProperty('--my','0px')});
+  }
+  b.addEventListener('pointerdown',e=>{const h=b.querySelector('.fx');if(!h)return;const r=h.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height)*2.2;s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;h.appendChild(s);setTimeout(()=>s.remove(),800)});
+ });
+}
+
+/* the contact light leans toward the pointer (desktop only) */
+if(FINE&&!RM&&$('cstage')){
+ const el=$('cstage');
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;el.style.setProperty('--lx',(.5+(x-.5)*.4).toFixed(3))});
+ el.addEventListener('pointerleave',()=>el.style.setProperty('--lx','.5'));
+}
+
+/* video: one at a time, with sound */
+const vids=[...document.querySelectorAll('.phone video')];
+document.querySelectorAll('.phone').forEach(ph=>{
+ const v=ph.querySelector('video'),b=ph.querySelector('.play');if(!v||!b)return;
+ const show=()=>b.classList.toggle('on',!v.paused);
+ b.addEventListener('click',()=>{
+  if(v.paused){vids.forEach(o=>{if(o!==v)o.pause()});v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}else v.pause();
+ });
+ v.addEventListener('click',()=>v.pause());
+ v.addEventListener('play',show);v.addEventListener('pause',show);v.addEventListener('ended',()=>{v.load();show()});
+});
+
+/* ?ref=kings-loot → "Hi Kings Loot team", and the brand name in the e-mail subject */
+(()=>{const r=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();
+ if(!/^[a-z0-9][a-z0-9-]{1,39}$/.test(r))return;
+ const name=r.split('-').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
+ const pill=document.querySelector('.hero .status span');
+ if(pill)pill.textContent='Hi '+name+' team, this page is for you';
+ const m=document.querySelector('.cstage a[href^="mailto:"]');
+ if(m)m.href=m.href.replace(/subject=[^&]*/,'subject='+encodeURIComponent('Work for '+name));
+})();
+
+/* visit log: one row per visit, video play and contact click, into Supabase (insert-only table), as on the ad page */
+const SB_URL='https://mnzvpswjeldihozzokpm.supabase.co',SB_KEY='sb_publishable_nR2o5i1oDP6xyXrQ2wKc6w_mIppUemk';
+const geo=(()=>{try{const c=sessionStorage.getItem('geo');if(c)return Promise.resolve(JSON.parse(c))}catch(e){}
+ return Promise.race([fetch('https://get.geojs.io/v1/ip/geo.json').then(r=>r.json()).then(d=>{const g={city:d.city||null,region:d.region||null,country:d.country||null,org:d.organization_name||null};
+  try{sessionStorage.setItem('geo',JSON.stringify(g))}catch(e){}return g}),new Promise(r=>setTimeout(()=>r({}),2500))]).catch(()=>({}))})();
+const track=(event,extra={})=>{
+ if(!SB_URL||!SB_KEY||!/github\.io$/.test(location.hostname))return;
+ const q=new URLSearchParams(location.search),ua=navigator.userAgent;
+ const row={event,ref:q.get('ref')||q.get('utm_source')||null,path:location.pathname,referrer:document.referrer||null,
+  device:/Mobi|Android|iPhone|iPad/.test(ua)?'mobile':'desktop',screen:screen.width+'x'+screen.height,...extra};
+ geo.then(g=>fetch(SB_URL+'/rest/v1/site_events',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({...row,...g})})).catch(()=>{});
+};
+track('visit');
+document.querySelectorAll('.phone video').forEach(v=>v.addEventListener('play',()=>{if(!v.dataset.logged){v.dataset.logged=1;track('play',{video:v.src.split('/').pop().replace('.mp4','')})}}));
+document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.addEventListener('click',()=>track('contact')));
+
+window.__lOK=true;
 </script>
 </body>
 </html>
