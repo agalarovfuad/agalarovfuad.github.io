@@ -14,9 +14,8 @@
 /* reveal gating: content is only hidden while the page script is alive. If it never confirms, everything is shown. */
 (function(d){d.classList.add('js');setTimeout(function(){if(!window.__lOK)d.classList.remove('js')},2500)})(document.documentElement);
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/geist.css">
 <style>
 /* VARIANT L · The keynote gallery (C + I)
    IDEA   a white-cube gallery that runs a keynote. C gives the structure: a strict asymmetric 12-column grid, thin index
@@ -448,7 +447,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 <body>
 <header class="nav dark" id="nav"><div class="navin">
  <a class="logo" href="#top"><svg class="mk" viewBox="60 58 84 84" aria-hidden="true"><path fill="currentColor" d="M70 60H134V78H90V140H70ZM96 88V118L122 103Z"/></svg>Fuad Agalarov</a>
- <nav class="nl"><a href="../">All work</a><a href="#work" data-i18n="nav.work">Work</a><a href="#process" data-i18n="nav.process">Process</a></nav>
+ <nav class="nl"><a href="../index.html" data-i18n="nav.all">All work</a><a href="#work" data-i18n="nav.work">Work</a><a href="#process" data-i18n="nav.process">Process</a></nav>
  <div class="lang" id="lang">
   <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langmenu"><span class="sr" data-i18n="lang">Language</span><span class="cur" id="langcur">English</span><span class="chev" aria-hidden="true"></span></button>
   <ul class="lang-menu" id="langmenu">
@@ -536,7 +535,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 const I18N={
 en:{
 "room.h":"After <em>dark</em>",
-"nav.work":"Work","nav.process":"Process","nav.cta":"Free test video",
+"nav.all":"All work","nav.work":"Work","nav.process":"Process","nav.cta":"Free test video",
 "hero.pill":"Taking new brands this month",
 "hero.h1":"AI video ads <em>that sell.</em>",
 "hero.lead":"Short UGC-style ads for e-commerce brands, made from your product photos. Unboxing, the product in use, a real reaction. No shoot, no shipping.",
@@ -572,7 +571,7 @@ en:{
 },
 az:{
 "room.h":"Qaranlıq <em>düşəndə</em>",
-"nav.work":"İşlər","nav.process":"Proses","nav.cta":"Pulsuz test video",
+"nav.all":"Bütün işlər","nav.work":"İşlər","nav.process":"Proses","nav.cta":"Pulsuz test video",
 "hero.pill":"Bu ay yeni brendlər qəbul edirəm",
 "hero.h1":"<em>Satış gətirən</em> AI video reklamlar.",
 "hero.lead":"E-ticarət brendləri üçün məhsul fotolarınızdan hazırlanan qısa UGC üslublu reklamlar. Qutu açılışı, məhsul istifadədə, səmimi reaksiya. Çəkiliş yox, göndərmə yox.",
@@ -608,7 +607,7 @@ az:{
 },
 ru:{
 "room.h":"После <em>заката</em>",
-"nav.work":"Работы","nav.process":"Процесс","nav.cta":"Тест-видео бесплатно",
+"nav.all":"Все работы","nav.work":"Работы","nav.process":"Процесс","nav.cta":"Тест-видео бесплатно",
 "hero.pill":"Беру новые бренды в этом месяце",
 "hero.h1":"Видеореклама с AI, <em>которая продаёт.</em>",
 "hero.lead":"Короткие UGC-ролики для e-commerce брендов по фото вашего товара. Распаковка, товар в деле, живая реакция. Без съёмок и без отправки образцов.",
@@ -644,7 +643,7 @@ ru:{
 },
 tr:{
 "room.h":"Karanlık <em>çökünce</em>",
-"nav.work":"İşler","nav.process":"Süreç","nav.cta":"Ücretsiz test videosu",
+"nav.all":"Tüm işler","nav.work":"İşler","nav.process":"Süreç","nav.cta":"Ücretsiz test videosu",
 "hero.pill":"Bu ay yeni markalar alıyorum",
 "hero.h1":"<em>Satış getiren</em> AI video reklamlar.",
 "hero.lead":"E-ticaret markaları için ürün fotoğraflarınızdan üretilen kısa UGC tarzı reklamlar. Kutu açılışı, ürün kullanımda, gerçek bir tepki. Çekim yok, kargo yok.",
@@ -807,6 +806,16 @@ track('visit');
 document.querySelectorAll('.phone video').forEach(v=>v.addEventListener('play',()=>{if(!v.dataset.logged){v.dataset.logged=1;track('play',{video:v.src.split('/').pop().replace('.mp4','')})}}));
 document.querySelector('.cstage .btn').addEventListener('click',()=>track('contact'));
 window.__lOK=true;
+</script>
+<script>
+/* e-mail: the address is copied too, so the click still helps where no mail app opens */
+(function(){var M={en:'Email address copied',az:'E-poçt ünvanı kopyalandı',ru:'Адрес почты скопирован',tr:'E-posta adresi kopyalandı'},el,tm;
+ function toast(m){if(!el){el=document.createElement('div');el.setAttribute('role','status');el.style.cssText='position:fixed;left:50%;bottom:24px;z-index:100;transform:translateX(-50%);max-width:calc(100% - 32px);padding:12px 16px;border-radius:12px;background:#17181B;color:#F3F3F1;font:500 14px/1.4 var(--f);box-shadow:0 18px 40px -16px rgba(0,0,0,.7);transition:opacity .35s;opacity:0;pointer-events:none';document.body.appendChild(el)}
+  el.textContent=m;el.style.opacity='1';clearTimeout(tm);tm=setTimeout(function(){el.style.opacity='0'},3200)}
+ document.addEventListener('click',function(e){var a=e.target.closest('a[href^="mailto:"]');if(!a)return;var ad=a.getAttribute('href').slice(7).split('?')[0];
+  var l=document.documentElement.lang||'en',done=function(){toast((M[l]||M.en)+': '+ad)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ad).then(done,done);else done()});
+})();
 </script>
 </body>
 </html>
