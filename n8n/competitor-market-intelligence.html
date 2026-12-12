@@ -248,12 +248,14 @@ button.btn{border:0;cursor:pointer;font-family:var(--f)}
 .fgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fgrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .fld{display:grid;gap:6px;min-width:0;align-content:start}.fld.wide{grid-column:1/-1}
 .fl{font:500 12.5px/1.3 var(--m);color:var(--stone)}
-.dform input[type=text],.dform select,.dform textarea{width:100%;min-width:0;min-height:42px;padding:9px 12px;border:0;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--rule);font:400 15px/1.4 var(--f);color:var(--ink);transition:box-shadow .2s}
+.dform input[type=text],.dform input[type=number],.dform select,.dform textarea{width:100%;min-width:0;min-height:42px;padding:9px 12px;border:0;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--rule);font:400 15px/1.4 var(--f);color:var(--ink);transition:box-shadow .2s}
 .dform textarea{resize:vertical;min-height:84px}
 .dform input:focus,.dform select:focus,.dform textarea:focus{outline:0;box-shadow:0 0 0 2px var(--ink)}
 .dform.isrcp .ibanf{display:none}
 .srck{justify-self:start;font:600 11px/1 var(--m);padding:4px 6px;border-radius:5px;background:var(--ink);color:#fff}.srck:empty{display:none}
 .ferr{margin:0;color:var(--sig);font-size:14px}
+.tgm .iss{margin:6px 0 10px;padding-left:18px}.tgm .iss li{margin:4px 0}.tgm .cap2{margin-top:10px}
+.pctin{position:relative;display:block}.pctin input{width:100%;padding-right:34px}.pctin i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;opacity:.6;pointer-events:none}
 .dform .go{justify-self:start;margin-top:2px}
 /* live demo: the n8n canvas */
 .flow{position:relative;display:flex;align-items:flex-start;overflow-x:auto;padding:36px 10px 14px;margin:0 0 18px;border-radius:14px;background:#141518 radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/16px 16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);scrollbar-color:#3A3C41 transparent}
@@ -1069,46 +1071,100 @@ var DEMO=(function(){
 })();
 
 /* Competitor & Market Intelligence: the visitor names their business, product, price and three rivals;
-   the demo builds a tailored morning brief. Prices and news are generated in the browser from what was typed. */
+   the demo builds a tailored morning brief. Prices, news and reviews are generated in the browser from what was typed,
+   and every suggested move is worked out from those numbers and the visitor's lowest price. */
 (function(){
  var R=document.querySelector('.demo');if(!R)return;
  var D=DEMO,L=D.L,esc=D.esc,money=D.money,E=D.make(R),F=R.querySelector('form'),last=null;
- function f(o,v){var r={};['en','az','ru','tr'].forEach(function(l){r[l]=o[l].replace(/\{(\w+)\}/g,function(_,k){return v[k]})});return r}
+ function f(o,v){var r={};['en','az','ru','tr'].forEach(function(l){r[l]=o[l].replace(/\{(\w+)\}/g,function(_,k){var x=v[k];return x&&typeof x==='object'?x[l]:x})});return r}
  function q(en,az,ru,tr){return {en:en,az:az,ru:ru,tr:tr}}
+ /* For each kind of business: the product, prices, rivals, a perk it can offer instead of a discount, when a short offer makes sense,
+    and the news and reviews a real scan of that trade tends to find, each with the move that answers it. */
  var BIZ={
   coffee:{item:'Cappuccino 350 ml',price:4.5,floor:3.8,comps:['Brewly','Bean Bar','Daily Grind'],city:'Austin',
-   value:q('a free pastry with two drinks','iki içkiyə pulsuz şirniyyat','бесплатная выпечка к двум напиткам','iki içeceğe ücretsiz hamur işi')},
+   value:q('a free pastry with two drinks','iki içkiyə pulsuz şirniyyat','бесплатная выпечка к двум напиткам','iki içeceğe ücretsiz hamur işi'),
+   when:q('for drinks bought before 10 am','səhər saat 10-a qədər alınan içkilər üçün','на напитки до 10 утра','sabah 10’dan önce alınan içeceklerde'),
+   news:[
+    {n:q('{c} launched a loyalty app: every 8th drink is free.','{c} sadiqlik tətbiqi açdı: hər 8-ci içki pulsuzdur.','{c} запустил приложение лояльности: каждый 8-й напиток бесплатно.','{c} bir sadakat uygulaması başlattı: her 8. içecek ücretsiz.'),
+     m:q('Start a simple stamp card this week, so your regulars have a reason not to switch to {c}.','Bu həftə sadə möhür kartı başladın ki, daimi müştərilərinizin rəqibə ({c}) keçməyə səbəbi olmasın.','Запустите простую карту со штампами на этой неделе, чтобы постоянным гостям не было смысла уходить в {c}.','Bu hafta basit bir damga kartı başlatın, müdavimlerinizin rakibe ({c}) geçmesi için bir neden kalmasın.')},
+    {n:q('{c} now opens at 6:30 am on weekdays.','{c} artıq iş günləri səhər 6:30-da açılır.','{c} теперь открывается в 6:30 по будням.','{c} artık hafta içi sabah 6:30’da açılıyor.'),
+     m:q('Count how many people wait at your door before opening. If it is more than 10, test opening 30 minutes earlier for two weeks.','Açılışdan əvvəl qapınızda neçə nəfərin gözlədiyini sayın. 10-dan çoxdursa, iki həftə 30 dəqiqə tez açılmağı sınayın.','Посчитайте, сколько людей ждёт у двери до открытия. Если больше 10, на две недели попробуйте открываться на 30 минут раньше.','Açılıştan önce kapınızda kaç kişinin beklediğini sayın. 10’dan fazlaysa iki hafta boyunca 30 dakika erken açmayı deneyin.')}],
+   rev:[
+    {n:q('4 of the new reviews of {c} complain about long morning queues.','{c} haqqında yeni rəylərdən 4-ü səhər uzun növbələrdən şikayət edir.','4 новых отзыва о {c} жалуются на длинные утренние очереди.','{c} hakkındaki yeni yorumlardan 4’ü sabahki uzun kuyruklardan şikâyet ediyor.'),
+     m:q('Push order-ahead in your morning posts: "order on the way, pick up in 3 minutes".','Səhər paylaşımlarınızda əvvəlcədən sifarişi önə çıxarın: "yolda sifariş et, 3 dəqiqəyə götür".','В утренних постах продвигайте предзаказ: «закажите по дороге, заберите через 3 минуты».','Sabah paylaşımlarınızda önceden siparişi öne çıkarın: "yolda sipariş ver, 3 dakikada al".')},
+    {n:q('Customers of {c} say oat and almond milk cost too much extra.','{c} müştəriləri yulaf və badam südü üçün əlavə haqqın çox olduğunu yazır.','Клиенты {c} пишут, что доплата за овсяное и миндальное молоко слишком высокая.','{c} müşterileri yulaf ve badem sütü için ek ücretin fazla olduğunu yazıyor.'),
+     m:q('If your plant milk extra is lower, or free, put that on your menu board and in this week’s posts.','Sizdə bitki südü üçün əlavə haqq azdırsa və ya yoxdursa, bunu menyu lövhənizdə və bu həftəki paylaşımlarda yazın.','Если у вас доплата за растительное молоко ниже или её нет, напишите это на меню и в постах на этой неделе.','Sizde bitkisel süt ek ücreti daha düşükse veya yoksa, bunu menü panonuza ve bu haftaki paylaşımlarınıza yazın.')}]},
   bakery:{item:'Sourdough loaf 800 g',price:7.5,floor:6,comps:['Crumb & Co','Golden Crust','Mill Street Bakery'],city:'Portland',
-   value:q('a free baguette with orders over $20','$20-dan yuxarı sifarişə pulsuz baget','бесплатный багет при заказе от $20',"$20 üzeri siparişe ücretsiz baget")},
+   value:q('a free baguette with orders over $20','$20-dan yuxarı sifarişə pulsuz baget','бесплатный багет при заказе от $20','$20 üzeri siparişe ücretsiz baget'),
+   when:q('after 4 pm','saat 16:00-dan sonra','после 16:00','saat 16.00’dan sonra'),
+   news:[
+    {n:q('{c} started a bread subscription: one loaf every Saturday, paid monthly.','{c} çörək abunəsi başlatdı: hər şənbə bir çörək, aylıq ödənişlə.','{c} запустил подписку на хлеб: буханка каждую субботу, оплата раз в месяц.','{c} ekmek aboneliği başlattı: her cumartesi bir somun, aylık ödemeyle.'),
+     m:q('Open pre-orders for Saturday pick-up. You learn your bake size in advance and keep weekly buyers.','Şənbə günü götürmək üçün əvvəlcədən sifariş açın. Neçə çörək bişirəcəyinizi əvvəlcədən bilər, həftəlik alıcıları saxlayarsınız.','Откройте предзаказ на субботу: вы заранее знаете объём выпечки и удерживаете постоянных покупателей.','Cumartesi teslim alma için ön sipariş açın. Ne kadar pişireceğinizi önceden bilir, haftalık alıcıları tutarsınız.')},
+    {n:q('{c} joined a delivery app with a $2.99 delivery fee.','{c} $2.99 çatdırılma haqqı ilə çatdırılma tətbiqinə qoşuldu.','{c} подключился к сервису доставки, доставка $2.99.','{c} $2.99 teslimat ücretiyle bir teslimat uygulamasına katıldı.'),
+     m:q('Remind locals that pick-up from you is free and the bread is warmer. A sign in the window and one post are enough.','Yerli müştərilərə xatırladın ki, sizdən götürmək pulsuzdur və çörək daha istidir. Vitrində bir yazı və bir paylaşım kifayətdir.','Напомните жителям района, что самовывоз у вас бесплатный, а хлеб теплее. Достаточно таблички в витрине и одного поста.','Mahalle müşterilerine sizden almanın ücretsiz ve ekmeğin daha sıcak olduğunu hatırlatın. Vitrinde bir yazı ve bir paylaşım yeter.')}],
+   rev:[
+    {n:q('Customers of {c} say the best items sell out before noon.','{c} müştəriləri ən yaxşı məhsulların günortadan əvvəl bitdiyini yazır.','Клиенты {c} пишут, что лучшее раскупают до полудня.','{c} müşterileri en iyi ürünlerin öğleden önce tükendiğini yazıyor.'),
+     m:q('Post your "baked at 7 am" list every morning and keep a few of your best sellers back for afternoon buyers.','Hər səhər "saat 7-də bişdi" siyahınızı paylaşın və ən çox satılan məhsullardan bir neçəsini günortadan sonrakı alıcılar üçün saxlayın.','Каждое утро публикуйте список «испечено в 7:00» и оставляйте часть хитов для покупателей после обеда.','Her sabah "saat 7’de pişti" listenizi paylaşın ve en çok satanlardan birkaçını öğleden sonraki alıcılara ayırın.')},
+    {n:q('Customers of {c} mention yesterday’s bread sold at full price.','{c} müştəriləri dünənki çörəyin tam qiymətə satıldığını qeyd edir.','Клиенты {c} пишут, что вчерашний хлеб продают по полной цене.','{c} müşterileri dünkü ekmeğin tam fiyatla satıldığından bahsediyor.'),
+     m:q('Sell your end-of-day bread at a fixed discount after 5 pm and say so openly. Honest pricing is what their customers miss.','Günün sonunda qalan çörəyi saat 17:00-dan sonra sabit endirimlə satın və bunu açıq deyin. Onların müştəriləri məhz dürüst qiymət axtarır.','Продавайте хлеб в конце дня после 17:00 с фиксированной скидкой и говорите об этом открыто: их клиентам не хватает честных цен.','Gün sonu ekmeğini 17.00’dan sonra sabit indirimle satın ve bunu açıkça söyleyin. Onların müşterilerinin aradığı şey dürüst fiyat.')}]},
   gym:{item:'Monthly membership',price:49,floor:39,comps:['IronWorks','PulseFit','Core Club'],city:'Denver',
-   value:q('a free personal training session','pulsuz fərdi məşq','бесплатная персональная тренировка','ücretsiz bir kişisel antrenman')},
+   value:q('a free personal training session','pulsuz fərdi məşq','бесплатная персональная тренировка','ücretsiz bir kişisel antrenman'),
+   when:q('for people who join this month','bu ay qoşulanlar üçün','для тех, кто вступит в этом месяце','bu ay üye olanlar için'),
+   news:[
+    {n:q('{c} dropped its $50 joining fee for this month.','{c} bu ay üçün $50 qoşulma haqqını ləğv etdi.','{c} отменил вступительный взнос $50 на этот месяц.','{c} bu ay için $50’lık giriş ücretini kaldırdı.'),
+     m:q('Waive your joining fee only for people a member refers. You answer {c} without touching the monthly price.','Qoşulma haqqını yalnız üzvlərinizin dəvət etdiyi insanlar üçün ləğv edin. Beləcə aylıq qiymətə toxunmadan rəqibə ({c}) cavab verirsiniz.','Отмените вступительный взнос только для тех, кого приведут ваши клиенты: так вы ответите {c}, не трогая месячную цену.','Giriş ücretini yalnızca üyelerinizin getirdiği kişiler için kaldırın. Böylece aylık fiyata dokunmadan rakibe ({c}) cevap verirsiniz.')},
+    {n:q('{c} added 24/7 access with a key card.','{c} açar kartla 24/7 giriş əlavə etdi.','{c} ввёл круглосуточный доступ по карте.','{c} kartla 7/24 giriş ekledi.'),
+     m:q('If you can’t open longer, sell what they lack: coached classes and a free training plan for every new member.','Daha uzun açıq qala bilmirsinizsə, onlarda olmayanı satın: məşqçili qrup dərsləri və hər yeni üzvə pulsuz məşq planı.','Если не можете работать дольше, продавайте то, чего у них нет: занятия с тренером и бесплатный план тренировок каждому новичку.','Daha uzun açık kalamıyorsanız, onlarda olmayanı satın: eğitmenli dersler ve her yeni üyeye ücretsiz antrenman planı.')}],
+   rev:[
+    {n:q('Members of {c} complain it is overcrowded between 6 and 8 pm.','{c} üzvləri axşam 18:00–20:00 arası çox sıx olduğundan şikayət edir.','Клиенты {c} жалуются на толпы с 18:00 до 20:00.','{c} üyeleri 18.00–20.00 arası çok kalabalık olduğundan şikâyet ediyor.'),
+     m:q('Post your quiet hours and a photo of free racks in the evening. Space to train is what their members want.','Sakit saatlarınızı və axşam boş avadanlığın şəklini paylaşın. Onların üzvləri məhz rahat məşq yeri istəyir.','Опубликуйте спокойные часы и фото свободных стоек вечером: их клиентам нужно место для тренировки.','Sakin saatlerinizi ve akşam boş ekipmanın fotoğrafını paylaşın. Onların üyelerinin istediği şey rahat antrenman alanı.')},
+    {n:q('Members of {c} say it is hard to cancel the membership.','{c} üzvləri üzvlüyü ləğv etməyin çətin olduğunu yazır.','Клиенты {c} пишут, что абонемент трудно отменить.','{c} üyeleri üyeliği iptal etmenin zor olduğunu yazıyor.'),
+     m:q('Write "cancel online any time" clearly on your sign-up page. It removes the main fear of people who are about to join.','Qeydiyyat səhifənizdə aydın yazın: "istənilən vaxt onlayn ləğv et". Bu, qoşulmaq istəyənlərin əsas qorxusunu aradan qaldırır.','Крупно напишите на странице записи: «отмена онлайн в любой момент». Это снимает главный страх тех, кто собирается вступить.','Kayıt sayfanıza açıkça "istediğiniz zaman online iptal" yazın. Bu, üye olmak üzere olanların en büyük korkusunu ortadan kaldırır.')}]},
   salon:{item:"Women's haircut",price:55,floor:45,comps:['Studio Nine','Mane Room','Clip & Curl'],city:'Toronto',
-   value:q('a free hair treatment with every cut','hər kəsimə pulsuz saç baxımı','бесплатный уход к каждой стрижке','her kesime ücretsiz saç bakımı')},
+   value:q('a free hair treatment with every cut','hər kəsimə pulsuz saç baxımı','бесплатный уход к каждой стрижке','her kesime ücretsiz saç bakımı'),
+   when:q('on weekday appointments before 3 pm','iş günləri saat 15:00-a qədər olan qəbullar üçün','на записи в будни до 15:00','hafta içi saat 15.00’ten önceki randevularda'),
+   news:[
+    {n:q('{c} launched online booking with 15% off the first visit.','{c} ilk ziyarətə 15% endirimlə onlayn qeydiyyat başlatdı.','{c} запустил онлайн-запись со скидкой 15% на первый визит.','{c} ilk ziyarette %15 indirimle online randevu başlattı.'),
+     m:q('Make sure clients can book you online too, and give first visits {v} instead of a discount.','Müştərilərin sizə də onlayn yazıla bildiyinə əmin olun və ilk ziyarətə endirim əvəzinə bunu verin: {v}.','Убедитесь, что к вам тоже можно записаться онлайн, и вместо скидки дайте на первый визит: {v}.','Müşterilerin size de online randevu alabildiğinden emin olun ve ilk ziyarete indirim yerine şunu verin: {v}.')},
+    {n:q('{c} hired two senior stylists from another salon.','{c} başqa salondan iki təcrübəli stilist işə götürdü.','{c} переманил двух опытных стилистов из другого салона.','{c} başka bir salondan iki deneyimli stilist aldı.'),
+     m:q('Ask your happiest regulars for a Google review this week, so your rating stays ahead while they promote their new team.','Bu həftə ən razı daimi müştərilərinizdən Google rəyi istəyin ki, onlar yeni komandalarını reklam edərkən reytinqiniz öndə qalsın.','На этой неделе попросите самых довольных постоянных клиентов оставить отзыв в Google, чтобы ваш рейтинг был выше, пока они продвигают новую команду.','Bu hafta en memnun müdavimlerinizden Google yorumu isteyin; onlar yeni ekiplerini tanıtırken puanınız önde kalsın.')}],
+   rev:[
+    {n:q('Clients of {c} say appointments often start 20 to 30 minutes late.','{c} müştəriləri qəbulların çox vaxt 20–30 dəqiqə gec başladığını yazır.','Клиенты {c} пишут, что приём часто начинается на 20–30 минут позже.','{c} müşterileri randevuların çoğu zaman 20–30 dakika geç başladığını yazıyor.'),
+     m:q('Promote "on time, every time" and send a reminder text the day before each appointment.','"Hər dəfə vaxtında" mesajını önə çıxarın və hər qəbuldan bir gün əvvəl xatırlatma mesajı göndərin.','Продвигайте «всегда вовремя» и отправляйте напоминание за день до визита.','"Her seferinde zamanında" mesajını öne çıkarın ve her randevudan bir gün önce hatırlatma mesajı gönderin.')},
+    {n:q('Clients of {c} complain the final bill is higher than the price list.','{c} müştəriləri yekun hesabın qiymət siyahısından baha olduğundan şikayət edir.','Клиенты {c} жалуются, что итоговый счёт выше прайса.','{c} müşterileri son hesabın fiyat listesinden yüksek olduğundan şikâyet ediyor.'),
+     m:q('Show full prices, washing and styling included, on your price list and in posts.','Qiymət siyahınızda və paylaşımlarda tam qiyməti göstərin: yuma və düzümlə birlikdə.','Показывайте полную цену, с мытьём и укладкой, в прайсе и в постах.','Fiyat listenizde ve paylaşımlarda yıkama ve şekillendirme dahil tam fiyatı gösterin.')}]},
   pizza:{item:'Large margherita',price:16,floor:12.5,comps:["Tony's Oven",'Slice Lab','Brick Fire'],city:'Chicago',
-   value:q('free garlic bread on orders over $25','$25-dan yuxarı sifarişə pulsuz sarımsaqlı çörək','бесплатный чесночный хлеб при заказе от $25',"$25 üzeri siparişe ücretsiz sarımsaklı ekmek")},
+   value:q('free garlic bread on orders over $25','$25-dan yuxarı sifarişə pulsuz sarımsaqlı çörək','бесплатный чесночный хлеб при заказе от $25','$25 üzeri siparişe ücretsiz sarımsaklı ekmek'),
+   when:q('on pick-up orders, Monday to Thursday','bazar ertəsindən cümə axşamına qədər, özün götür sifarişlərində','на самовывоз с понедельника по четверг','pazartesiden perşembeye gel-al siparişlerinde'),
+   news:[
+    {n:q('{c} started a 2-for-1 deal on Tuesdays.','{c} çərşənbə axşamları "2 al, 1 ödə" kampaniyası başlatdı.','{c} запустил акцию «2 по цене 1» по вторникам.','{c} salı günleri "2 al 1 öde" kampanyası başlattı.'),
+     m:q('Don’t copy the 2-for-1. On Tuesdays sell a family bundle, 2 large pizzas and a drink, at a set price you can afford.','"2 al, 1 ödə"ni təkrarlamayın. Çərşənbə axşamları sərfəli ola biləcəyiniz sabit qiymətə ailə dəsti satın: 2 böyük pizza və içki.','Не копируйте «2 по цене 1». По вторникам продавайте семейный набор: 2 большие пиццы и напиток по фиксированной цене, которая вам выгодна.','"2 al 1 öde"yi kopyalamayın. Salı günleri karşılayabileceğiniz sabit bir fiyata aile paketi satın: 2 büyük pizza ve içecek.')},
+    {n:q('{c} promises delivery in 30 minutes or the next pizza is free.','{c} 30 dəqiqəyə çatdırılma vəd edir, gecikərsə növbəti pizza pulsuzdur.','{c} обещает доставку за 30 минут, иначе следующая пицца бесплатно.','{c} 30 dakikada teslimat sözü veriyor, gecikirse sonraki pizza ücretsiz.'),
+     m:q('Measure your real delivery time this week. If it is under 35 minutes, put the number in your ads.','Bu həftə real çatdırılma vaxtınızı ölçün. 35 dəqiqədən azdırsa, bu rəqəmi reklamınıza yazın.','Измерьте реальное время доставки на этой неделе. Если меньше 35 минут, укажите эту цифру в рекламе.','Bu hafta gerçek teslimat sürenizi ölçün. 35 dakikanın altındaysa bu rakamı reklamınıza yazın.')}],
+   rev:[
+    {n:q('Customers of {c} say pizzas arrive cold on delivery.','{c} müştəriləri pizzaların soyuq çatdırıldığını yazır.','Клиенты {c} пишут, что пицца приезжает холодной.','{c} müşterileri pizzaların soğuk geldiğini yazıyor.'),
+     m:q('Show your insulated delivery bags in a short post and ask happy customers to mention delivery in their reviews.','Qısa paylaşımda istilik saxlayan çatdırılma çantalarınızı göstərin və razı müştərilərdən rəydə çatdırılmanı qeyd etmələrini istəyin.','Покажите термосумки в коротком посте и попросите довольных клиентов упомянуть доставку в отзывах.','Kısa bir paylaşımda ısı yalıtımlı teslimat çantalarınızı gösterin ve memnun müşterilerden yorumlarında teslimattan bahsetmelerini isteyin.')},
+    {n:q('Customers of {c} say the pizzas got smaller this month.','{c} müştəriləri bu ay pizzaların kiçildiyini yazır.','Клиенты {c} пишут, что пицца в этом месяце стала меньше.','{c} müşterileri bu ay pizzaların küçüldüğünü yazıyor.'),
+     m:q('Post a short video of your large pizza next to a ruler. Showing real size wins their unhappy customers.','Böyük pizzanızın xətkeşin yanında qısa videosunu paylaşın. Real ölçünü göstərmək onların narazı müştərilərini sizə gətirir.','Опубликуйте короткое видео вашей большой пиццы рядом с линейкой: реальный размер привлечёт их недовольных клиентов.','Büyük pizzanızın cetvel yanında kısa bir videosunu paylaşın. Gerçek boyutu göstermek onların memnun olmayan müşterilerini size getirir.')}]},
   clothing:{item:'Organic cotton hoodie',price:59,floor:45,comps:['Northwear','Fieldline','Urban Loop'],city:'Online',
-   value:q('free shipping on orders over $50','$50-dan yuxarı sifarişlərə pulsuz çatdırılma','бесплатная доставка от $50',"$50 üzeri siparişlerde ücretsiz kargo")}};
+   value:q('free shipping on orders over $50','$50-dan yuxarı sifarişlərə pulsuz çatdırılma','бесплатная доставка от $50','$50 üzeri siparişlerde ücretsiz kargo'),
+   when:q('with a code for returning customers','geri qayıdan müştərilər üçün kodla','по промокоду для постоянных клиентов','geri gelen müşterilere özel kodla'),
+   news:[
+    {n:q('{c} announced 25% off everything this weekend.','{c} bu həftəsonu hər şeyə 25% endirim elan etdi.','{c} объявил скидку 25% на всё в эти выходные.','{c} bu hafta sonu her şeye %25 indirim duyurdu.'),
+     m:q('Don’t start a price war. Offer free returns and a small gift with weekend orders, and email your list on Friday.','Qiymət savaşı başlatmayın. Həftəsonu sifarişlərinə pulsuz qaytarma və kiçik hədiyyə təklif edin, cümə günü siyahınıza e-poçt göndərin.','Не начинайте ценовую войну. Предложите бесплатный возврат и небольшой подарок к заказам на выходных и сделайте рассылку в пятницу.','Fiyat savaşı başlatmayın. Hafta sonu siparişlerine ücretsiz iade ve küçük bir hediye sunun, cuma günü listenize e-posta gönderin.')},
+    {n:q('{c} raised its free-shipping minimum from $50 to $75.','{c} pulsuz çatdırılma üçün minimum məbləği $50-dan $75-a qaldırdı.','{c} поднял порог бесплатной доставки с $50 до $75.','{c} ücretsiz kargo alt sınırını $50’dan $75’a çıkardı.'),
+     m:q('If your free shipping starts lower, put that at the top of your site and in ads this week.','Sizdə pulsuz çatdırılma daha aşağı məbləğdən başlayırsa, bunu bu həftə saytınızın yuxarısında və reklamlarda yazın.','Если у вас бесплатная доставка начинается с меньшей суммы, напишите это вверху сайта и в рекламе на этой неделе.','Sizde ücretsiz kargo daha düşük tutardan başlıyorsa, bunu bu hafta sitenizin en üstüne ve reklamlara yazın.')}],
+   rev:[
+    {n:q('Customers of {c} say the sizes run small and refunds take weeks.','{c} müştəriləri ölçülərin kiçik gəldiyini və pulun həftələrlə qaytarıldığını yazır.','Клиенты {c} пишут, что размеры маломерят, а деньги возвращают неделями.','{c} müşterileri bedenlerin küçük geldiğini ve iadelerin haftalar sürdüğünü yazıyor.'),
+     m:q('Add a size chart with real measurements and say how many days your refunds take.','Real ölçülərlə ölçü cədvəli əlavə edin və pulu neçə günə qaytardığınızı yazın.','Добавьте таблицу размеров с реальными мерками и напишите, за сколько дней вы возвращаете деньги.','Gerçek ölçülerle bir beden tablosu ekleyin ve iadeyi kaç günde yaptığınızı yazın.')},
+    {n:q('Customers of {c} say the fabric pills after a few washes.','{c} müştəriləri parçanın bir neçə yuyulmadan sonra topa düşdüyünü yazır.','Клиенты {c} пишут, что ткань скатывается после нескольких стирок.','{c} müşterileri kumaşın birkaç yıkamadan sonra tüylendiğini yazıyor.'),
+     m:q('Post a 10-wash test of your {item} in a short video. Proof of quality is what their buyers are missing.','{item} üçün 10 yuyulma testini qısa videoda göstərin. Onların alıcılarına çatmayan şey keyfiyyətin sübutudur.','Покажите в коротком видео тест 10 стирок для {item}: их покупателям не хватает доказательств качества.','{item} için 10 yıkama testini kısa bir videoda gösterin. Onların alıcılarının aradığı şey kalitenin kanıtı.')}]}};
  var EX={coffee:{biz:'coffee',city:'Austin'},gym:{biz:'gym',city:'Denver'},clothing:{biz:'clothing',city:'Online'},pizza:{biz:'pizza',city:'Chicago'}};
- var NEWS=[
-  {n:q('{c} signed a lease for a second location in {city}.','{c} {city} şəhərində ikinci məkan üçün icarə müqaviləsi bağladı.','{c} арендует второе помещение в {city}.','{c}, {city} şehrinde ikinci bir mekan için kira sözleşmesi imzaladı.'),
-   on:q('{c} opened a second online store for a new market.','{c} yeni bazar üçün ikinci onlayn mağaza açdı.','{c} открыл второй онлайн-магазин для нового рынка.','{c} yeni bir pazar için ikinci online mağazasını açtı.'),
-   m:q('Target ads near their new spot with a first-visit offer before it opens.','Açılışdan əvvəl onların yeni məkanı ətrafında ilk ziyarət təklifi ilə reklam verin.','До открытия запустите рекламу рядом с их новой точкой с предложением на первый визит.','Açılmadan önce yeni mekanlarının çevresine ilk ziyaret teklifiyle reklam verin.')},
-  {n:q('{c} started a loyalty card: the 10th purchase is free.','{c} sadiqlik kartı başlatdı: 10-cu alış pulsuzdur.','{c} запустил карту лояльности: 10-я покупка бесплатно.','{c} sadakat kartı başlattı: 10. alışveriş ücretsiz.'),
-   m:q('Start your own stamp card this week, before your regulars switch.','Daimi müştəriləriniz keçməmiş, bu həftə öz möhür kartınızı başladın.','Запустите свою карту со штампами на этой неделе, пока постоянные клиенты не ушли.','Müdavimleriniz geçmeden bu hafta kendi damga kartınızı başlatın.')},
-  {n:q('{c} announced 20% off {item} every weekend.','{c} hər həftəsonu {item} üçün 20% endirim elan etdi.','{c} объявил скидку 20% на {item} каждые выходные.','{c} her hafta sonu {item} için %20 indirim duyurdu.'),
-   m:q('Answer with a weekday offer instead of a price war at the weekend.','Həftəsonu qiymət savaşı əvəzinə iş günləri üçün təkliflə cavab verin.','Ответьте предложением в будни, а не ценовой войной на выходных.','Hafta sonu fiyat savaşı yerine hafta içi bir teklifle karşılık verin.')},
-  {n:q('{c} posted three job openings, a sign they are growing.','{c} üç vakansiya elan etdi, bu, böyüdüklərini göstərir.','{c} открыл три вакансии: похоже, они растут.','{c} üç iş ilanı yayınladı, büyüdüklerinin bir işareti.'),
-   m:q('Expect a bigger push from them next month: lock in regulars with a small perk now.','Gələn ay onlardan daha güclü kampaniya gözləyin: daimi müştəriləri indi kiçik bonusla saxlayın.','В следующем месяце ждите от них активности: удержите постоянных клиентов небольшим бонусом уже сейчас.','Gelecek ay daha güçlü bir atak bekleyin: müdavimleri şimdiden küçük bir avantajla elde tutun.')}];
- var REV=[q('Customers of {c} praise the quality but complain about long waits at peak hours.','{c} müştəriləri keyfiyyəti tərifləyir, amma pik saatlarda uzun gözləmədən şikayət edirlər.','Клиенты {c} хвалят качество, но жалуются на долгое ожидание в часы пик.','{c} müşterileri kaliteyi övüyor ama yoğun saatlerdeki uzun beklemeden şikâyet ediyor.'),
-  q('Customers of {c} like the prices but mention unfriendly staff.','{c} müştəriləri qiymətləri bəyənir, amma işçilərin soyuq davrandığını qeyd edirlər.','Клиентам {c} нравятся цены, но они отмечают неприветливый персонал.','{c} müşterileri fiyatları beğeniyor ama personelin soğuk davrandığını belirtiyor.'),
-  q('Customers of {c} keep mentioning that the quality dropped this month.','{c} müştəriləri bu ay keyfiyyətin düşdüyünü təkrar-təkrar yazırlar.','Клиенты {c} всё чаще пишут, что качество в этом месяце упало.','{c} müşterileri bu ay kalitenin düştüğünü tekrar tekrar yazıyor.')];
- var REVM=[q('Say "no queue" or "ready in 5 minutes" in your next post.','Növbəti paylaşımınızda "növbəsiz" və ya "5 dəqiqəyə hazırdır" yazın.','В следующем посте сделайте акцент на «без очереди» или «готово за 5 минут».','Bir sonraki paylaşımınızda "sırasız" veya "5 dakikada hazır" vurgusunu yapın.'),
-  q('Put your team in your next posts: friendly service is where you can win.','Növbəti paylaşımlarda komandanızı göstərin: mehriban xidmətdə qalib gələ bilərsiniz.','Покажите свою команду в следующих постах: на дружелюбном сервисе можно выиграть.','Sonraki paylaşımlarda ekibinizi gösterin: güler yüzlü hizmette kazanabilirsiniz.'),
-  q('Show how you make your product: their unhappy customers are looking for quality.','Məhsulunuzu necə hazırladığınızı göstərin: onların narazı müştəriləri keyfiyyət axtarır.','Покажите, как вы делаете свой продукт: их недовольные клиенты ищут качество.','Ürününüzü nasıl yaptığınızı gösterin: onların memnun olmayan müşterileri kalite arıyor.')];
  var T={
   brief:q('Morning brief','Səhər hesabatı','Утренняя сводка','Sabah raporu'),
   comp:q('Competitor','Rəqib','Конкурент','Rakip'),yest:q('Yesterday','Dünən','Вчера','Dün'),tod:q('Today','Bu gün','Сегодня','Bugün'),chg:q('Change','Dəyişiklik','Изменение','Değişim'),
   you:q('You','Siz','Вы','Siz'),days:q('Price of {item}, last 14 days','{item} qiyməti, son 14 gün','Цена {item} за 14 дней','{item} fiyatı, son 14 gün'),
+  stand:q('Where you stand','Vəziyyətiniz','Ваша позиция','Konumunuz'),
   news:q('News','Xəbərlər','Новости','Haberler'),rev:q('What customers say','Müştərilər nə deyir','Что говорят клиенты','Müşteriler ne diyor'),
   moves:q('Suggested moves for this week','Bu həftə üçün tövsiyə olunan addımlar','Рекомендуемые шаги на неделю','Bu hafta için önerilen adımlar'),
   simn:q('generated sample','nümunə','сгенерированный пример','örnek'),
@@ -1117,14 +1173,30 @@ var DEMO=(function(){
    'Это демо работает в вашем браузере: цены, новости и отзывы здесь сгенерированы из того, что вы ввели. Настоящая система каждый день читает реальные страницы конкурентов, Google News и отзывы в Google.',
    "Bu demo tarayıcınızda çalışır: buradaki fiyatlar, haberler ve yorumlar yazdıklarınızdan üretilir. Gerçek sistem her gün rakiplerinizin gerçek sayfalarını, Google News'i ve Google yorumlarını okur."),
   err:q('Enter your price, your lowest price and at least one competitor.','Qiymətinizi, ən aşağı qiymətinizi və ən azı bir rəqibi yazın.','Укажите свою цену, минимальную цену и хотя бы одного конкурента.','Fiyatınızı, en düşük fiyatınızı ve en az bir rakibi girin.'),
-  match:q('Match {c} at {p} on {item} for 7 days, then check again.','{item} üçün 7 gün {c} ilə eyni qiymət qoyun: {p}, sonra yenidən baxın.','Снизьте цену на {item} до {p}, как у {c}, на 7 дней, затем проверьте снова.','{item} fiyatını 7 gün boyunca {c} gibi {p} yapın, sonra tekrar bakın.'),
-  hold:q('Don’t match {c} at {p}: it is under your lowest price of {fl}. Keep {y} and add {v}.','{c}-ın {p} qiymətinə enməyin: bu, sizin ən aşağı qiymətiniz olan {fl}-dan aşağıdır. {y} saxlayın və bunu əlavə edin: {v}.','Не опускайтесь до {p}, как {c}: это ниже вашего минимума {fl}. Оставьте {y} и добавьте: {v}.','{c} gibi {p} fiyatına inmeyin: bu, en düşük fiyatınız olan {fl} altında. {y} fiyatını koruyun ve şunu ekleyin: {v}.'),
-  up:q('{c} raised to {p}. You have room to go up to {n} on {item}.','{c} qiyməti {p}-a qaldırdı. {item} üçün qiyməti {n}-a qaldırmaq imkanınız var.','{c} поднял цену до {p}. Вы можете поднять {item} до {n}.','{c} fiyatı {p} yaptı. {item} için {n} fiyatına çıkabilirsiniz.'),
-  low:q('You are still the cheapest for {item}: say it in your ads this week.','{item} üçün hələ də ən ucuz sizsiniz: bu həftə reklamlarınızda bunu deyin.','У вас всё ещё самая низкая цена на {item}: скажите об этом в рекламе на этой неделе.','{item} için hâlâ en ucuz sizsiniz: bunu bu hafta reklamlarınızda söyleyin.'),
-  alert:q('{c} cut {item} from {a} to {b} ({p}).','{c} {item} qiymətini {a}-dan {b}-a endirdi ({p}).','{c} снизил цену на {item} с {a} до {b} ({p}).','{c}, {item} fiyatını {a} seviyesinden {b} seviyesine indirdi ({p}).'),
+  err2:q('Your lowest price must be at or below your price.','Ən aşağı qiymətiniz öz qiymətinizdən çox ola bilməz.','Минимальная цена не может быть выше вашей цены.','En düşük fiyatınız, fiyatınızdan yüksek olamaz.'),
+  /* where you stand */
+  cheap:q('You are the cheapest of {n} for {item}. The next price is {c} at {p}, {g} above you.','{item} üzrə {n} biznes arasında ən ucuz sizsiniz. Sizdən sonra ən ucuz rəqib {c}: {p}, sizdən {g} baha.','По {item} вы самые дешёвые из {n}. Следующая цена у {c}: {p}, на {g} выше вашей.','{item} için {n} işletme arasında en ucuz sizsiniz. Sizden sonraki en ucuz rakip {c}: {p}, sizden {g} fazla.'),
+  tie:q('You share the lowest price for {item} with {c}: {p}. A small extra like {v} is what can make customers pick you.','{item} üzrə ən aşağı qiyməti {c} ilə bölüşürsünüz: {p}. Müştərilərin sizi seçməsi üçün kiçik əlavə bəs edər, məsələn: {v}.','Самая низкая цена на {item} у вас и у {c}: {p}. Небольшой бонус, например {v}, поможет клиентам выбрать вас.','{item} için en düşük fiyatı {c} ile paylaşıyorsunuz: {p}. Müşterilerin sizi seçmesi için küçük bir ek yeter, örneğin: {v}.'),
+  dear:q('You are the most expensive of {n} for {item}: {g} ({pc}) above the cheapest, {c} at {p}.','{item} üzrə {n} biznes arasında ən baha sizsiniz: ən ucuzdan ({c}, {p}) {g} ({pc}) yuxarı.','По {item} вы самые дорогие из {n}: на {g} ({pc}) выше самой низкой цены, у {c} ({p}).','{item} için {n} işletme arasında en pahalı sizsiniz: en ucuzdan ({c}, {p}) {g} ({pc}) yukarıda.'),
+  mid:q('You are number {k} of {n} by price for {item}: {g} above the cheapest ({c}) and {g2} below the most expensive ({c2}).','{item} üzrə qiymətə görə {n} biznes arasında {k}. yerdəsiniz: ən ucuzdan ({c}) {g} baha, ən bahadan ({c2}) {g2} ucuz.','По цене на {item} вы на {k}-м месте из {n}: на {g} дороже самой низкой цены ({c}) и на {g2} дешевле самой высокой ({c2}).','{item} için fiyata göre {n} işletme arasında {k}. sıradasınız: en ucuzdan ({c}) {g} pahalı, en pahalıdan ({c2}) {g2} ucuz.'),
+  avg:q('Rivals’ average today: {a}. Your lowest price: {fl}.','Rəqiblərin bu günkü orta qiyməti: {a}. Sizin ən aşağı qiymətiniz: {fl}.','Средняя цена конкурентов сегодня: {a}. Ваш минимум: {fl}.','Rakiplerin bugünkü ortalaması: {a}. En düşük fiyatınız: {fl}.'),
+  /* answer to the price cut */
+  cutok:q('{c} cut to {p}, but your {y} is still not higher than theirs. No change to your price is needed.','{c} qiymətini {p} səviyyəsinə endirdi, amma sizin {y} qiymətiniz hələ də onlarınkından baha deyil. Qiyməti dəyişməyə ehtiyac yoxdur.','{c} снизил цену до {p}, но ваши {y} всё ещё не дороже. Менять цену не нужно.','{c} fiyatını {p} seviyesine getirdi, ama sizin {y} fiyatınız hâlâ onlarınkinden yüksek değil. Fiyat değiştirmenize gerek yok.'),
+  cutsmall:q('{c} cut to {p}, only {g} under your {y}. Keep your price and lead with {v}.','{c} qiymətini {p} səviyyəsinə endirdi, bu sizin {y} qiymətinizdən cəmi {g} azdır. Qiymətinizi saxlayın və bunu önə çıxarın: {v}.','{c} снизил цену до {p}, всего на {g} ниже ваших {y}. Оставьте цену и сделайте акцент на этом: {v}.','{c} fiyatını {p} seviyesine getirdi, sizin {y} fiyatınızdan yalnızca {g} düşük. Fiyatınızı koruyun ve şunu öne çıkarın: {v}.'),
+  hold:q('Don’t follow {c} down to {p}: it is under your lowest price of {fl}. Keep {y} and answer with value: {v}.','{c} qiymətini {p} səviyyəsinə endirsə də, siz enməyin: bu, ən aşağı qiymətinizdən ({fl}) azdır. {y} qiymətini saxlayın və dəyərlə cavab verin: {v}.','Не опускайтесь вслед за {c} до {p}: это ниже вашего минимума {fl}. Оставьте {y} и ответьте ценностью: {v}.','{c} fiyatı {p} seviyesine indirse de siz inmeyin: bu, en düşük fiyatınızın ({fl}) altında. {y} fiyatını koruyun ve değerle cevap verin: {v}.'),
+  offer:q('Answer {c} with a 7-day offer, not a full price cut: {p} {w}. Keep {y} for everything else and check their price again next week.','{c} qiymətini endirdi. Buna tam qiymət endirimi ilə yox, 7 günlük təkliflə cavab verin: {w} {p}. Qalan hər şeydə {y} saxlayın və gələn həftə onların qiymətinə yenidən baxın.','Ответьте {c} 7-дневным предложением, а не полным снижением цены: {p} {w}. Для остального оставьте {y} и через неделю снова проверьте их цену.','{c} fiyatını indirdi. Buna tam fiyat indirimiyle değil, 7 günlük bir teklifle cevap verin: {w} {p}. Geri kalan her şeyde {y} fiyatını koruyun ve gelecek hafta fiyatlarına tekrar bakın.'),
+  /* answer to the price rise */
+  up:q('{c} raised to {p}, and rivals now average {a}. You can test {n} (+{d}) for two weeks and watch whether sales hold.','{c} qiymətini {p} səviyyəsinə qaldırdı, rəqiblərin indiki orta qiyməti: {a}. İki həftə {n} (+{d}) qiymətini sınayıb satışın düşüb-düşmədiyinə baxa bilərsiniz.','{c} поднял цену до {p}, средняя у конкурентов теперь {a}. Можно две недели протестировать {n} (+{d}) и посмотреть, сохранятся ли продажи.','{c} fiyatını {p} seviyesine getirdi, rakiplerin ortalaması artık {a}. İki hafta {n} (+{d}) fiyatını deneyip satışların korunup korunmadığına bakabilirsiniz.'),
+  upkeep:q('{c} raised to {p}, so you are now {g} cheaper than them. Keep {y} and say it in your ads this week.','{c} qiymətini {p} səviyyəsinə qaldırdı, indi siz onlardan {g} ucuzsunuz. {y} qiymətini saxlayın və bu həftə reklamlarınızda bunu deyin.','{c} поднял цену до {p}, теперь вы дешевле их на {g}. Оставьте {y} и скажите об этом в рекламе на этой неделе.','{c} fiyatını {p} seviyesine getirdi, artık onlardan {g} ucuzsunuz. {y} fiyatını koruyun ve bunu bu hafta reklamlarınızda söyleyin.'),
+  upbelow:q('{c} raised to {p}, but your {y} is still not lower than theirs. Their price-sensitive customers may look around: reach them with {v}.','{c} qiymətini {p} səviyyəsinə qaldırdı, amma sizin {y} qiymətiniz hələ də onlarınkından ucuz deyil. Onların qiymətə həssas müştəriləri alternativ axtara bilər: onlara bununla çatın: {v}.','{c} поднял цену до {p}, но ваши {y} всё ещё не дешевле. Их клиенты, чувствительные к цене, начнут искать: предложите им {v}.','{c} fiyatını {p} seviyesine getirdi, ama sizin {y} fiyatınız hâlâ onlarınkinden düşük değil. Fiyata duyarlı müşterileri alternatif arayabilir: onlara şununla ulaşın: {v}.'),
+  aCut:q('{c} cut {item}: {a} → {b} ({p}).','{c} {item} qiymətini endirdi: {a} → {b} ({p}).','{c} снизил цену на {item}: {a} → {b} ({p}).','{c}, {item} fiyatını indirdi: {a} → {b} ({p}).'),
+  aUp:q('{c} raised {item}: {a} → {b} ({p}).','{c} {item} qiymətini qaldırdı: {a} → {b} ({p}).','{c} поднял цену на {item}: {a} → {b} ({p}).','{c}, {item} fiyatını artırdı: {a} → {b} ({p}).'),
+  aMove:q('Today’s first move: {m}','Bu günün ilk addımı: {m}','Первый шаг на сегодня: {m}','Bugünün ilk adımı: {m}'),
   calm:q('No big price moves today. Full brief is in your e-mail.','Bu gün böyük qiymət dəyişikliyi yoxdur. Tam hesabat e-poçtunuzdadır.','Сегодня крупных изменений цен нет. Полная сводка у вас в почте.','Bugün büyük bir fiyat değişikliği yok. Raporun tamamı e-postanızda.')};
  function val(n){var e=F.elements[n];return e?e.value.trim():''}
- function num(s){return Math.round(parseFloat(String(s).replace(/[^0-9.]/g,''))*100)/100}
+ function num(s){return Math.round(parseFloat(String(s).replace(/,/g,'.').replace(/[^0-9.]/g,''))*100)/100}
+ function r05(x){return Math.round(x*20)/20}
+ function pct(x){return (x>0?'+':'')+x.toFixed(1)+'%'}
  function read(){return {biz:val('biz')||'coffee',city:val('city')||'—',item:val('prod')||'—',price:num(val('price')),floor:num(val('floor')),
   comps:['c1','c2','c3'].map(val).filter(Boolean)}}
  function setBiz(b,city){var d=BIZ[b];F.elements.biz.value=b;F.elements.prod.value=d.item;F.elements.price.value=d.price.toFixed(2);F.elements.floor.value=d.floor.toFixed(2);
@@ -1132,60 +1204,92 @@ var DEMO=(function(){
  function preview(){var v=read(),p=R.querySelector('.pvb');
   p.innerHTML='<div class="bws">'+v.comps.map(function(c){var dom=c.toLowerCase().replace(/[^a-z0-9]+/g,'')+'.example';
    return '<div class="bw"><div class="bwb"><i><\/i><i><\/i><i><\/i><span>'+esc(dom)+'<\/span><\/div><div class="mn2"><b>'+esc(c)+'<\/b><span>'+esc(v.item)+'<\/span><span class="pz">$ · · ·<\/span><\/div><\/div>'}).join('')+'<\/div>'}
+ function dom(c){return c.toLowerCase().replace(/[^a-z0-9]+/g,'')+'.example'}
+ /* The moves: worked out from the prices, never picked at random. */
+ function think(v,cs,cut,upI,B,ni,ri,nc,rc){
+  var e={item:esc(v.item),y:money(v.price),fl:money(v.floor),v:B.value,w:B.when},mv=[],c=cs[cut],u=upI>=0?cs[upI]:null;
+  var all=cs.map(function(x){return {c:x.c,p:x.t}}).concat([{c:null,p:v.price}]).sort(function(a,b){return a.p-b.p}),n=all.length;
+  var rivals=cs.map(function(x){return x.t}),avg=rivals.reduce(function(a,b){return a+b},0)/rivals.length,lo=cs.slice().sort(function(a,b){return a.t-b.t})[0],hi=cs.slice().sort(function(a,b){return b.t-a.t})[0];
+  var pos;
+  if(v.price===lo.t)pos=f(T.tie,Object.assign({c:esc(lo.c),p:money(lo.t)},e));
+  else if(v.price<lo.t){var nx=lo;pos=f(T.cheap,Object.assign({n:n,c:esc(nx.c),p:money(nx.t),g:money(nx.t-v.price)},e))}
+  else if(v.price>=hi.t)pos=f(T.dear,Object.assign({n:n,c:esc(lo.c),p:money(lo.t),g:money(v.price-lo.t),pc:'+'+Math.round((v.price-lo.t)/lo.t*100)+'%'},e));
+  else{var k=all.filter(function(a){return a.p<v.price}).length+1;pos=f(T.mid,Object.assign({k:k,n:n,c:esc(lo.c),g:money(v.price-lo.t),c2:esc(hi.c),g2:money(hi.t-v.price)},e))}
+  var pos2=f(T.avg,{a:money(avg),fl:money(v.floor)});
+  /* 1. the cut */
+  var cutKind;
+  if(c.t>=v.price){cutKind='ok';mv.push(f(T.cutok,Object.assign({c:esc(c.c),p:money(c.t)},e)))}
+  else if(c.t<v.floor){cutKind='hold';mv.push(f(T.hold,Object.assign({c:esc(c.c),p:money(c.t)},e)))}
+  else if((v.price-c.t)/v.price<=0.05){cutKind='small';mv.push(f(T.cutsmall,Object.assign({c:esc(c.c),p:money(c.t),g:money(v.price-c.t)},e)))}
+  else{cutKind='offer';mv.push(f(T.offer,Object.assign({c:esc(c.c),p:money(r05(Math.max(c.t,v.floor)))},e)))}
+  /* 2. the rise */
+  var upKind=null;
+  if(u){var target=r05(Math.min(u.t-0.05*Math.max(1,Math.round(v.price/10)),avg));
+   if(u.t<=v.price){upKind='below';mv.push(f(T.upbelow,Object.assign({c:esc(u.c),p:money(u.t)},e)))}
+   else if(target>v.price*1.01&&v.price<=avg){upKind='up';mv.push(f(T.up,Object.assign({c:esc(u.c),p:money(u.t),a:money(avg),n:money(target),d:money(target-v.price)},e)))}
+   else{upKind='keep';mv.push(f(T.upkeep,Object.assign({c:esc(u.c),p:money(u.t),g:money(u.t-v.price)},e)))}}
+  /* 3. and 4. the news and the reviews */
+  mv.push(f(B.news[ni].m,Object.assign({c:esc(nc)},e)));
+  mv.push(f(B.rev[ri].m,Object.assign({c:esc(rc)},e)));
+  return {mv:mv,pos:pos,pos2:pos2,avg:avg,cutKind:cutKind,upKind:upKind}}
  function plan(v){
-  var r=D.rng(v.biz+v.city+v.item+v.price+v.comps.join('|')),cs=v.comps.map(function(c){var base=v.price*(0.88+r()*0.24);return {c:c,y:Math.round(base*20)/20}});
+  var B=BIZ[v.biz]||BIZ.coffee,r=D.rng(v.biz+v.city+v.item+v.price+v.floor+v.comps.join('|')),cs=v.comps.map(function(c){return {c:c,y:r05(v.price*(0.86+r()*0.28))}});
   var cut=Math.floor(r()*cs.length),upI=cs.length>1?(cut+1)%cs.length:-1;
-  cs.forEach(function(x,i){x.t=i===cut?Math.round(x.y*(0.84+r()*0.07)*20)/20:i===upI?Math.round(x.y*(1.05+r()*0.06)*20)/20:x.y;x.p=Math.round((x.t-x.y)/x.y*1000)/10;
-   var h=[x.t],cur=x.y;for(var d=0;d<13;d++){h.unshift(cur);cur=Math.round(cur*(0.985+r()*0.03)*20)/20}x.h=h});
-  var ni=Math.floor(r()*NEWS.length),nc=cs[Math.floor(r()*cs.length)].c,ri=Math.floor(r()*REV.length),rc=cs[(Math.floor(r()*cs.length)+1)%cs.length].c;
-  var big=cs.filter(function(x){return Math.abs(x.p)>=5}),dom=function(c){return c.toLowerCase().replace(/[^a-z0-9]+/g,'')+'.example'};
-  var s=[];
-  s.push({k:'cron',ms:4,msg:q('Scheduled run started: 07:00, '+esc(v.city)+'.','Cədvəl üzrə işə düşdü: 07:00, '+esc(v.city)+'.','Запуск по расписанию: 07:00, '+esc(v.city)+'.','Zamanlanmış çalışma başladı: 07:00, '+esc(v.city)+'.'),data:{timestamp:new Date().toISOString().slice(0,10)+'T07:00:00',competitors:cs.length}});
-  s.push({k:'read',ms:1800+cs.length*700,items:cs.length,msg:q(cs.length+' pages read: '+cs.map(function(x){return dom(x.c)}).join(', ')+'.',cs.length+' səhifə oxundu: '+cs.map(function(x){return dom(x.c)}).join(', ')+'.','Прочитано страниц: '+cs.length+': '+cs.map(function(x){return dom(x.c)}).join(', ')+'.',cs.length+' sayfa okundu: '+cs.map(function(x){return dom(x.c)}).join(', ')+'.'),
-   data:cs.map(function(x){return {url:'https://'+dom(x.c)+'/menu',status:200,characters:2400+Math.floor(r()*3000)}})});
-  s.push({k:'ext',ms:4200,items:cs.length,msg:q('The AI found '+esc(v.item)+' on '+cs.length+' pages.','AI '+cs.length+' səhifədə '+esc(v.item)+' tapdı.','AI нашёл '+esc(v.item)+' на страницах: '+cs.length+'.','AI, '+cs.length+' sayfada '+esc(v.item)+' buldu.'),
+  cs.forEach(function(x,i){x.t=i===cut?r05(x.y*(0.86+r()*0.07)):i===upI?r05(x.y*(1.05+r()*0.05)):x.y;x.p=Math.round((x.t-x.y)/x.y*1000)/10;
+   var h=[x.t],cur=x.y;for(var d=0;d<13;d++){h.unshift(cur);cur=r05(cur*(0.985+r()*0.03))}x.h=h});
+  var ni=Math.floor(r()*B.news.length),ri=Math.floor(r()*B.rev.length);
+  var nc=cs[Math.floor(r()*cs.length)].c,rc=cs.length>1?cs.filter(function(x){return x.c!==nc})[Math.floor(r()*(cs.length-1))].c:nc;
+  var big=cs.filter(function(x){return Math.abs(x.p)>=5}),nrev=6+Math.floor(r()*9),art=cs.length*3+Math.floor(r()*4);
+  var th=think(v,cs,cut,upI,B,ni,ri,nc,rc),s=[];
+  s.push({k:'cron',ms:4,msg:q('Scheduled run started: 07:00, '+esc(v.city)+'.','Cədvəl üzrə işə düşdü: 07:00, '+esc(v.city)+'.','Запуск по расписанию: 07:00, '+esc(v.city)+'.','Zamanlanmış çalışma başladı: 07:00, '+esc(v.city)+'.'),data:{timestamp:new Date().toISOString().slice(0,10)+'T07:00:00',product:v.item,competitors:cs.length}});
+  var dl=cs.map(function(x){return dom(x.c)}).join(', ');
+  s.push({k:'read',ms:1800+cs.length*700,items:cs.length,msg:q((cs.length===1?'1 page read: ':cs.length+' pages read: ')+dl+'.',cs.length+' səhifə oxundu: '+dl+'.','Прочитано страниц: '+cs.length+': '+dl+'.',cs.length+' sayfa okundu: '+dl+'.'),
+   data:cs.map(function(x){return {url:'https://'+dom(x.c)+'/prices',status:200,characters:2400+Math.floor(r()*3000)}})});
+  s.push({k:'ext',ms:4200,items:cs.length,msg:q('The AI found the price of '+esc(v.item)+(cs.length===1?' on the page.':' on all '+cs.length+' pages.'),'AI '+esc(v.item)+' qiymətini '+(cs.length===1?'səhifədə':cs.length+' səhifənin hamısında')+' tapdı.','AI нашёл цену '+esc(v.item)+' на всех страницах: '+cs.length+'.','AI, '+esc(v.item)+' fiyatını '+cs.length+' sayfanın hepsinde buldu.'),
    data:cs.map(function(x){return {competitor:x.c,product:v.item,price:x.t,currency:'USD',in_stock:true}})});
-  s.push({k:'cmp',ms:38,items:cs.length,cls:big.length?'warn':'ok',msg:big.length?q(big.length+' important move'+(big.length>1?'s':'')+' since yesterday.','Dünəndən bəri '+big.length+' vacib dəyişiklik.','Важных изменений со вчера: '+big.length+'.','Dünden beri '+big.length+' önemli değişim.'):q('No big moves since yesterday.','Dünəndən bəri böyük dəyişiklik yoxdur.','Со вчера крупных изменений нет.','Dünden beri büyük değişim yok.'),
-   data:cs.map(function(x){return {competitor:x.c,yesterday:x.y,today:x.t,change_pct:x.p,important:Math.abs(x.p)>=5}})});
-  var nt=L(NEWS[ni][v.city.toLowerCase()==='online'&&NEWS[ni].on?'on':'n']);
-  s.push({k:'news',ms:960,items:cs.length*3,msg:q((cs.length*3)+' articles checked, 1 new about '+esc(nc)+'.',(cs.length*3)+' məqalə yoxlandı, '+esc(nc)+' haqqında 1 yeni.','Проверено статей: '+(cs.length*3)+', 1 новая о '+esc(nc)+'.',(cs.length*3)+' makale kontrol edildi, '+esc(nc)+' hakkında 1 yeni.'),
-   data:{query:'"'+nc+'" '+v.city,new_articles:1,sample:true}});
-  s.push({k:'rev',ms:1300,items:12,msg:q('12 new reviews across '+cs.length+' competitors.',cs.length+' rəqib üzrə 12 yeni rəy.','12 новых отзывов по '+cs.length+' конкурентам.',cs.length+' rakip için 12 yeni yorum.'),data:{new_reviews:12,average_rating:+(3.6+r()*0.9).toFixed(1),sample:true}});
-  s.push({k:'strat',ms:5600,msg:q('3 suggested moves written for '+esc(v.item)+'.',esc(v.item)+' üçün 3 addım tövsiyə edildi.','Для '+esc(v.item)+' подготовлено 3 рекомендации.',esc(v.item)+' için 3 adım önerildi.'),data:{moves:3,respects_floor_price:v.floor}});
+  var bm=big.map(function(x){return x.c+' '+pct(x.p)}).join(', ');
+  s.push({k:'cmp',ms:38,items:cs.length,cls:big.length?'warn':'ok',msg:big.length?q('Moves over 5% since yesterday: '+esc(bm)+'.','Dünəndən bəri 5%-dən çox dəyişiklik: '+esc(bm)+'.','Изменения больше 5% со вчера: '+esc(bm)+'.','Dünden beri %5’ten büyük değişim: '+esc(bm)+'.'):q('No moves over 5% since yesterday.','Dünəndən bəri 5%-dən çox dəyişiklik yoxdur.','Со вчера изменений больше 5% нет.','Dünden beri %5’ten büyük değişim yok.'),
+   data:cs.map(function(x){return {competitor:x.c,yesterday:x.y,today:x.t,change_pct:x.p,important:Math.abs(x.p)>=5}}).concat([{you:v.price,rivals_average:Math.round(th.avg*100)/100}])});
+  s.push({k:'news',ms:960,items:art,msg:q(art+' articles checked, 1 new about '+esc(nc)+'.',art+' məqalə yoxlandı, '+esc(nc)+' haqqında 1 yeni.','Проверено статей: '+art+', 1 новая о '+esc(nc)+'.',art+' makale kontrol edildi, '+esc(nc)+' hakkında 1 yeni.'),
+   data:{query:'"'+nc+'" '+v.city,new_articles:1,headline:f(B.news[ni].n,{c:nc,item:v.item}).en,sample:true}});
+  s.push({k:'rev',ms:1300,items:nrev,msg:q(nrev+' new reviews across '+(cs.length===1?'1 competitor':cs.length+' competitors')+'. The AI found a repeated complaint about '+esc(rc)+'.',cs.length+' rəqib üzrə '+nrev+' yeni rəy. AI '+esc(rc)+' haqqında təkrarlanan şikayət tapdı.',nrev+' новых отзывов по '+cs.length+' конкурентам. AI нашёл повторяющуюся жалобу на '+esc(rc)+'.',cs.length+' rakip için '+nrev+' yeni yorum. AI, '+esc(rc)+' hakkında tekrar eden bir şikâyet buldu.'),
+   data:{new_reviews:nrev,average_rating:+(3.4+r()*1.1).toFixed(1),repeated_complaint:{competitor:rc,summary:f(B.rev[ri].n,{c:rc,item:v.item}).en},sample:true}});
+  s.push({k:'strat',ms:5600,msg:q(th.mv.length+' moves written for '+esc(v.item)+', none below your lowest price of '+money(v.floor)+'.',esc(v.item)+' üçün '+th.mv.length+' addım yazıldı, heç biri ən aşağı qiymətinizdən ('+money(v.floor)+') aşağı deyil.','Для '+esc(v.item)+' подготовлено шагов: '+th.mv.length+', ни один не ниже вашего минимума '+money(v.floor)+'.',esc(v.item)+' için '+th.mv.length+' adım yazıldı, hiçbiri en düşük fiyatınızın ('+money(v.floor)+') altında değil.'),
+   data:{moves:th.mv.length,price_cut_answer:th.cutKind,price_rise_answer:th.upKind,floor_price:v.floor}});
   s.push({k:'alert',ms:420,cls:big.length?'warn':'ok',msg:big.length?q('Price alert sent to Telegram.','Qiymət xəbərdarlığı Telegram-a göndərildi.','Оповещение о цене отправлено в Telegram.',"Fiyat uyarısı Telegram'a gönderildi."):q('Short all-clear sent to Telegram.','Telegram-a qısa "hər şey qaydasındadır" mesajı göndərildi.','В Telegram отправлено короткое «всё спокойно».',"Telegram'a kısa bir \"her şey yolunda\" mesajı gönderildi."),data:{chat:'owner',alerts:big.length}});
-  return {v:v,cs:cs,cut:cut,upI:upI,ni:ni,nc:nc,ri:ri,rc:rc,big:big,steps:s}}
- function chart(p){var v=p.v,all=[v.price],W=560,H=170,P=28;p.cs.forEach(function(x){all=all.concat(x.h)});
+  return {v:v,B:B,cs:cs,ni:ni,ri:ri,nc:nc,rc:rc,big:big,th:th,steps:s}}
+ function chart(p){var v=p.v,all=[v.price,v.floor],W=560,H=170,P=28;p.cs.forEach(function(x){all=all.concat(x.h)});
   var lo=Math.min.apply(0,all)*0.97,hi=Math.max.apply(0,all)*1.03,X=function(i){return P+i*(W-P*2)/13},Y=function(y){return H-18-(y-lo)/(hi-lo)*(H-36)};
   var cols=['#38BDF8','#E8B04B','#B794F6'],ln=function(h,c,w,d){return '<path d="'+h.map(function(y,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(y).toFixed(1)}).join('')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"'+(d?' stroke-dasharray="5 4"':'')+'/>'};
   var g='<line x1="'+P+'" x2="'+(W-P)+'" y1="'+Y(v.floor)+'" y2="'+Y(v.floor)+'" class="fl"/>';
-  var svg='<svg class="pch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(L(f(T.days,{item:v.item})))+'">'+(v.floor>lo?g:'')+
+  var svg='<svg class="pch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(L(f(T.days,{item:v.item})))+'">'+g+
    p.cs.map(function(x,i){return ln(x.h,cols[i],2)}).join('')+ln([0,0,0,0,0,0,0,0,0,0,0,0,0,0].map(function(){return v.price}),'#D8452B',2.5,true)+
    p.cs.map(function(x,i){return '<circle cx="'+X(13)+'" cy="'+Y(x.t)+'" r="3.5" fill="'+cols[i]+'"/>'}).join('')+'<\/svg>';
   var leg='<p class="plg"><span><i style="background:#D8452B"><\/i>'+L(T.you)+' '+money(v.price)+'<\/span>'+p.cs.map(function(x,i){return '<span><i style="background:'+cols[i]+'"><\/i>'+esc(x.c)+'<\/span>'}).join('')+'<\/p>';
   return svg+leg}
- function render(){if(!last)return;var p=last,v=p.v,c=p.cs[p.cut],u=p.upI>=0?p.cs[p.upI]:null,mv=[];
-  mv.push(c.t<v.floor?f(T.hold,{c:esc(c.c),p:money(c.t),fl:money(v.floor),y:money(v.price),v:L(BIZ[v.biz].value)}):f(T.match,{c:esc(c.c),p:money(Math.max(c.t,v.floor)),item:esc(v.item)}));
-  if(u&&u.t>v.price*1.03)mv.push(f(T.up,{c:esc(u.c),p:money(u.t),n:money(Math.round((v.price+(u.t-v.price)/2)*20)/20),item:esc(v.item)}));else mv.push(f(T.low,{item:esc(v.item)}));
-  mv.push(NEWS[p.ni].m);
-  var rows=p.cs.map(function(x){return '<tr><td>'+esc(x.c)+'<\/td><td>'+money(x.y)+'<\/td><td><b>'+money(x.t)+'<\/b><\/td><td class="'+(x.p<0?'dn':x.p>0?'up':'')+'">'+(x.p>0?'+':'')+x.p.toFixed(1)+'%<\/td><\/tr>'}).join('');
-  var news=f(NEWS[p.ni][v.city.toLowerCase()==='online'&&NEWS[p.ni].on?'on':'n'],{c:esc(p.nc),city:esc(v.city),item:esc(v.item)}),rev=f(REV[p.ri],{c:esc(p.rc)});
-  var tg=p.big.length?p.big.map(function(x){return L(f(T.alert,{c:esc(x.c),item:esc(v.item),a:money(x.y),b:money(x.t),p:(x.p>0?'+':'')+x.p.toFixed(1)+'%'}))}).join('<br>'):L(T.calm);
+ function render(){if(!last)return;var p=last,v=p.v,B=p.B,th=p.th;
+  var rows=p.cs.map(function(x){return '<tr><td>'+esc(x.c)+'<\/td><td>'+money(x.y)+'<\/td><td><b>'+money(x.t)+'<\/b><\/td><td class="'+(x.p<0?'dn':x.p>0?'up':'')+'">'+pct(x.p)+'<\/td><\/tr>'}).join('');
+  var news=f(B.news[p.ni].n,{c:esc(p.nc),item:esc(v.item)}),rev=f(B.rev[p.ri].n,{c:esc(p.rc),item:esc(v.item)});
+  var tg=p.big.length?p.big.map(function(x){return L(f(x.p<0?T.aCut:T.aUp,{c:esc(x.c),item:esc(v.item),a:money(x.y),b:money(x.t),p:pct(x.p)}))}).join('<br>')+'<br><br>'+L(f(T.aMove,{m:L(th.mv[th.cutKind!=='ok'?0:th.upKind==='up'?1:th.upKind?2:1])})):L(T.calm);
   E.result('<div class="doc rep"><div class="rh2"><b>'+L(T.brief)+'<\/b><span>'+esc(v.city)+' · '+esc(v.item)+'<\/span><\/div>'+
    '<table class="je"><tr><th>'+L(T.comp)+'<\/th><th>'+L(T.yest)+'<\/th><th>'+L(T.tod)+'<\/th><th>'+L(T.chg)+'<\/th><\/tr>'+rows+'<tr class="me"><td>'+L(T.you)+'<\/td><td>'+money(v.price)+'<\/td><td><b>'+money(v.price)+'<\/b><\/td><td>0.0%<\/td><\/tr><\/table>'+
+   '<p class="cap2">'+L(T.stand)+'<\/p><p>'+L(th.pos)+' '+L(th.pos2)+'<\/p>'+
    '<p class="cap2">'+esc(L(f(T.days,{item:v.item})))+'<\/p>'+chart(p)+
-   '<div class="two"><div><p class="cap2">'+L(T.news)+' <em>'+L(T.simn)+'<\/em><\/p><p>'+L(news)+'<\/p><\/div><div><p class="cap2">'+L(T.rev)+' <em>'+L(T.simn)+'<\/em><\/p><p>'+L(rev)+' '+L(REVM[p.ri])+'<\/p><\/div><\/div>'+
-   '<p class="cap2">'+L(T.moves)+'<\/p><ol class="mv">'+mv.map(function(m){return '<li class="ty">'+L(m)+'<\/li>'}).join('')+'<\/ol><\/div>'+
+   '<div class="two"><div><p class="cap2">'+L(T.news)+' <em>'+L(T.simn)+'<\/em><\/p><p>'+L(news)+'<\/p><\/div><div><p class="cap2">'+L(T.rev)+' <em>'+L(T.simn)+'<\/em><\/p><p>'+L(rev)+'<\/p><\/div><\/div>'+
+   '<p class="cap2">'+L(T.moves)+'<\/p><ol class="mv">'+th.mv.map(function(m){return '<li class="ty">'+L(m)+'<\/li>'}).join('')+'<\/ol><\/div>'+
    '<div class="tg"><div class="tgh"><span class="av" aria-hidden="true"><\/span><b>Market Intel<\/b><span class="cap">bot<\/span><\/div><div class="tgm"><p>'+(p.big.length?'📉 ':'✅ ')+tg+'<\/p><\/div><\/div>'+
    '<p class="sim">'+L(T.sim)+'<\/p>')}
  F.elements.biz.addEventListener('change',function(){setBiz(F.elements.biz.value)});
  F.addEventListener('input',function(e){if(e.target.name!=='biz'){preview();E.reset()}});
  R.querySelectorAll('[data-ex]').forEach(function(b){b.addEventListener('click',function(){var x=EX[b.getAttribute('data-ex')];setBiz(x.biz,x.city);
   R.querySelectorAll('[data-ex]').forEach(function(y){y.setAttribute('aria-pressed',y===b?'true':'false')})})});
+ var errK=null;
  F.addEventListener('submit',function(e){e.preventDefault();var v=read(),er=F.querySelector('.ferr');
-  if(!(v.price>0)||!(v.floor>0)||!v.comps.length){er.textContent=L(T.err);er.hidden=false;return}
+  errK=!(v.price>0)||!(v.floor>0)||!v.comps.length?T.err:v.floor>v.price?T.err2:null;
+  if(errK){er.textContent=L(errK);er.hidden=false;return}
   er.hidden=true;last=plan(v);E.draw(['cron','read','ext','cmp','news','rev','strat','alert']);
   E.run(last.steps,'#'+(18300+Math.floor(D.rng(v.city+v.item)()*900)),render)});
- ONLANG.push(function(){E.relang();if(last&&E.out.classList.contains('on'))render();var er=F.querySelector('.ferr');if(!er.hidden)er.textContent=L(T.err)});
+ ONLANG.push(function(){E.relang();if(last&&E.out.classList.contains('on'))render();var er=F.querySelector('.ferr');if(!er.hidden&&errK)er.textContent=L(errK)});
  E.draw(['cron','read','ext','cmp','news','rev','strat','alert']);E.reset();preview();
 })();
 

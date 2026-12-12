@@ -248,12 +248,14 @@ button.btn{border:0;cursor:pointer;font-family:var(--f)}
 .fgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fgrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .fld{display:grid;gap:6px;min-width:0;align-content:start}.fld.wide{grid-column:1/-1}
 .fl{font:500 12.5px/1.3 var(--m);color:var(--stone)}
-.dform input[type=text],.dform select,.dform textarea{width:100%;min-width:0;min-height:42px;padding:9px 12px;border:0;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--rule);font:400 15px/1.4 var(--f);color:var(--ink);transition:box-shadow .2s}
+.dform input[type=text],.dform input[type=number],.dform select,.dform textarea{width:100%;min-width:0;min-height:42px;padding:9px 12px;border:0;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--rule);font:400 15px/1.4 var(--f);color:var(--ink);transition:box-shadow .2s}
 .dform textarea{resize:vertical;min-height:84px}
 .dform input:focus,.dform select:focus,.dform textarea:focus{outline:0;box-shadow:0 0 0 2px var(--ink)}
 .dform.isrcp .ibanf{display:none}
 .srck{justify-self:start;font:600 11px/1 var(--m);padding:4px 6px;border-radius:5px;background:var(--ink);color:#fff}.srck:empty{display:none}
 .ferr{margin:0;color:var(--sig);font-size:14px}
+.tgm .iss{margin:6px 0 10px;padding-left:18px}.tgm .iss li{margin:4px 0}.tgm .cap2{margin-top:10px}
+.pctin{position:relative;display:block}.pctin input{width:100%;padding-right:34px}.pctin i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;opacity:.6;pointer-events:none}
 .dform .go{justify-self:start;margin-top:2px}
 /* live demo: the n8n canvas */
 .flow{position:relative;display:flex;align-items:flex-start;overflow-x:auto;padding:36px 10px 14px;margin:0 0 18px;border-radius:14px;background:#141518 radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/16px 16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);scrollbar-color:#3A3C41 transparent}
@@ -1001,26 +1003,73 @@ var DEMO=(function(){
  var D=DEMO,L=D.L,esc=D.esc,E=D.make(R),F=R.querySelector('form'),last=null;
  function q(en,az,ru,tr){return {en:en,az:az,ru:ru,tr:tr}}
  function fill(s,v){return s.replace(/\{(\w+)\}/g,function(_,k){return v[k]})}
+ function t5(m,f){return {m:m,f:f}}
+ /* Ready tips for the topics small businesses ask about most. The real system researches the exact topic instead. */
+ var PB=[
+  {k:'pricing',w:/pric|price|cost|margin|menu|qiym|цен|марж|fiyat|marj/i,tag:'pricing',
+   short:q('pricing','qiymət qoyma','ценообразование','fiyatlandırma'),
+   ex:q('Example: 150 sales a day priced just $0.30 too low is about $1,350 lost every month.','Nümunə: gündə 150 satışı cəmi $0.30 ucuz satmaq hər ay təxminən $1,350 itki deməkdir.','Пример: 150 продаж в день всего на $0.30 дешевле нужного — это около $1,350 потерь каждый месяц.','Örnek: günde 150 satışı sadece $0.30 ucuz satmak her ay yaklaşık $1,350 kayıp demek.'),
+   tips:[t5(q('Copying rivals’ prices.','Rəqiblərin qiymətini köçürmək.','Копировать цены конкурентов.','Rakiplerin fiyatını kopyalamak.'),q('Start from your cost per item, then look at rivals.','Əvvəlcə bir məhsulun sizə maya dəyərini hesablayın, sonra rəqiblərə baxın.','Сначала посчитайте себестоимость единицы, потом смотрите на конкурентов.','Önce ürün başı maliyetinizi hesaplayın, sonra rakiplere bakın.')),
+    t5(q('Not knowing the margin on each item.','Hər məhsulun qazancını bilməmək.','Не знать маржу по каждой позиции.','Her ürünün kârını bilmemek.'),q('Write the cost and the margin next to every item on your list.','Siyahınızda hər məhsulun yanına maya dəyərini və qazancı yazın.','Впишите себестоимость и маржу рядом с каждой позицией.','Listenizdeki her ürünün yanına maliyeti ve kârı yazın.')),
+    t5(q('Too many sizes and options.','Həddən çox ölçü və seçim.','Слишком много размеров и вариантов.','Çok fazla boy ve seçenek.'),q('Keep 2 or 3 choices: people decide faster and pricing gets simpler.','2-3 seçim saxlayın: insanlar tez qərar verir, qiymət qoymaq da asanlaşır.','Оставьте 2–3 варианта: люди решают быстрее, а цены проще.','2-3 seçenek bırakın: insanlar daha hızlı karar verir, fiyatlamak da kolaylaşır.')),
+    t5(q('Never raising prices.','Qiyməti heç vaxt qaldırmamaq.','Никогда не поднимать цены.','Fiyatı hiç artırmamak.'),q('Raise a little once a year and say why, before costs eat your profit.','Xərclər qazancınızı yeməmiş, ildə bir dəfə azca qaldırın və səbəbini deyin.','Поднимайте немного раз в год и объясняйте почему, пока расходы не съели прибыль.','Masraflar kârınızı yemeden yılda bir kez biraz artırın ve nedenini söyleyin.')),
+    t5(q('Using discounts as the main tool.','Endirimi əsas alət etmək.','Делать скидки главным инструментом.','İndirimi ana araç yapmak.'),q('Sell bundles instead: they raise the average order without cutting the price.','Əvəzində dəst satın: qiyməti endirmədən orta çeki artırır.','Продавайте наборы: они поднимают средний чек без снижения цены.','Bunun yerine paket satın: fiyatı düşürmeden ortalama sepeti artırır.'))]},
+  {k:'keep',w:/lose|losing|churn|retention|retain|keep|member|loyal|winter|come back|repeat|itir|saxla|sadiq|üzv|удерж|теря|лояль|kayb|elde tut|sadakat|üye/i,tag:'retention',
+   short:q('keeping customers','müştərini saxlamaq','удержание клиентов','müşteriyi elde tutmak'),
+   ex:q('Example: keeping 10 more customers who spend $40 a month adds $4,800 a year.','Nümunə: ayda $40 xərcləyən 10 müştərini əlavə saxlamaq ildə $4,800 gəlir deməkdir.','Пример: удержать ещё 10 клиентов, которые тратят по $40 в месяц, — это +$4,800 в год.','Örnek: ayda $40 harcayan 10 müşteriyi daha elde tutmak yılda $4,800 ek gelir demek.'),
+   tips:[t5(q('Forgetting people after their first visit.','İlk ziyarətdən sonra insanları unutmaq.','Забывать о людях после первого визита.','İlk ziyaretten sonra insanları unutmak.'),q('Contact every new customer in their second week.','Hər yeni müştəri ilə ikinci həftəsində əlaqə saxlayın.','Свяжитесь с каждым новым клиентом на второй неделе.','Her yeni müşteriyle ikinci haftasında iletişime geçin.')),
+    t5(q('Noticing too late that someone stopped coming.','Kiminsə gəlmədiyini gec görmək.','Слишком поздно замечать, что человек перестал приходить.','Birinin gelmeyi bıraktığını çok geç fark etmek.'),q('Send a personal message to anyone who has not come back in 14 days.','14 gündür gəlməyən hər kəsə şəxsi mesaj yazın.','Пишите лично каждому, кто не возвращался 14 дней.','14 gündür gelmeyen herkese kişisel bir mesaj atın.')),
+    t5(q('Fighting the slow season with discounts.','Zəif mövsümə endirimlə cavab vermək.','Бороться со спадом скидками.','Durgun sezonla indirimle savaşmak.'),q('Start a 6-week challenge or programme just before the slow season.','Zəif mövsüm başlamazdan əvvəl 6 həftəlik çağırış və ya proqram başladın.','Запустите 6-недельный челлендж или программу прямо перед спадом.','Durgun sezon başlamadan hemen önce 6 haftalık bir meydan okuma veya program başlatın.')),
+    t5(q('Rewarding only new customers.','Yalnız yeni müştəriləri mükafatlandırmaq.','Поощрять только новых клиентов.','Yalnızca yeni müşterileri ödüllendirmek.'),q('Give regulars something new customers can’t get.','Daimi müştərilərə yenilərin ala bilmədiyi bir şey verin.','Дайте постоянным то, чего не получат новые.','Müdavimlere yeni müşterilerin alamayacağı bir şey verin.')),
+    t5(q('Never asking why people leave.','İnsanların niyə getdiyini soruşmamaq.','Не спрашивать, почему люди уходят.','İnsanların neden ayrıldığını sormamak.'),q('Ask everyone who leaves one question, and fix the most common answer first.','Gedən hər kəsə bir sual verin və ən çox deyilən cavabı ilk düzəldin.','Задайте каждому ушедшему один вопрос и сначала исправьте самый частый ответ.','Ayrılan herkese tek bir soru sorun ve en sık verilen cevabı önce düzeltin.'))]},
+  {k:'customers',w:/customer|client|first 100|sales|sell more|grow|müştəri|satış|клиент|продаж|müşteri|satış/i,tag:'smallbusiness',
+   short:q('getting customers','müştəri qazanmaq','привлечение клиентов','müşteri kazanmak'),
+   ex:q('Example: if 30 personal messages bring 6 orders and each buyer brings 1 friend, that is 12 customers in the first week.','Nümunə: 30 şəxsi mesaj 6 sifariş gətirsə və hər alıcı 1 dost gətirsə, ilk həftədə 12 müştəriniz olur.','Пример: если 30 личных сообщений дадут 6 заказов, а каждый покупатель приведёт 1 друга, это 12 клиентов за первую неделю.','Örnek: 30 kişisel mesaj 6 sipariş getirirse ve her alıcı 1 arkadaşını getirirse, ilk haftada 12 müşteriniz olur.'),
+   tips:[t5(q('Waiting for strangers to find you.','Yad insanların sizi tapmasını gözləmək.','Ждать, что вас найдут незнакомцы.','Yabancıların sizi bulmasını beklemek.'),q('Message 30 people who know you, one by one, and ask for a first order.','Sizi tanıyan 30 nəfərə tək-tək yazın və ilk sifarişi istəyin.','Напишите лично 30 знакомым и попросите о первом заказе.','Sizi tanıyan 30 kişiye tek tek yazın ve ilk siparişi isteyin.')),
+    t5(q('Posting on every platform at once.','Eyni anda bütün platformalarda paylaşmaq.','Публиковаться сразу везде.','Aynı anda her platformda paylaşmak.'),q('Pick one channel and post there every day for 30 days.','Bir kanal seçin və 30 gün hər gün orada paylaşın.','Выберите один канал и публикуйтесь там каждый день 30 дней.','Bir kanal seçin ve 30 gün boyunca her gün orada paylaşın.')),
+    t5(q('Making the first order hard.','İlk sifarişi çətinləşdirmək.','Усложнять первый заказ.','İlk siparişi zorlaştırmak.'),q('Give first-time buyers one clear reason to try: a small gift or free delivery.','İlk dəfə alanlara sınamaq üçün bir aydın səbəb verin: kiçik hədiyyə və ya pulsuz çatdırılma.','Дайте новым покупателям одну понятную причину попробовать: подарок или бесплатную доставку.','İlk kez alanlara denemek için net bir neden verin: küçük bir hediye veya ücretsiz teslimat.')),
+    t5(q('Not asking for reviews.','Rəy istəməmək.','Не просить отзывы.','Yorum istememek.'),q('Ask every early customer for a review and the name of one friend.','Hər ilk müştəridən rəy və bir dostunun adını istəyin.','Просите каждого первого клиента об отзыве и имени одного друга.','Her ilk müşteriden bir yorum ve bir arkadaşının adını isteyin.')),
+    t5(q('Not knowing where buyers come from.','Alıcıların haradan gəldiyini bilməmək.','Не знать, откуда приходят покупатели.','Alıcıların nereden geldiğini bilmemek.'),q('Ask every buyer “how did you find us?” and do more of what works.','Hər alıcıdan "bizi necə tapdınız?" soruşun və işə yarayanı artırın.','Спрашивайте каждого: «Как вы нас нашли?» — и делайте больше того, что работает.','Her alıcıya "bizi nasıl buldunuz?" diye sorun ve işe yarayanı artırın.'))]},
+  {k:'social',w:/post|instagram|tiktok|content|video|reel|social|follower|kontent|paylaşım|izləyici|контент|подписч|соцсет|içerik|takipçi|gönderi/i,tag:'socialmedia',
+   short:q('social media','sosial media','соцсети','sosyal medya'),
+   ex:q('Example: 3 posts a week is 156 a year. Cut each video into 4 posts and you only need 39 shoots.','Nümunə: həftədə 3 paylaşım ildə 156 edir. Hər videonu 4 paylaşıma bölsəniz, cəmi 39 çəkiliş lazımdır.','Пример: 3 поста в неделю — это 156 в год. Если делить каждое видео на 4 поста, хватит 39 съёмок.','Örnek: haftada 3 gönderi yılda 156 eder. Her videoyu 4 gönderiye bölerseniz yalnızca 39 çekim gerekir.'),
+   tips:[t5(q('Posting only when there is time.','Yalnız vaxt olanda paylaşmaq.','Публиковать, только когда есть время.','Yalnızca vakit olduğunda paylaşmak.'),q('Choose 3 fixed days a week and keep them.','Həftədə 3 sabit gün seçin və onlara əməl edin.','Выберите 3 постоянных дня в неделю и держитесь их.','Haftada 3 sabit gün seçin ve bunlara uyun.')),
+    t5(q('A slow first second.','Zəif ilk saniyə.','Медленная первая секунда.','Yavaş ilk saniye.'),q('Show the result first and explain after.','Əvvəlcə nəticəni göstərin, sonra izah edin.','Сначала покажите результат, потом объясняйте.','Önce sonucu gösterin, sonra anlatın.')),
+    t5(q('Leaving comments without answers.','Şərhləri cavabsız qoymaq.','Оставлять комментарии без ответа.','Yorumları cevapsız bırakmak.'),q('Reply to every comment in the first hour.','İlk bir saatda hər şərhə cavab verin.','Отвечайте на каждый комментарий в первый час.','İlk bir saatte her yoruma cevap verin.')),
+    t5(q('Making every post from zero.','Hər paylaşımı sıfırdan hazırlamaq.','Делать каждый пост с нуля.','Her gönderiyi sıfırdan hazırlamak.'),q('Turn one video into 4 posts: a reel, a carousel, a story and a quote.','Bir videonu 4 paylaşıma çevirin: reels, karusel, story və sitat.','Превращайте одно видео в 4 поста: рилс, карусель, сторис и цитату.','Bir videoyu 4 gönderiye çevirin: reels, karusel, hikâye ve alıntı.')),
+    t5(q('Counting only likes.','Yalnız bəyənmələri saymaq.','Считать только лайки.','Yalnızca beğenileri saymak.'),q('Watch saves, shares and messages: they lead to sales.','Yadda saxlamalara, paylaşmalara və mesajlara baxın: satış onlardan gəlir.','Смотрите на сохранения, репосты и сообщения: они ведут к продажам.','Kaydetme, paylaşım ve mesajlara bakın: satış onlardan gelir.'))]},
+  {k:'ads',w:/\bads?\b|advert|marketing|campaign|promot|reklam|реклам|кампан|kampanya|tanıtım/i,tag:'marketing',
+   short:q('advertising','reklam','реклама','reklam'),
+   ex:q('Example: $100 of ads that brings 8 orders means each customer cost you $12.50.','Nümunə: 8 sifariş gətirən $100 reklam hər müştərinin sizə $12.50-a başa gəldiyi deməkdir.','Пример: $100 на рекламу, которые дали 8 заказов, — это $12.50 за каждого клиента.','Örnek: 8 sipariş getiren $100’lık reklam, her müşterinin size $12.50’ye mal olduğu anlamına gelir.'),
+   tips:[t5(q('Boosting posts with no goal.','Məqsədsiz paylaşımı reklam etmək.','Продвигать посты без цели.','Hedefsiz gönderi öne çıkarmak.'),q('Give every ad one goal: calls, visits or sales.','Hər reklama bir məqsəd verin: zəng, ziyarət və ya satış.','Ставьте каждой рекламе одну цель: звонки, визиты или продажи.','Her reklama tek bir hedef verin: arama, ziyaret veya satış.')),
+    t5(q('Showing ads to everyone.','Reklamı hamıya göstərmək.','Показывать рекламу всем.','Reklamı herkese göstermek.'),q('Show them to people near you or people who already visited your page.','Reklamı yaxınlığınızdakı və ya səhifənizə artıq baxmış insanlara göstərin.','Показывайте её людям рядом или тем, кто уже заходил на вашу страницу.','Reklamı yakınınızdaki ya da sayfanızı zaten ziyaret etmiş kişilere gösterin.')),
+    t5(q('Running one ad for weeks.','Bir reklamı həftələrlə saxlamaq.','Неделями крутить одно объявление.','Tek bir reklamı haftalarca yayında tutmak.'),q('Run 3 versions and keep the one that wins after 5 days.','3 variant işə salın və 5 gündən sonra qalib gələni saxlayın.','Запустите 3 варианта и через 5 дней оставьте лучший.','3 versiyon yayınlayın ve 5 gün sonra kazananı tutun.')),
+    t5(q('Sending clicks to your home page.','Klikləri ana səhifəyə göndərmək.','Вести клики на главную страницу.','Tıklamaları ana sayfaya göndermek.'),q('Send them to one page with one offer and one button.','Bir təklif və bir düymə olan tək səhifəyə göndərin.','Ведите на одну страницу с одним предложением и одной кнопкой.','Tek teklif ve tek düğme olan bir sayfaya gönderin.')),
+    t5(q('Not counting the cost per customer.','Bir müştərinin qiymətini hesablamamaq.','Не считать стоимость клиента.','Müşteri başı maliyeti hesaplamamak.'),q('Every week, divide what you spent by the orders it brought.','Hər həftə xərclədiyinizi gətirdiyi sifarişlərə bölün.','Каждую неделю делите расходы на число заказов, которые они принесли.','Her hafta harcadığınızı getirdiği siparişlere bölün.'))]}];
+ /* For any other topic: a short action plan instead of facts the demo can’t know. */
+ var GEN={k:'plan',gen:1,tag:'smallbusiness',short:q('this topic','bu mövzu','эта тема','bu konu'),
+   ex:q('A plan you can start today, in five steps.','Bu gün başlaya biləcəyiniz beş addımlıq plan.','План из пяти шагов, который можно начать сегодня.','Bugün başlayabileceğiniz beş adımlık bir plan.'),
+   tips:[t5(q('','','',''),q('Write down in one sentence what a good result looks like.','Yaxşı nəticənin necə görünəcəyini bir cümlə ilə yazın.','Запишите одним предложением, как выглядит хороший результат.','İyi bir sonucun neye benzediğini tek cümleyle yazın.')),
+    t5(q('','','',''),q('Ask 2 or 3 people who have already done it what they would do differently.','Bunu artıq etmiş 2-3 nəfərdən nəyi fərqli edərdilər deyə soruşun.','Спросите 2–3 человек, которые это уже делали, что бы они сделали иначе.','Bunu zaten yapmış 2-3 kişiye neyi farklı yapacaklarını sorun.')),
+    t5(q('','','',''),q('Pick one number that shows progress and check it every week.','İrəliləyişi göstərən bir rəqəm seçin və hər həftə yoxlayın.','Выберите одну цифру, которая показывает прогресс, и проверяйте её каждую неделю.','İlerlemeyi gösteren bir rakam seçin ve her hafta kontrol edin.')),
+    t5(q('','','',''),q('Start with a small version you can finish in 7 days.','7 günə bitirə biləcəyiniz kiçik variantla başlayın.','Начните с маленькой версии, которую можно закончить за 7 дней.','7 günde bitirebileceğiniz küçük bir versiyonla başlayın.')),
+    t5(q('','','',''),q('After 7 days, keep what worked and change one thing.','7 gündən sonra işə yarayanı saxlayın və bir şeyi dəyişin.','Через 7 дней оставьте то, что сработало, и измените одну вещь.','7 gün sonra işe yarayanı tutun ve bir şeyi değiştirin.'))]};
  var P={
-  en:{hook:{friendly:'Let’s talk about {topic} 👇',expert:'{topic}: what most {aud} get wrong',bold:'Stop scrolling. {topic} matters more than you think.'},
-   why:'Why it matters: {aud} lose time and money when this is ignored.',err:'The usual mistake: trying to fix everything at once instead of one clear step.',step:'Try this today: pick one idea from this post and test it for 7 days.',
-   cta:'Save this post and follow {brand} for more.',li:'I keep seeing {aud} struggle with this.',ask:'What has worked for you? Tell me in the comments.',
-   t0:'Hook on screen: "{hook}"',t1:'Show the problem in one real moment from your day.',t2:'Give the one step, and show yourself doing it.',t3:'End with: "Follow {brand} for part 2."',
+  en:{gh:{friendly:'{title} 👇 A simple 5-step plan.',expert:'{title}: the 5 steps I would follow.',bold:'{title}? Stop guessing. Do these 5 steps.'},stp:'Step',steps:'The 5 steps:',gt1:'Say the goal: "{title}" Show where you are today.',gt4:'End: "Follow {brand} for steps 4 and 5."',gcta:'Save this plan and follow {brand} for more.',hook:{friendly:'{title} 👇 {n} simple fixes you can use this week.',expert:'{title}: what goes wrong most often, and the fix for each.',bold:'Most people get {short} wrong. Here are {n} fixes.'},
+   mk:'Mistake',fx:'Fix',fixes:'The {n} fixes:',cta:'Save this for later and follow {brand} for more on {short}.',ask:'Which one would help your business most? Tell me in the comments.',
+   t0:'On screen: "{hook}"',t1:'Say the first mistake: "{m}" Show it in one real moment.',t2:'Show them on screen, one per second: {fs}',t3:'Show yourself doing it: "{f}"',t4:'End: "Follow {brand} for the other {r} fixes."',
    slide:'Slide',sec:'s'},
-  az:{hook:{friendly:'Gəlin {topic} haqqında danışaq 👇',expert:'{topic}: {aud} ən çox harada səhv edir',bold:'Dayanın. {topic} düşündüyünüzdən daha vacibdir.'},
-   why:'Niyə vacibdir: buna fikir verməyəndə {aud} vaxt və pul itirir.',err:'Ən çox edilən səhv: bir aydın addım əvəzinə hər şeyi birdən düzəltməyə çalışmaq.',step:'Bu gün sınayın: bu paylaşımdan bir fikir seçin və 7 gün yoxlayın.',
-   cta:'Bu paylaşımı yadda saxlayın və daha çoxu üçün {brand}-ı izləyin.',li:'{aud} bu məsələdə tez-tez çətinlik çəkir.',ask:'Sizə nə kömək edib? Şərhlərdə yazın.',
-   t0:'Ekranda başlıq: "{hook}"',t1:'Problemi gününüzdən bir real anla göstərin.',t2:'Bir addımı deyin və özünüzü onu edərkən göstərin.',t3:'Sonda: "2-ci hissə üçün {brand}-ı izləyin."',
+  az:{gh:{friendly:'{title} 👇 Sadə 5 addımlıq plan.',expert:'{title}: izləyəcəyim 5 addım.',bold:'{title}? Təxmin etməyi dayandırın. Bu 5 addımı atın.'},stp:'Addım',steps:'5 addım:',gt1:'Məqsədi deyin: "{title}" Bu gün harada olduğunuzu göstərin.',gt4:'Sonda: "4-cü və 5-ci addımlar üçün {brand} səhifəsini izləyin."',gcta:'Bu planı yadda saxlayın və daha çoxu üçün {brand} səhifəsini izləyin.',hook:{friendly:'{title} 👇 Bu həftə tətbiq edə biləcəyiniz {n} sadə həll.',expert:'{title}: ən çox nə səhv gedir və hər birinin həlli.',bold:'{Short} mövzusunda çoxları səhv edir. Budur {n} həll.'},
+   mk:'Səhv',fx:'Həll',fixes:'{n} həll:',cta:'Bunu yadda saxlayın və {short} haqqında daha çoxu üçün {brand} səhifəsini izləyin.',ask:'Bunlardan hansı biznesinizə daha çox kömək edərdi? Şərhlərdə yazın.',
+   t0:'Ekranda: "{hook}"',t1:'Birinci səhvi deyin: "{m}" Onu gündəlik real bir anla göstərin.',t2:'Onları ekranda, hər saniyə birini göstərin: {fs}',t3:'Özünüzü bunu edərkən göstərin: "{f}"',t4:'Sonda: "Qalan {r} həll üçün {brand} səhifəsini izləyin."',
    slide:'Slayd',sec:'san'},
-  ru:{hook:{friendly:'Давайте поговорим про {topic} 👇',expert:'{topic}: в чём ошибаются {aud}',bold:'Стоп. {topic} важнее, чем кажется.'},
-   why:'Почему это важно: {aud} теряют время и деньги, когда это игнорируют.',err:'Частая ошибка: пытаться исправить всё сразу вместо одного понятного шага.',step:'Попробуйте сегодня: выберите одну идею из поста и проверьте её 7 дней.',
-   cta:'Сохраните пост и подпишитесь на {brand}, чтобы не пропустить продолжение.',li:'Я постоянно вижу, как {aud} сталкиваются с этим.',ask:'А что сработало у вас? Напишите в комментариях.',
-   t0:'Заголовок на экране: «{hook}»',t1:'Покажите проблему одним реальным моментом из дня.',t2:'Назовите один шаг и покажите, как вы его делаете.',t3:'Финал: «Подпишитесь на {brand}, чтобы увидеть часть 2».',
+  ru:{gh:{friendly:'{title} 👇 Простой план из 5 шагов.',expert:'{title}: 5 шагов, которые я бы сделал.',bold:'{title}? Хватит гадать. Сделайте эти 5 шагов.'},stp:'Шаг',steps:'5 шагов:',gt1:'Назовите цель: «{title}» Покажите, где вы сейчас.',gt4:'Финал: «Подпишитесь на {brand}, чтобы узнать шаги 4 и 5».',gcta:'Сохраните этот план и подпишитесь на {brand}.',hook:{friendly:'{title} 👇 {n} простых решений на эту неделю.',expert:'{title}: что чаще всего идёт не так и как это исправить.',bold:'В теме «{short}» многие ошибаются. Вот {n} решений.'},
+   mk:'Ошибка',fx:'Решение',fixes:'{n} решений:',cta:'Сохраните пост и подпишитесь на {brand}, чтобы узнать больше про {short}.',ask:'Что из этого больше всего помогло бы вашему бизнесу? Напишите в комментариях.',
+   t0:'На экране: «{hook}»',t1:'Назовите первую ошибку: «{m}» Покажите её одним реальным моментом.',t2:'Покажите их на экране, по одному в секунду: {fs}',t3:'Покажите, как вы это делаете: «{f}»',t4:'Финал: «Подпишитесь на {brand}, чтобы узнать остальные {r} решения».',
    slide:'Слайд',sec:'с'},
-  tr:{hook:{friendly:'Gelin {topic} hakkında konuşalım 👇',expert:'{topic}: {aud} en çok nerede hata yapıyor',bold:'Durun. {topic} düşündüğünüzden daha önemli.'},
-   why:'Neden önemli: bu göz ardı edilince {aud} zaman ve para kaybediyor.',err:'Sık yapılan hata: tek net bir adım yerine her şeyi birden düzeltmeye çalışmak.',step:'Bugün deneyin: bu paylaşımdan bir fikir seçin ve 7 gün test edin.',
-   cta:'Bu paylaşımı kaydedin ve devamı için {brand} hesabını takip edin.',li:'{aud} bu konuda sık sık zorlanıyor.',ask:'Sizin için ne işe yaradı? Yorumlarda yazın.',
-   t0:'Ekranda başlık: "{hook}"',t1:'Sorunu gününüzden gerçek bir anla gösterin.',t2:'Tek adımı söyleyin ve kendinizi onu yaparken gösterin.',t3:'Kapanış: "2. bölüm için {brand} hesabını takip edin."',
+  tr:{gh:{friendly:'{title} 👇 Basit 5 adımlık bir plan.',expert:'{title}: izleyeceğim 5 adım.',bold:'{title}? Tahmin etmeyi bırakın. Bu 5 adımı atın.'},stp:'Adım',steps:'5 adım:',gt1:'Hedefi söyleyin: "{title}" Bugün nerede olduğunuzu gösterin.',gt4:'Kapanış: "4. ve 5. adımlar için {brand} hesabını takip edin."',gcta:'Bu planı kaydedin ve daha fazlası için {brand} hesabını takip edin.',hook:{friendly:'{title} 👇 Bu hafta uygulayabileceğiniz {n} basit çözüm.',expert:'{title}: en sık ne ters gidiyor ve her birinin çözümü.',bold:'{Short} konusunda çoğu kişi yanılıyor. İşte {n} çözüm.'},
+   mk:'Hata',fx:'Çözüm',fixes:'{n} çözüm:',cta:'Bunu kaydedin ve {short} hakkında daha fazlası için {brand} hesabını takip edin.',ask:'Bunlardan hangisi işinize en çok yardımcı olur? Yorumlarda yazın.',
+   t0:'Ekranda: "{hook}"',t1:'İlk hatayı söyleyin: "{m}" Bunu gerçek bir anla gösterin.',t2:'Bunları ekranda saniyede bir gösterin: {fs}',t3:'Kendinizi bunu yaparken gösterin: "{f}"',t4:'Kapanış: "Kalan {r} çözüm için {brand} hesabını takip edin."',
    slide:'Slayt',sec:'sn'}};
  var T={
   yt:q('the key ideas of this video','bu videonun əsas fikirləri','главные мысли этого видео','bu videonun ana fikirleri'),
@@ -1033,32 +1082,41 @@ var DEMO=(function(){
   okd:q('Approved. The posts go out at the planned times.','Təsdiqləndi. Paylaşımlar planlaşdırılan vaxtda dərc olunacaq.','Одобрено. Посты выйдут в запланированное время.','Onaylandı. Gönderiler planlanan saatlerde yayınlanacak.'),
   red:q('Sent back to the writer for a new angle on the same topic.','Eyni mövzu üçün yeni yanaşma ilə yazara qaytarıldı.','Отправлено автору за новым углом на ту же тему.','Aynı konu için yeni bir açıyla yazara geri gönderildi.'),
   nod:q('Rejected. Nothing will be posted.','Rədd edildi. Heç nə dərc olunmayacaq.','Отклонено. Ничего не будет опубликовано.','Reddedildi. Hiçbir şey yayınlanmayacak.'),
-  sim:q('This demo runs in your browser: the drafts come from templates filled with what you typed, so they read simpler than the real thing. The real system researches the topic and writes with AI in your brand’s voice.',
-   'Bu demo brauzerinizdə işləyir: qaralamalar yazdıqlarınızla doldurulmuş şablonlardan yaranır, ona görə realdan sadə görünür. Real sistem mövzunu araşdırır və AI ilə brendinizin üslubunda yazır.',
-   'Это демо работает в вашем браузере: черновики собраны из шаблонов с вашими данными, поэтому проще настоящих. Настоящая система исследует тему и пишет с помощью AI в стиле вашего бренда.',
-   'Bu demo tarayıcınızda çalışır: taslaklar yazdıklarınızla doldurulan şablonlardan oluşur, bu yüzden gerçeğinden sade görünür. Gerçek sistem konuyu araştırır ve markanızın üslubuyla AI ile yazar.'),
+  sim:q('This demo runs in your browser. It uses ready tips for common topics (pricing, customers, keeping customers, social media, ads) and a five-step plan for any other topic. The real system researches your exact topic and writes with AI in your brand’s voice.',
+   'Bu demo brauzerinizdə işləyir. Geniş yayılmış mövzular (qiymət, müştəri qazanmaq, müştərini saxlamaq, sosial media, reklam) üçün hazır tövsiyələrdən, digər mövzular üçün isə beş addımlıq plandan istifadə edir. Real sistem sizin mövzunu araşdırır və AI ilə brendinizin üslubunda yazır.',
+   'Это демо работает в вашем браузере. Оно использует готовые советы по частым темам (цены, клиенты, удержание, соцсети, реклама) и план из пяти шагов для любой другой темы. Настоящая система исследует именно вашу тему и пишет с помощью AI в стиле вашего бренда.',
+   'Bu demo tarayıcınızda çalışır. Yaygın konular (fiyat, müşteri kazanmak, müşteriyi elde tutmak, sosyal medya, reklam) için hazır önerileri, diğer konular için beş adımlık bir planı kullanır. Gerçek sistem tam olarak sizin konunuzu araştırır ve markanızın üslubuyla AI ile yazar.'),
   err:q('Write a topic or paste a link, and pick at least one platform.','Mövzu yazın və ya link yapışdırın, ən azı bir platforma seçin.','Напишите тему или вставьте ссылку и выберите хотя бы одну платформу.','Bir konu yazın veya bağlantı yapıştırın ve en az bir platform seçin.')};
  var EX={
-  cafe:{src:'5 pricing mistakes new coffee shops make',brand:'Brewly Coffee',aud:'new café owners',tone:'expert'},
-  shop:{src:'How to get your first 100 customers online',brand:'Northwear',aud:'small online shops',tone:'friendly'},
-  link:{src:'https://example.com/blog/why-small-gyms-lose-members-in-winter',brand:'IronWorks Gym',aud:'gym owners',tone:'bold'}};
+  cafe:{src:q('5 pricing mistakes new coffee shops make','Yeni kafelərin qiymət qoyarkən etdiyi 5 səhv','5 ошибок в ценах, которые делают новые кофейни','Yeni kafelerin fiyat belirlerken yaptığı 5 hata'),brand:'Brewly Coffee',aud:q('new café owners','yeni kafe sahibləri','владельцы новых кафе','yeni kafe sahipleri'),tone:'expert'},
+  shop:{src:q('How to get your first 100 customers online','Onlayn ilk 100 müştərini necə qazanmaq olar','Как получить первых 100 клиентов онлайн','İnternette ilk 100 müşteri nasıl kazanılır'),brand:'Northwear',aud:q('small online shops','kiçik onlayn mağazalar','небольшие интернет-магазины','küçük online mağazalar'),tone:'friendly'},
+  link:{src:'https://example.com/blog/why-small-gyms-lose-members-in-winter',brand:'IronWorks Gym',aud:q('gym owners','idman zalı sahibləri','владельцы спортзалов','spor salonu sahipleri'),tone:'bold'}};
+ var ARTT={'why small gyms lose members in winter':q('Why small gyms lose members in winter','Kiçik idman zalları qışda niyə üzv itirir','Почему маленькие спортзалы теряют клиентов зимой','Küçük spor salonları kışın neden üye kaybeder')};
  var LOC={en:'en-US',az:'az-AZ',ru:'ru-RU',tr:'tr-TR'};
  function val(n){var e=F.elements[n];if(!e)return '';if(e.length&&!e.tagName){for(var i=0;i<e.length;i++)if(e[i].checked)return e[i].value;return ''}return e.value.trim()}
  function plats(){return [].slice.call(F.querySelectorAll('input[name="pl"]:checked')).map(function(i){return i.value})}
  function kind(s){return /youtu\.?be/i.test(s)?'yt':/^https?:\/\//i.test(s)?'art':'res'}
  function topicOf(s,k,lang){if(k==='yt')return T.yt[lang];
-  if(k==='art'){var seg=s.replace(/[?#].*$/,'').replace(/\/+$/,'').split('/').pop().replace(/\.[a-z]+$/i,'').replace(/[-_]+/g,' ').trim();return seg?seg.charAt(0).toUpperCase()+seg.slice(1):s}
+  if(k==='art'){var seg=s.replace(/[?#].*$/,'').replace(/\/+$/,'').split('/').pop().replace(/\.[a-z]+$/i,'').replace(/[-_]+/g,' ').trim();if(ARTT[seg.toLowerCase()])return ARTT[seg.toLowerCase()][lang];return seg?seg.charAt(0).toUpperCase()+seg.slice(1):s}
   return s.replace(/\s+/g,' ').slice(0,90)}
  function read(){var s=val('src'),k=kind(s),lang=val('plang')||'en';return {src:s,k:k,lang:lang,topic:topicOf(s,k,lang),brand:val('brand')||'Your Brand',aud:val('aud')||'small business owners',tone:val('tone')||'friendly',pl:plats()}}
- function tags(v){var w=v.topic.toLowerCase().replace(/[^a-z0-9À-ɏЀ-ӿ\s]/g,' ').split(/\s+/).filter(function(x){return x.length>4});
-  w=w.sort(function(a,b){return b.length-a.length}).slice(0,2);w.push(v.brand.replace(/[^A-Za-z0-9À-ɏЀ-ӿ]/g,''));
-  return w.filter(Boolean).map(function(x){return '#'+x.replace(/\s/g,'')}).join(' ')}
- function build(v,second){var p=P[v.lang],vv={topic:v.topic,aud:v.aud,brand:v.brand},hook=fill(second?p.hook[v.tone]:p.hook.friendly,vv);
-  if(!second)hook=v.topic.charAt(0).toUpperCase()+v.topic.slice(1);vv.hook=hook;
-  var o={hook:hook,ig:[hook,fill(p.why,vv),fill(p.err,vv),fill(p.step,vv),fill(p.cta,vv)],
-   li:hook+'\n\n'+fill(p.li,vv)+' '+fill(p.err,vv)+'\n\n'+fill(p.step,vv)+'\n\n'+fill(p.ask,vv)+'\n\n'+tags(v),
-   tt:[[0,3,fill(p.t0,vv)],[3,12,fill(p.t1,vv)],[12,25,fill(p.t2,vv)],[25,30,fill(p.t3,vv)]]};
-  var x=hook+' '+fill(p.step,vv)+' '+tags(v);if(Array.from(x).length>280)x=Array.from(x).slice(0,277).join('')+'...';o.x=x;return o}
+ function pick(v){var t=v.topic+' '+v.src;for(var i=0;i<PB.length;i++)if(PB[i].w.test(t))return PB[i];return GEN}
+ function cap(x){return x.charAt(0).toUpperCase()+x.slice(1)}
+ function tags(v,pb){var w=v.topic.toLowerCase().replace(/\u0307/g,'').replace(/[^a-z0-9À-ɏəЀ-ӿ\s]/g,' ').split(/\s+/).filter(function(x){return x.length>4&&!/^(first|about|their|there|these|those|which|every|without|after|before|should|would|could|makes?|small|online|really|things?|üçün|necə|niyə|haqqında|первых|первый|который|чтобы|nasıl|neden|için|ilk)$/.test(x)});
+  w=w.sort(function(a,b){return b.length-a.length}).slice(0,2);w.unshift(pb.tag);w.push(v.brand.replace(/[^A-Za-z0-9À-ɏəЀ-ӿ]/g,''));
+  return w.filter(function(x,i,a){return x&&a.indexOf(x)===i}).map(function(x){return '#'+x.replace(/\s/g,'')}).join(' ')}
+ function build(v,second){var p=P[v.lang],l=v.lang,pb=pick(v),g=!!pb.gen,n=pb.tips.length,title=cap(v.topic).replace(/[.!?\s]+$/,'');
+  var sh=g?v.topic.toLowerCase().replace(/[.!?\s]+$/,''):pb.short[l];
+  var vv={title:title,short:sh,Short:cap(sh),n:n,brand:v.brand};
+  var hook=second?fill((g?p.gh:p.hook)[v.tone],vv):title;vv.hook=hook;
+  var tips=pb.tips.map(function(t){return {m:t.m[l],f:t.f[l]}});
+  var slide=function(t,i){return g?p.stp+' '+(i+1)+': '+t.f:p.mk+': '+t.m+'\n'+p.fx+': '+t.f};
+  var o={hook:hook,pb:pb.k,gen:g,tips:tips,ig:[hook].concat(tips.map(slide)).concat([fill(g?p.gcta:p.cta,vv)]),
+   li:hook+'\n\n'+pb.ex[l]+'\n\n'+(g?p.steps:fill(p.fixes,vv))+'\n'+tips.map(function(t,i){return (i+1)+'. '+t.f}).join('\n')+'\n\n'+p.ask+'\n\n'+tags(v,pb),
+   tt:[[0,3,fill(p.t0,vv)],[3,9,g?fill(p.gt1,vv):fill(p.t1,{m:tips[0].m})],[9,20,fill(p.t2,{fs:tips.slice(0,3).map(function(t){return t.f.replace(/[.:].*$/,'')}).join(' / ')})],[20,27,fill(p.t3,{f:tips[0].f})],[27,30,g?fill(p.gt4,vv):fill(p.t4,{brand:v.brand,r:n-3})]]};
+  var tg=tags(v,pb),k=3,x;
+  do{x=hook+'\n\n'+tips.slice(0,k).map(function(t,i){return (i+1)+'. '+t.f}).join('\n')+'\n\n'+tg;k--}while(Array.from(x).length>280&&k>0);
+  if(Array.from(x).length>280)x=Array.from(x).slice(0,277).join('')+'...';o.x=x;return o}
  function wrap(s,n){var w=s.split(' '),ls=[],c='';w.forEach(function(x){if((c+' '+x).trim().length>n){if(c)ls.push(c);c=x}else c=(c+' '+x).trim()});if(c)ls.push(c);return ls.slice(0,4)}
  function image(v){var r=D.rng(v.brand+v.topic),h=Math.floor(r()*360),ls=wrap(v.topic,18);
   return '<svg class="pimg" viewBox="0 0 400 400" role="img" aria-label="'+esc(v.topic)+'"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl('+h+',62%,22%)"/><stop offset="1" stop-color="hsl('+((h+40)%360)+',70%,46%)"/><\/linearGradient><\/defs>'+
@@ -1074,14 +1132,14 @@ var DEMO=(function(){
    (k!=='res'&&v.src?'<div class="lp"><b>'+esc(v.topic)+'<\/b><span>'+esc(v.src.replace(/^https?:\/\//,'').split('/')[0])+'<\/span><\/div>':'')+'<\/div>'}
  function plan(v){var r=D.rng(v.src+v.brand+v.tone),s1=+(6+r()*0.8).toFixed(1),s2=+(8.4+r()*0.9).toFixed(1),d1=build(v,false),d2=build(v,true),n=v.pl.length,s=[];
   var srcd={yt:{k:'yt',ms:2300,msg:q('Transcript received: 1,840 words.','Transkript alındı: 1,840 söz.','Расшифровка получена: 1 840 слов.','Transkript alındı: 1.840 kelime.'),data:{url:v.src,words:1840,language:'auto'}},
-   art:{k:'art',ms:1600,msg:q('Article text fetched: '+esc(v.topic)+'.','Məqalə mətni götürüldü: '+esc(v.topic)+'.','Текст статьи получен: '+esc(v.topic)+'.','Makale metni alındı: '+esc(v.topic)+'.'),data:{url:v.src,title:v.topic,characters:6200+Math.floor(r()*4000)}},
-   res:{k:'res',ms:9800,msg:q('6 sources read about the topic, 4 key facts kept.','Mövzu haqqında 6 mənbə oxundu, 4 əsas fakt saxlanıldı.','Прочитано 6 источников по теме, сохранено 4 ключевых факта.','Konu hakkında 6 kaynak okundu, 4 ana bilgi tutuldu.'),data:{query:v.topic,sources:6,facts:4}}}[v.k];
+   art:{k:'art',ms:1600,msg:q('Article text fetched: '+esc(v.topic)+'.','Məqalə mətni götürüldü: '+esc(v.topic)+'.','Текст статьи получен: '+esc(v.topic)+'.','Makale metni alındı: '+esc(v.topic)+'.'),data:{url:v.src,title:v.topic,characters:6200+Math.floor(r()*4000),points:d2.tips.map(function(t){return t.m||t.f})}},
+   res:{k:'res',ms:9800,msg:d2.gen?q('6 sources read. Turned them into a 5-step plan.','6 mənbə oxundu. 5 addımlıq plana çevrildi.','Прочитано 6 источников. Собран план из 5 шагов.','6 kaynak okundu. 5 adımlık bir plana dönüştürüldü.'):q('6 sources read. Kept the 5 mistakes they mention most, each with a fix.','6 mənbə oxundu. Ən çox qeyd olunan 5 səhv, hər biri həlli ilə saxlanıldı.','Прочитано 6 источников. Оставлены 5 самых частых ошибок, к каждой решение.','6 kaynak okundu. En sık geçen 5 hata, her biri çözümüyle tutuldu.'),data:{query:v.topic,sources:6,kept:d2.tips.map(function(t){return t.m||t.f})}}}[v.k];
   s.push({k:'tg',ms:120,msg:q('New request from the owner.','Sahibdən yeni sorğu.','Новый запрос от владельца.','Sahibinden yeni istek.'),data:{chat:'owner',text:v.src}});
   s.push({k:'brand',ms:410,msg:q('Brand profile loaded: '+esc(v.brand)+', tone '+v.tone+'.','Brend profili yükləndi: '+esc(v.brand)+', ton '+v.tone+'.','Профиль бренда загружен: '+esc(v.brand)+', тон '+v.tone+'.','Marka profili yüklendi: '+esc(v.brand)+', ton '+v.tone+'.'),data:{brand:v.brand,audience:v.aud,tone:v.tone,platforms:v.pl,language:v.lang}});
   s.push(srcd);
-  s.push({k:'wr',ms:14200,items:n,msg:q('First drafts for '+n+' platform'+(n>1?'s':'')+'.',n+' platforma üçün ilk qaralamalar.','Первые черновики для платформ: '+n+'.',n+' platform için ilk taslaklar.'),data:{hook:d1.hook,platforms:v.pl}});
-  s.push({k:'ed',ms:5100,cls:'warn',msg:q('Score '+s1+'/10: the hook is too plain. Rewrite.','Bal '+s1+'/10: başlıq çox sadədir. Yenidən yaz.','Оценка '+s1+'/10: заголовок слишком простой. Переписать.','Puan '+s1+'/10: başlık çok sade. Yeniden yaz.'),data:{score:s1,pass:false,feedback:'Hook is too plain; open with tension.'}});
-  s.push({k:'wr',ms:12800,items:n,msg:q('Rewritten with a stronger hook.','Daha güclü başlıqla yenidən yazıldı.','Переписано с более сильным заголовком.','Daha güçlü bir başlıkla yeniden yazıldı.'),data:{hook:d2.hook,platforms:v.pl}});
+  s.push({k:'wr',ms:14200,items:n,msg:q('First drafts for '+n+' platform'+(n>1?'s':'')+', built on '+(d2.gen?'a 5-step plan.':d2.tips.length+' mistakes and their fixes.'),n+' platforma üçün ilk qaralamalar: '+(d2.gen?'5 addımlıq plan əsasında.':d2.tips.length+' səhv və onların həlli əsasında.'),'Первые черновики для платформ: '+n+', на основе '+(d2.gen?'плана из 5 шагов.':d2.tips.length+' ошибок и решений.'),n+' platform için ilk taslaklar: '+(d2.gen?'5 adımlık plan üzerine.':d2.tips.length+' hata ve çözümleri üzerine.')),data:{hook:d1.hook,platforms:v.pl,points:d2.tips.length}});
+  s.push({k:'ed',ms:5100,cls:'warn',msg:q('Score '+s1+'/10: the hook only repeats the topic. Rewrite it with a clear promise.','Bal '+s1+'/10: başlıq yalnız mövzunu təkrarlayır. Aydın vədlə yenidən yaz.','Оценка '+s1+'/10: заголовок лишь повторяет тему. Переписать с понятным обещанием.','Puan '+s1+'/10: başlık sadece konuyu tekrarlıyor. Net bir vaatle yeniden yaz.'),data:{score:s1,pass:false,feedback:'The hook only repeats the topic; promise the reader a result.'}});
+  s.push({k:'wr',ms:12800,items:n,msg:q('Rewritten: '+esc(d2.hook),'Yenidən yazıldı: '+esc(d2.hook),'Переписано: '+esc(d2.hook),'Yeniden yazıldı: '+esc(d2.hook)),data:{hook:d2.hook,platforms:v.pl}});
   s.push({k:'ed',ms:4700,msg:q('Score '+s2+'/10: approved for review.','Bal '+s2+'/10: baxış üçün qəbul edildi.','Оценка '+s2+'/10: принято на проверку.','Puan '+s2+'/10: incelemeye uygun.'),data:{score:s2,pass:true}});
   s.push({k:'img',ms:16400,msg:q('Post image generated, 1080 × 1080.','Post şəkli yaradıldı, 1080 × 1080.','Изображение для поста создано, 1080 × 1080.','Gönderi görseli oluşturuldu, 1080 × 1080.'),data:{size:'1080x1080',style:'brand colours'}});
   s.push({k:'cal',ms:520,items:n,msg:q(n+' rows saved to the content calendar.','Kontent təqviminə '+n+' sətir yazıldı.','В контент-календарь записано строк: '+n+'.','İçerik takvimine '+n+' satır kaydedildi.'),data:v.pl.map(function(x){return {platform:x,status:'in review'}})});
@@ -1090,9 +1148,9 @@ var DEMO=(function(){
  function render(){if(!last)return;var p=last,v=p.v,d=p.d,ph=P[v.lang],tabs=[],panes=[];
   var when={ig:next(2,18,30,v.lang),li:next(3,9,0,v.lang),x:next(4,13,0,v.lang),tt:next(5,19,0,v.lang)};
   v.pl.forEach(function(k,i){var body;
-   if(k==='ig')body='<ol class="slides">'+d.ig.map(function(x,j){return '<li><span class="sn">'+ph.slide+' '+(j+1)+'<\/span><p class="ty">'+esc(x)+'<\/p><\/li>'}).join('')+'<\/ol>';
+   if(k==='ig')body='<ol class="slides">'+d.ig.map(function(x,j){return '<li><span class="sn">'+ph.slide+' '+(j+1)+'<\/span><p class="ty">'+esc(x).replace(/\n/g,'<br>')+'<\/p><\/li>'}).join('')+'<\/ol>';
    if(k==='li')body='<p class="post ty">'+esc(d.li).replace(/\n/g,'<br>')+'<\/p>';
-   if(k==='x')body='<p class="post ty">'+esc(d.x)+'<\/p><p class="cnt2">'+Array.from(d.x).length+' / 280 '+L(T.chars)+'<\/p>';
+   if(k==='x')body='<p class="post ty">'+esc(d.x).replace(/\n/g,'<br>')+'<\/p><p class="cnt2">'+Array.from(d.x).length+' / 280 '+L(T.chars)+'<\/p>';
    if(k==='tt')body='<ol class="script">'+d.tt.map(function(x){return '<li><span class="sn">'+x[0]+'–'+x[1]+' '+ph.sec+'<\/span><p class="ty">'+esc(x[2])+'<\/p><\/li>'}).join('')+'<\/ol>';
    tabs.push('<button type="button" class="tab'+(i?'':' on')+'" data-tab="'+k+'">'+L(T[k])+'<\/button>');
    panes.push('<div class="tp'+(i?'':' on')+'" data-tab="'+k+'"><p class="when">'+L(T.plan)+': '+esc(when[k])+'<\/p>'+body+'<\/div>')});
@@ -1101,8 +1159,11 @@ var DEMO=(function(){
   E.result('<div class="cfo"><div class="pkg"><div class="tabs" role="tablist">'+tabs.join('')+'<\/div>'+panes.join('')+'<\/div><figure class="pfig">'+image(v)+'<\/figure><\/div>'+tg+'<p class="sim">'+L(T.sim)+'<\/p>')}
  F.addEventListener('input',function(){preview();E.reset()});
  R.querySelectorAll('[data-ex]').forEach(function(b){b.addEventListener('click',function(){var x=EX[b.getAttribute('data-ex')];
-  Object.keys(x).forEach(function(k){var e=F.elements[k];if(e.length&&!e.tagName){for(var i=0;i<e.length;i++)e[i].checked=e[i].value===x[k]}else e.value=x[k]});
+  var pl=val('plang')||'en';Object.keys(x).forEach(function(k){var e=F.elements[k],xv=typeof x[k]==='object'?x[k][pl]:x[k];if(e.length&&!e.tagName){for(var i=0;i<e.length;i++)e[i].checked=e[i].value===xv}else e.value=xv});
   R.querySelectorAll('[data-ex]').forEach(function(y){y.setAttribute('aria-pressed',y===b?'true':'false')});preview();E.reset()})});
+ function relocEx(){var b=R.querySelector('[data-ex][aria-pressed="true"]');if(!b)return;var x=EX[b.getAttribute('data-ex')],pl=val('plang')||'en';
+  ['src','aud'].forEach(function(k){if(typeof x[k]!=='object')return;var cur=F.elements[k].value,was=Object.keys(x[k]).some(function(l){return x[k][l]===cur});if(was)F.elements[k].value=x[k][pl]});preview()}
+ if(F.elements.plang)F.elements.plang.addEventListener('change',function(){relocEx();E.reset()});
  F.addEventListener('submit',function(e){e.preventDefault();var v=read(),er=F.querySelector('.ferr');
   if(!v.src||!v.pl.length){er.textContent=L(T.err);er.hidden=false;return}
   er.hidden=true;last=plan(v);E.draw(['tg','brand',v.k,'wr','ed','img','cal','ask']);
@@ -1110,7 +1171,7 @@ var DEMO=(function(){
  E.out.addEventListener('click',function(e){var t=e.target.closest('.tab');
   if(t){E.out.querySelectorAll('.tab,.tp').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-tab')===t.getAttribute('data-tab'))});return}
   var b=e.target.closest('.tgb');if(b&&last){last.done=b.getAttribute('data-act');E.out.querySelector('.tgr').textContent=L(T[last.done+'d'])}});
- ONLANG.push(function(l){E.relang();if(F.elements.plang&&!last)F.elements.plang.value=l;if(last&&E.out.classList.contains('on'))render();var er=F.querySelector('.ferr');if(!er.hidden)er.textContent=L(T.err)});
+ ONLANG.push(function(l){E.relang();if(F.elements.plang&&!last){F.elements.plang.value=l;relocEx()}if(last&&E.out.classList.contains('on'))render();var er=F.querySelector('.ferr');if(!er.hidden)er.textContent=L(T.err)});
  E.draw(['tg','brand','res','wr','ed','img','cal','ask']);E.reset();preview();
 })();
 
