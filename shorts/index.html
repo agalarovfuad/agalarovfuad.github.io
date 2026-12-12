@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Shorts editing · Fuad Agalarov</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="Long videos cut into vertical Shorts with captions.">
+<meta property="og:title" content="YouTube Shorts editing · Fuad Agalarov">
+<meta property="og:description" content="Long videos cut into vertical Shorts with captions.">
+<meta name="theme-color" content="#0E0F11">
+<script>
+/* reveal gating: content is only hidden while the page script is alive. If it never confirms, everything is shown. */
+(function(d){d.classList.add('js');setTimeout(function(){if(!window.__lOK)d.classList.remove('js')},2500)})(document.documentElement);
+</script>
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<style>
+
+/* shared extras: email line under the contact button, the copy toast, plain buttons that look like .btn */
+button.btn{border:0;cursor:pointer;font-family:var(--f)}
+.mailline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:22px;position:relative;z-index:2}
+.mailline a{color:#F3F3F1;font:500 15px/1.2 var(--m);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px}
+.mailline a:hover{border-color:#F3F3F1}
+.mailline .copy{min-height:34px;padding:0 12px;border:0;border-radius:8px;background:rgba(255,255,255,.1);color:#F3F3F1;font:500 13px/1 var(--m);cursor:pointer;transition:background .3s var(--ease)}
+.mailline .copy:hover,.mailline .copy:focus-visible{background:rgba(255,255,255,.2)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:100;transform:translate(-50%,20px);opacity:0;pointer-events:none;max-width:calc(100% - 32px);padding:12px 16px;border-radius:12px;background:#17181B;color:#F3F3F1;font:500 14px/1.4 var(--f);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 18px 40px -16px rgba(0,0,0,.7);transition:opacity .35s var(--ease),transform .5s var(--spring)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.i18{display:contents}
+[hidden]{display:none!important}
+
+/* hub: the same gallery, now with three rooms. Everything not here comes from site.css. */
+.hgrid{align-items:end}
+.tiles{grid-column:8/span 5;display:grid;gap:12px;position:relative;z-index:2}
+.tiles>.cap{color:var(--dim)}
+.tile{display:block;padding:6px;border-radius:34px;background:rgba(255,255,255,.03);box-shadow:0 0 0 1px rgba(255,255,255,.07);color:#F3F3F1;text-decoration:none;transition:transform .7s var(--spring),box-shadow .5s var(--ease)}
+.tile .tin{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 18px;padding:20px 20px 20px 22px;border-radius:28px;
+ background:radial-gradient(60% 60% at 85% 0%,#1E2024 0%,rgba(30,32,36,0) 70%),linear-gradient(180deg,#121316,#0C0D0F);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(255,255,255,.04)}
+.tile .n{grid-row:1/3;font:100 clamp(48px,4vw,64px)/.8 var(--f);letter-spacing:-.06em;color:#F3F3F1;transition:color .6s var(--ease)}
+.tile h3{font-size:clamp(19px,1.5vw,22px);font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.tile p{grid-column:2;font-size:14.5px;line-height:1.5;color:var(--dim)}
+.tile .ar{grid-row:1/3;grid-column:3;width:40px;height:40px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:background .45s var(--ease),transform .6s var(--spring)}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+.tile:hover .n{color:var(--sig)}.tile:hover .ar{background:var(--sig);transform:translateY(2px)}
+.tile .new{display:inline-block;margin-left:8px;vertical-align:3px;padding:3px 7px;border-radius:6px;background:var(--sig);color:#fff;font:500 11px/1 var(--m);letter-spacing:0}
+
+/* 01 ads: the plinths in rows of three */
+.ads{row-gap:clamp(64px,7vw,100px);margin-bottom:clamp(80px,9vw,140px);align-items:start}
+.ads .piece{grid-column:span 4}
+.ads .piece:nth-child(3n+2){margin-top:clamp(40px,5vw,80px)}
+.ads .stage{min-height:clamp(500px,44vw,620px)}
+.ads .stage .device{--w:clamp(190px,15vw,230px)}
+.ads .lbl{margin-top:24px}
+.film{margin-bottom:clamp(90px,10vw,150px);align-items:end}
+.film .shell{grid-column:1/span 8}
+.film .stage{padding:clamp(40px,4vw,64px) clamp(20px,3vw,48px) 0}
+.film .device.wide{--w:100%;width:100%;max-width:760px}
+.film .lbl{grid-column:9/span 4}
+.more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:28px}
+.more p{max-width:30em;color:var(--stone)}
+.more .cta{margin-top:0}
+
+/* 02 automations: the dark room, one row per system */
+.room .rh p{grid-column:1/span 6;margin-top:24px;color:var(--dim);font-size:clamp(17px,1.3vw,19px);max-width:30em}
+.sys .stage{min-height:0;padding:clamp(22px,2.6vw,40px);align-content:center}
+.sys .stage img{position:relative;width:100%;border-radius:18px;box-shadow:0 40px 60px -40px rgba(0,0,0,.9)}
+.sys .mini{display:flex;flex-wrap:wrap;gap:8px 26px;margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+.sys .mini dt{font:560 clamp(20px,1.7vw,26px)/1.1 var(--f);letter-spacing:-.035em;white-space:nowrap}
+.sys .mini dd{margin:4px 0 0;font-size:14px;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chips span{font:500 13px/1 var(--m);padding:8px 10px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:#D9DADC}
+.sys .cta{margin-top:24px}
+.kf{grid-column:6/span 7;list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;counter-reset:k}
+.kf li{counter-increment:k;display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px;color:#D9DADC}
+.kf li::before{content:counter(k,decimal-leading-zero);font:500 13px/1.6 var(--m);color:var(--sig)}
+.note{margin-top:clamp(40px,4vw,64px);font-size:14px;color:var(--dim)}
+
+/* 03 shorts: the process steps, four of them */
+.proc .steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.proc .after{grid-column:1/-1;margin-top:clamp(56px,6vw,90px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding-top:28px}
+.proc .after p{max-width:34em;color:var(--stone)}
+.proc .after .cta{margin-top:0}
+.btn.dark{background:var(--ink);color:#fff}
+
+@media(max-width:1180px){.tiles{grid-column:8/span 5}.ads .piece{grid-column:span 6}.ads .piece:nth-child(n){margin-top:0}.film .shell{grid-column:1/-1}.film .lbl{grid-column:1/span 8;margin-top:28px}.proc .steps.four{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px}}
+@media(max-width:900px){.tiles{grid-column:1/-1}.kf{grid-column:1/-1;grid-template-columns:1fr}.room .rh p{grid-column:1/-1}.proc .steps.four{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.ads .piece{grid-column:1/-1}}
+.first{padding-top:clamp(150px,15vw,210px)!important}
+
+</style>
+</head>
+<body>
+<header class="nav dark" id="nav"><div class="navin">
+ <a class="logo" href="../index.html"><svg class="mk" viewBox="60 58 84 84" aria-hidden="true"><path fill="currentColor" d="M70 60H134V78H90V140H70ZM96 88V118L122 103Z"/></svg>Fuad Agalarov</a>
+ <nav class="nl" aria-label="Sections"><a href="../index.html"><span data-i18n="c.allwork">All work</span></a></nav>
+ <div class="lang" id="lang"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langmenu"><span class="sr" data-i18n="c.lang">Language</span><span class="cur" id="langcur">English</span><span class="chev" aria-hidden="true"></span></button><ul class="lang-menu" id="langmenu"><li><button type="button" data-lang="en" lang="en">English</button></li><li><button type="button" data-lang="az" lang="az">Azərbaycan</button></li><li><button type="button" data-lang="ru" lang="ru">Русский</button></li><li><button type="button" data-lang="tr" lang="tr">Türkçe</button></li></ul></div>
+ <a class="btn sm" href="#contact"><span class="fx"></span><span data-i18n="c.contact">Contact us</span><span class="ic" aria-hidden="true"></span></a>
+</div></header>
+<main>
+<section class="proc first" id="top"><div class="wrap g">
+ <div class="ph rv"><span class="cap" data-i18n="h.r3.cap">Room 03 · New</span><h2 data-i18n="h.r3.h">Shorts <em>editing</em></h2><p data-i18n="h.r3.p">I turn your long videos and podcast episodes into vertical Shorts, so one recording keeps working on YouTube Shorts, Reels and TikTok.</p></div>
+ <ol class="steps four" id="steps"><li><span class="n" aria-hidden="true">1</span><h3 data-i18n="h.s1h">Send a link</h3><p data-i18n="h.s1p">A YouTube video or a podcast episode.</p></li><li><span class="n" aria-hidden="true">2</span><h3 data-i18n="h.s2h">I pick and cut</h3><p data-i18n="h.s2p">The strongest moments, each starting with a hook.</p></li><li><span class="n" aria-hidden="true">3</span><h3 data-i18n="h.s3h">Reframe and caption</h3><p data-i18n="h.s3p">Vertical 9:16, with captions that are easy to read on mute.</p></li><li><span class="n" aria-hidden="true">4</span><h3 data-i18n="h.s4h">Ready to post</h3><p data-i18n="h.s4p">Files for YouTube Shorts, Instagram Reels and TikTok.</p></li></ol>
+ <div class="after rv"><p data-i18n="h.r3.after">Samples are on the way. Until then, I'm happy to make one Short from your own video so you can judge the quality.</p><div class="cta"><a class="btn dark" href="mailto:agalarovfuad562@gmail.com?subject=Shorts%20from%20my%20videos"><span class="fx"></span><span data-i18n="h.r3.btn">Ask about Shorts</span><span class="ic" aria-hidden="true"></span></a></div></div>
+</div></section>
+<section class="ctc" id="contact" data-tone="dark">
+ <div class="wrap g ch">
+  <h2 class="rv"><span data-i18n="h.c.h">Have a project <em>in mind?</em></span></h2>
+  <p class="lead rv"><span data-i18n="h.c.p">Ads, an automation or Shorts. Write to me and tell me what you need.</span></p>
+ </div>
+ <div class="cstage" id="cstage">
+  <span class="beam" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span>
+  <div class="wrap">
+   <span class="cap" data-i18n="c.find">Write to me directly</span>
+   <span class="user">Fuad Agalarov</span>
+   <span class="user-r" aria-hidden="true">Fuad Agalarov</span>
+   <a class="btn light out main" href="mailto:agalarovfuad562@gmail.com?subject=Shorts%20from%20my%20videos"><span class="fx"></span><span data-i18n="c.contact">Contact us</span><span class="ic" aria-hidden="true"></span></a>
+   <p class="mailline"><a href="mailto:agalarovfuad562@gmail.com?subject=Shorts%20from%20my%20videos">agalarovfuad562@gmail.com</a><button type="button" class="copy" data-copy="agalarovfuad562@gmail.com"><span data-i18n="c.copy">Copy</span></button></p>
+  </div>
+ </div>
+ 
+ <footer><div class="wrap">
+  <span data-i18n="c.foot1">© 2026 Fuad Agalarov · AI video ads, n8n automations, Shorts editing</span>
+  <span data-i18n="c.foot2">All videos and images were made with AI. Concept and spec ads are not client work. Demos use sample data.</span>
+ </div></footer>
+</section>
+</main>
+<script>
+const I18N={"en":{"c.allwork":"All work","c.contact":"Contact us","c.lang":"Language","h.s1h":"Send a link","h.s1p":"A YouTube video or a podcast episode.","h.s2h":"I pick and cut","h.s2p":"The strongest moments, each starting with a hook.","h.s3h":"Reframe and caption","h.s3p":"Vertical 9:16, with captions that are easy to read on mute.","h.s4h":"Ready to post","h.s4p":"Files for YouTube Shorts, Instagram Reels and TikTok.","h.r3.cap":"Room 03 · New","h.r3.h":"Shorts <em>editing<\/em>","h.r3.p":"I turn your long videos and podcast episodes into vertical Shorts, so one recording keeps working on YouTube Shorts, Reels and TikTok.","h.r3.after":"Samples are on the way. Until then, I'm happy to make one Short from your own video so you can judge the quality.","h.r3.btn":"Ask about Shorts","h.c.h":"Have a project <em>in mind?<\/em>","h.c.p":"Ads, an automation or Shorts. Write to me and tell me what you need.","c.find":"Write to me directly","c.copy":"Copy","c.foot1":"© 2026 Fuad Agalarov · AI video ads, n8n automations, Shorts editing","c.foot2":"All videos and images were made with AI. Concept and spec ads are not client work. Demos use sample data."},"az":{"c.allwork":"Bütün işlər","c.contact":"Bizimlə əlaqə","c.lang":"Dil","h.s1h":"Keçid göndərin","h.s1p":"YouTube videosu və ya podkast epizodu.","h.s2h":"Seçib kəsirəm","h.s2p":"Ən güclü anlar, hər biri hook ilə başlayır.","h.s3h":"Kadr və altyazı","h.s3p":"Şaquli 9:16, səssiz rejimdə də rahat oxunan altyazılarla.","h.s4h":"Paylaşmağa hazır","h.s4p":"YouTube Shorts, Instagram Reels və TikTok üçün fayllar.","h.r3.cap":"Bölmə 03 · Yeni","h.r3.h":"Shorts <em>montajı<\/em>","h.r3.p":"Uzun videolarınızı və podkast epizodlarınızı şaquli Shorts-a çevirirəm ki, bir yazı YouTube Shorts, Reels və TikTok-da işləməyə davam etsin.","h.r3.after":"Nümunələr tezliklə əlavə olunacaq. O vaxta qədər keyfiyyəti görməyiniz üçün öz videonuzdan bir Short hazırlaya bilərəm.","h.r3.btn":"Shorts haqqında soruşun","h.c.h":"Ağlınızda <em>layihə var?<\/em>","h.c.p":"Reklam, avtomatlaşdırma və ya Shorts. Mənə yazın və nəyə ehtiyacınız olduğunu deyin.","c.find":"Mənə birbaşa yazın","c.copy":"Kopyala","c.foot1":"© 2026 Fuad Agalarov · AI video reklamlar, n8n avtomatlaşdırma, Shorts montajı","c.foot2":"Bütün video və şəkillər AI ilə hazırlanıb. Konsept və spec reklamlar müştəri sifarişi deyil. Demolar nümunə məlumatla işləyir."},"ru":{"c.allwork":"Все работы","c.contact":"Связаться с нами","c.lang":"Язык","h.s1h":"Пришлите ссылку","h.s1p":"Видео на YouTube или выпуск подкаста.","h.s2h":"Выбираю и режу","h.s2p":"Самые сильные моменты, каждый начинается с хука.","h.s3h":"Кадр и субтитры","h.s3p":"Вертикаль 9:16, субтитры легко читать без звука.","h.s4h":"Готово к публикации","h.s4p":"Файлы для YouTube Shorts, Instagram Reels и TikTok.","h.r3.cap":"Раздел 03 · Новое","h.r3.h":"Монтаж <em>Shorts<\/em>","h.r3.p":"Превращаю ваши длинные видео и выпуски подкастов в вертикальные Shorts, чтобы одна запись продолжала работать в YouTube Shorts, Reels и TikTok.","h.r3.after":"Примеры скоро появятся. А пока могу сделать один Short из вашего видео, чтобы вы оценили качество.","h.r3.btn":"Спросить про Shorts","h.c.h":"Есть <em>идея проекта?<\/em>","h.c.p":"Реклама, автоматизация или Shorts. Напишите мне, что вам нужно.","c.find":"Напишите мне напрямую","c.copy":"Копировать","c.foot1":"© 2026 Fuad Agalarov · AI-видеореклама, автоматизация n8n, монтаж Shorts","c.foot2":"Все видео и изображения созданы с помощью AI. Концепт- и спек-ролики не являются работами для клиентов. Демо работают на тестовых данных."},"tr":{"c.allwork":"Tüm işler","c.contact":"Bize ulaşın","c.lang":"Dil","h.s1h":"Bağlantı gönderin","h.s1p":"Bir YouTube videosu veya podcast bölümü.","h.s2h":"Seçip keserim","h.s2p":"En güçlü anlar, her biri bir kancayla başlar.","h.s3h":"Kadraj ve altyazı","h.s3p":"Dikey 9:16, sessizde de kolay okunan altyazılarla.","h.s4h":"Yayına hazır","h.s4p":"YouTube Shorts, Instagram Reels ve TikTok için dosyalar.","h.r3.cap":"Bölüm 03 · Yeni","h.r3.h":"Shorts <em>kurgusu<\/em>","h.r3.p":"Uzun videolarınızı ve podcast bölümlerinizi dikey Shorts'a çeviriyorum; böylece tek bir kayıt YouTube Shorts, Reels ve TikTok'ta çalışmaya devam eder.","h.r3.after":"Örnekler yolda. O zamana kadar kaliteyi görmeniz için kendi videonuzdan bir Short hazırlayabilirim.","h.r3.btn":"Shorts hakkında sorun","h.c.h":"Aklınızda <em>bir proje mi var?<\/em>","h.c.p":"Reklam, otomasyon ya da Shorts. Bana yazın, neye ihtiyacınız olduğunu anlatın.","c.find":"Bana doğrudan yazın","c.copy":"Kopyala","c.foot1":"© 2026 Fuad Agalarov · AI video reklamlar, n8n otomasyonları, Shorts kurgusu","c.foot2":"Tüm video ve görseller AI ile üretildi. Konsept ve spec reklamlar müşteri işi değildir. Demolar örnek veriyle çalışır."}};
+
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+let LANG='en';const ONLANG=[];
+const tx=k=>{const d=I18N[LANG]||I18N.en;return (d[k]!=null?d[k]:I18N.en[k]||'').replace(/<[^>]+>/g,'')};
+
+/* lights up on scroll */
+const els=document.querySelectorAll('.rv,.steps,.cstage');
+if(!('IntersectionObserver' in window)||RM){els.forEach(e=>e.classList.add('in'));document.querySelectorAll('.steps li').forEach(li=>li.classList.add('lit'))}
+else{
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);
+  if(t.classList.contains('steps'))t.querySelectorAll('li').forEach((li,i)=>setTimeout(()=>li.classList.add('lit'),350+i*520));
+ }),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+ els.forEach(e=>io.observe(e));
+}
+
+/* nav changes tone over dark rooms */
+if('IntersectionObserver' in window){
+ const nav=$('nav'),dark=new Set();
+ const tio=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?dark.add(e.target):dark.delete(e.target));nav.classList.toggle('dark',dark.size>0)},{rootMargin:'-36px 0px -92% 0px'});
+ document.querySelectorAll('[data-tone="dark"]').forEach(s=>tio.observe(s));
+}
+
+/* buttons: magnetic pull + ripple */
+if(!RM){
+ document.querySelectorAll('.btn').forEach(b=>{
+  if(FINE){
+   b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left-r.width/2)*.16).toFixed(1)+'px');b.style.setProperty('--my',((e.clientY-r.top-r.height/2)*.32).toFixed(1)+'px')});
+   b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','0px');b.style.setProperty('--my','0px')});
+  }
+  b.addEventListener('pointerdown',e=>{const h=b.querySelector('.fx');if(!h)return;const r=h.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height)*2.2;s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;h.appendChild(s);setTimeout(()=>s.remove(),800)});
+ });
+}
+
+/* the contact light leans toward the pointer (desktop only) */
+if(FINE&&!RM&&$('cstage')){
+ const el=$('cstage');
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;el.style.setProperty('--lx',(.5+(x-.5)*.4).toFixed(3))});
+ el.addEventListener('pointerleave',()=>el.style.setProperty('--lx','.5'));
+}
+
+/* video: one at a time, with sound */
+const vids=[...document.querySelectorAll('.phone video')];
+document.querySelectorAll('.phone').forEach(ph=>{
+ const v=ph.querySelector('video'),b=ph.querySelector('.play');if(!v||!b)return;
+ const show=()=>b.classList.toggle('on',!v.paused);
+ b.addEventListener('click',()=>{
+  if(v.paused){vids.forEach(o=>{if(o!==v)o.pause()});v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}else v.pause();
+ });
+ v.addEventListener('click',()=>v.pause());
+ v.addEventListener('play',show);v.addEventListener('pause',show);v.addEventListener('ended',()=>{v.load();show()});
+});
+
+/* e-mail: the address is copied too, so the click still helps where no mail app opens */
+const toast=(()=>{let el,tm;return m=>{if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}
+ el.textContent=m;el.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>el.classList.remove('on'),3200)}})();
+const copyMail=a=>{const done=()=>toast(tx('c.copied')+': '+a);
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(a).then(done,done);else done()};
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-copy]');if(c){copyMail(c.getAttribute('data-copy'));return}
+ const a=e.target.closest('a[href^="mailto:"]');if(a)copyMail(a.getAttribute('href').slice(7).split('?')[0]);
+});
+
+/* language menu, as on the ad page; the choice is shared through localStorage 'fa-lang' */
+function setLang(l){
+ if(!I18N[l])l='en';LANG=l;const d=I18N[l];
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const v=d[el.dataset.i18n];if(v!=null)el.innerHTML=v});
+ document.querySelectorAll('[data-lang]').forEach(b=>{const on=b.dataset.lang===l;b.setAttribute('aria-current',on?'true':'false');if(on)$('langcur').textContent=b.textContent});
+ document.querySelectorAll('.rv').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in')});
+ ONLANG.forEach(f=>f(l));
+ try{localStorage.setItem('fa-lang',l)}catch(e){}
+}
+function initLang(){
+ let l='en';try{l=localStorage.getItem('fa-lang')||'en'}catch(e){}
+ const q=new URLSearchParams(location.search).get('lang');if(q)l=q;
+ const box=$('lang'),btn=box.querySelector('.lang-btn'),opts=[...box.querySelectorAll('[data-lang]')];
+ const open=o=>{box.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false')};
+ btn.addEventListener('click',()=>{const o=!box.classList.contains('open');open(o);if(o)(opts.find(b=>b.getAttribute('aria-current')==='true')||opts[0]).focus()});
+ opts.forEach((b,i)=>{b.addEventListener('click',()=>{setLang(b.dataset.lang);open(false);btn.focus()});
+  b.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();opts[(i+1)%opts.length].focus()}if(e.key==='ArrowUp'){e.preventDefault();opts[(i-1+opts.length)%opts.length].focus()}})});
+ document.addEventListener('click',e=>{if(!box.contains(e.target))open(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open')){open(false);btn.focus()}});
+ setLang(l);
+}
+
+/* ?ref=kings-loot → "Hi Kings Loot team", and the brand name in the e-mail subject */
+(()=>{const r=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();
+ if(!/^[a-z0-9][a-z0-9-]{1,39}$/.test(r))return;
+ const name=r.split('-').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
+ const pill=document.querySelector('.hero .status [data-i18n]');
+ const hi={en:'Hi '+name+' team, this page is for you',az:'Salam, '+name+' komandası, bu səhifə sizin üçündür',ru:'Здравствуйте, команда '+name+', эта страница для вас',tr:'Merhaba '+name+' ekibi, bu sayfa sizin için'};
+ if(pill)ONLANG.push(l=>{pill.textContent=hi[l]||hi.en});
+ const m=document.querySelector('.cstage a[href^="mailto:"]');
+ if(m)m.href=m.href.replace(/subject=[^&]*/,'subject='+encodeURIComponent('Work for '+name));
+})();
+
+/* visit log: one row per visit, video play and contact click, into Supabase (insert-only table), as on the ad page */
+const SB_URL='https://mnzvpswjeldihozzokpm.supabase.co',SB_KEY='sb_publishable_nR2o5i1oDP6xyXrQ2wKc6w_mIppUemk';
+const geo=(()=>{try{const c=sessionStorage.getItem('geo');if(c)return Promise.resolve(JSON.parse(c))}catch(e){}
+ return Promise.race([fetch('https://get.geojs.io/v1/ip/geo.json').then(r=>r.json()).then(d=>{const g={city:d.city||null,region:d.region||null,country:d.country||null,org:d.organization_name||null};
+  try{sessionStorage.setItem('geo',JSON.stringify(g))}catch(e){}return g}),new Promise(r=>setTimeout(()=>r({}),2500))]).catch(()=>({}))})();
+const track=(event,extra={})=>{
+ if(!SB_URL||!SB_KEY||!/github\.io$/.test(location.hostname))return;
+ const q=new URLSearchParams(location.search),ua=navigator.userAgent;
+ const row={event,ref:q.get('ref')||q.get('utm_source')||null,path:location.pathname,referrer:document.referrer||null,
+  device:/Mobi|Android|iPhone|iPad/.test(ua)?'mobile':'desktop',screen:screen.width+'x'+screen.height,...extra};
+ geo.then(g=>fetch(SB_URL+'/rest/v1/site_events',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({...row,...g})})).catch(()=>{});
+};
+track('visit');
+document.querySelectorAll('.phone video').forEach(v=>v.addEventListener('play',()=>{if(!v.dataset.logged){v.dataset.logged=1;track('play',{video:v.src.split('/').pop().replace('.mp4','')})}}));
+document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.addEventListener('click',()=>track('contact')));
+
+
+initLang();
+window.__lOK=true;
+</script>
+</body>
+</html>

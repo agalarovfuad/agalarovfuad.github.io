@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8n automation systems · Fuad Agalarov</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="Three complete n8n AI systems for businesses: content factory, senior accountant and competitor intelligence.">
+<meta property="og:title" content="n8n automation systems · Fuad Agalarov">
+<meta property="og:description" content="Three complete n8n AI systems for businesses: content factory, senior accountant and competitor intelligence.">
+<meta property="og:image" content="img/ai-content-factory-map.svg">
+<meta name="theme-color" content="#0E0F11">
+<script>
+/* reveal gating: content is only hidden while the page script is alive. If it never confirms, everything is shown. */
+(function(d){d.classList.add('js');setTimeout(function(){if(!window.__lOK)d.classList.remove('js')},2500)})(document.documentElement);
+</script>
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<style>
+
+/* shared extras: email line under the contact button, the copy toast, plain buttons that look like .btn */
+button.btn{border:0;cursor:pointer;font-family:var(--f)}
+.mailline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:22px;position:relative;z-index:2}
+.mailline a{color:#F3F3F1;font:500 15px/1.2 var(--m);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px}
+.mailline a:hover{border-color:#F3F3F1}
+.mailline .copy{min-height:34px;padding:0 12px;border:0;border-radius:8px;background:rgba(255,255,255,.1);color:#F3F3F1;font:500 13px/1 var(--m);cursor:pointer;transition:background .3s var(--ease)}
+.mailline .copy:hover,.mailline .copy:focus-visible{background:rgba(255,255,255,.2)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:100;transform:translate(-50%,20px);opacity:0;pointer-events:none;max-width:calc(100% - 32px);padding:12px 16px;border-radius:12px;background:#17181B;color:#F3F3F1;font:500 14px/1.4 var(--f);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 18px 40px -16px rgba(0,0,0,.7);transition:opacity .35s var(--ease),transform .5s var(--spring)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.i18{display:contents}
+[hidden]{display:none!important}
+
+/* hub: the same gallery, now with three rooms. Everything not here comes from site.css. */
+.hgrid{align-items:end}
+.tiles{grid-column:8/span 5;display:grid;gap:12px;position:relative;z-index:2}
+.tiles>.cap{color:var(--dim)}
+.tile{display:block;padding:6px;border-radius:34px;background:rgba(255,255,255,.03);box-shadow:0 0 0 1px rgba(255,255,255,.07);color:#F3F3F1;text-decoration:none;transition:transform .7s var(--spring),box-shadow .5s var(--ease)}
+.tile .tin{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 18px;padding:20px 20px 20px 22px;border-radius:28px;
+ background:radial-gradient(60% 60% at 85% 0%,#1E2024 0%,rgba(30,32,36,0) 70%),linear-gradient(180deg,#121316,#0C0D0F);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(255,255,255,.04)}
+.tile .n{grid-row:1/3;font:100 clamp(48px,4vw,64px)/.8 var(--f);letter-spacing:-.06em;color:#F3F3F1;transition:color .6s var(--ease)}
+.tile h3{font-size:clamp(19px,1.5vw,22px);font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.tile p{grid-column:2;font-size:14.5px;line-height:1.5;color:var(--dim)}
+.tile .ar{grid-row:1/3;grid-column:3;width:40px;height:40px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:background .45s var(--ease),transform .6s var(--spring)}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+.tile:hover .n{color:var(--sig)}.tile:hover .ar{background:var(--sig);transform:translateY(2px)}
+.tile .new{display:inline-block;margin-left:8px;vertical-align:3px;padding:3px 7px;border-radius:6px;background:var(--sig);color:#fff;font:500 11px/1 var(--m);letter-spacing:0}
+
+/* 01 ads: the plinths in rows of three */
+.ads{row-gap:clamp(64px,7vw,100px);margin-bottom:clamp(80px,9vw,140px);align-items:start}
+.ads .piece{grid-column:span 4}
+.ads .piece:nth-child(3n+2){margin-top:clamp(40px,5vw,80px)}
+.ads .stage{min-height:clamp(500px,44vw,620px)}
+.ads .stage .device{--w:clamp(190px,15vw,230px)}
+.ads .lbl{margin-top:24px}
+.film{margin-bottom:clamp(90px,10vw,150px);align-items:end}
+.film .shell{grid-column:1/span 8}
+.film .stage{padding:clamp(40px,4vw,64px) clamp(20px,3vw,48px) 0}
+.film .device.wide{--w:100%;width:100%;max-width:760px}
+.film .lbl{grid-column:9/span 4}
+.more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:28px}
+.more p{max-width:30em;color:var(--stone)}
+.more .cta{margin-top:0}
+
+/* 02 automations: the dark room, one row per system */
+.room .rh p{grid-column:1/span 6;margin-top:24px;color:var(--dim);font-size:clamp(17px,1.3vw,19px);max-width:30em}
+.sys .stage{min-height:0;padding:clamp(22px,2.6vw,40px);align-content:center}
+.sys .stage img{position:relative;width:100%;border-radius:18px;box-shadow:0 40px 60px -40px rgba(0,0,0,.9)}
+.sys .mini{display:flex;flex-wrap:wrap;gap:8px 26px;margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+.sys .mini dt{font:560 clamp(20px,1.7vw,26px)/1.1 var(--f);letter-spacing:-.035em;white-space:nowrap}
+.sys .mini dd{margin:4px 0 0;font-size:14px;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chips span{font:500 13px/1 var(--m);padding:8px 10px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:#D9DADC}
+.sys .cta{margin-top:24px}
+.kf{grid-column:6/span 7;list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;counter-reset:k}
+.kf li{counter-increment:k;display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px;color:#D9DADC}
+.kf li::before{content:counter(k,decimal-leading-zero);font:500 13px/1.6 var(--m);color:var(--sig)}
+.note{margin-top:clamp(40px,4vw,64px);font-size:14px;color:var(--dim)}
+
+/* 03 shorts: the process steps, four of them */
+.proc .steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.proc .after{grid-column:1/-1;margin-top:clamp(56px,6vw,90px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding-top:28px}
+.proc .after p{max-width:34em;color:var(--stone)}
+.proc .after .cta{margin-top:0}
+.btn.dark{background:var(--ink);color:#fff}
+
+@media(max-width:1180px){.tiles{grid-column:8/span 5}.ads .piece{grid-column:span 6}.ads .piece:nth-child(n){margin-top:0}.film .shell{grid-column:1/-1}.film .lbl{grid-column:1/span 8;margin-top:28px}.proc .steps.four{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px}}
+@media(max-width:900px){.tiles{grid-column:1/-1}.kf{grid-column:1/-1;grid-template-columns:1fr}.room .rh p{grid-column:1/-1}.proc .steps.four{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.ads .piece{grid-column:1/-1}}
+.first{padding-top:clamp(150px,15vw,210px)!important}
+
+</style>
+</head>
+<body>
+<header class="nav dark" id="nav"><div class="navin">
+ <a class="logo" href="../index.html"><svg class="mk" viewBox="60 58 84 84" aria-hidden="true"><path fill="currentColor" d="M70 60H134V78H90V140H70ZM96 88V118L122 103Z"/></svg>Fuad Agalarov</a>
+ <nav class="nl" aria-label="Sections"><a href="ai-content-factory.html"><span data-i18n="k1">AI Content Factory</span></a><a href="senior-ai-accountant.html"><span data-i18n="k2">Senior AI Accountant</span></a><a href="competitor-market-intelligence.html"><span data-i18n="k3">Competitor &amp; Market Intelligence</span></a><a href="../index.html"><span data-i18n="c.allwork">All work</span></a></nav>
+ <div class="lang" id="lang"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langmenu"><span class="sr" data-i18n="c.lang">Language</span><span class="cur" id="langcur">English</span><span class="chev" aria-hidden="true"></span></button><ul class="lang-menu" id="langmenu"><li><button type="button" data-lang="en" lang="en">English</button></li><li><button type="button" data-lang="az" lang="az">Azərbaycan</button></li><li><button type="button" data-lang="ru" lang="ru">Русский</button></li><li><button type="button" data-lang="tr" lang="tr">Türkçe</button></li></ul></div>
+ <a class="btn sm" href="#contact"><span class="fx"></span><span data-i18n="c.contact">Contact us</span><span class="ic" aria-hidden="true"></span></a>
+</div></header>
+<main>
+<section class="room first" id="top" data-tone="dark">
+ <div class="wrap">
+  <div class="g rh rv"><h2 data-i18n="h.r2.h">n8n <em>automations</em></h2><p data-i18n="h.r2.p">Three complete systems, not simple chatbots. Each one replaces hours of manual work every week and keeps a person in control of the important decisions. Open one to see every stage and try a demo.</p></div>
+  <article class="rrow g sys rv" id="s1">
+  <div class="rlabel"><span class="num" aria-hidden="true"><span>01</span></span><div class="label"><h3>AI Content Factory</h3><span class="cap" data-i18n="cf.cap">Content · 4 platforms</span><p data-i18n="cf.hp">One idea in Telegram becomes researched, reviewed and scheduled posts for four platforms, published after your approval.</p>
+   <dl class="mini"><div><dt>106</dt><dd><span data-i18n="m.nodes">nodes</span></dd></div><div><dt>30–40 <span data-i18n="m.h">h</span></dt><dd><span data-i18n="m.saved">saved per month</span></dd></div><div><dt>$15–60</dt><dd><span data-i18n="m.cost">to run per month</span></dd></div></dl><div class="chips"><span>OpenAI</span><span>Telegram</span><span>Google Sheets</span><span>Google Drive</span><span>Instagram</span><span>LinkedIn</span><span>X</span></div>
+   <div class="cta"><a class="btn light" href="ai-content-factory.html"><span class="fx"></span><span data-i18n="b.open">Open the system</span><span class="ic" aria-hidden="true"></span></a><a class="btn ghost" href="ai-content-factory.html#demo"><span class="fx"></span><span data-i18n="b.demo">Try the demo</span><span class="ic" aria-hidden="true"></span></a></div></div></div>
+  <a class="shell dk" href="ai-content-factory.html" aria-label="AI Content Factory"><div class="stage night"><span class="beam" aria-hidden="true"></span><span class="haze" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span><img src="img/ai-content-factory-map.svg" alt="Map of the AI Content Factory workflow, drawn from the real n8n file" loading="lazy"></div></a>
+  <ul class="kf"><li><span data-i18n="cf.kf1">Ideas from Telegram, links or YouTube</span></li><li><span data-i18n="cf.kf2">Real research with sources</span></li><li><span data-i18n="cf.kf3">A different text for each platform</span></li><li><span data-i18n="cf.kf4">An AI editor sends weak drafts back</span></li><li><span data-i18n="cf.kf5">One-tap approval in Telegram</span></li><li><span data-i18n="cf.kf6">Publishes, then learns from results</span></li></ul>
+ </article><article class="rrow g sys rv" id="s2">
+  <div class="rlabel"><span class="num" aria-hidden="true"><span>02</span></span><div class="label"><h3>Senior AI Accountant</h3><span class="cap" data-i18n="acc.cap">Finance · any currency, any VAT rate</span><p data-i18n="acc.hp">Bills, expenses, sales invoices, collections, bank reconciliation, payment runs and month-end close, set up for your currency, VAT rate and tax rules.</p>
+   <dl class="mini"><div><dt>190</dt><dd><span data-i18n="m.nodes">nodes</span></dd></div><div><dt>14</dt><dd><span data-i18n="m.feat">features</span></dd></div><div><dt>$10–35</dt><dd><span data-i18n="m.cost">to run per month</span></dd></div></dl><div class="chips"><span>OpenAI</span><span>Gmail</span><span>Google Drive</span><span>Google Sheets</span><span>Telegram</span><span>Central-bank FX rates</span></div>
+   <div class="cta"><a class="btn light" href="senior-ai-accountant.html"><span class="fx"></span><span data-i18n="b.open">Open the system</span><span class="ic" aria-hidden="true"></span></a><a class="btn ghost" href="senior-ai-accountant.html#demo"><span class="fx"></span><span data-i18n="b.demo">Try the demo</span><span class="ic" aria-hidden="true"></span></a></div></div></div>
+  <a class="shell dk" href="senior-ai-accountant.html" aria-label="Senior AI Accountant"><div class="stage night"><span class="beam" aria-hidden="true"></span><span class="haze" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span><img src="img/senior-ai-accountant-map.svg" alt="Map of the Senior AI Accountant workflow, drawn from the real n8n file" loading="lazy"></div></a>
+  <ul class="kf"><li><span data-i18n="acc.kf1">Reads invoices and receipts</span></li><li><span data-i18n="acc.kf2">Checks maths, VAT, tax ID and IBAN</span></li><li><span data-i18n="acc.kf3">Holds bills with a changed IBAN</span></li><li><span data-i18n="acc.kf4">Double-entry ledger in Google Sheets</span></li><li><span data-i18n="acc.kf5">Reminders and payment plans</span></li><li><span data-i18n="acc.kf6">Month-end close and CFO report</span></li></ul>
+ </article><article class="rrow g sys rv" id="s3">
+  <div class="rlabel"><span class="num" aria-hidden="true"><span>03</span></span><div class="label"><h3>Competitor &amp; Market Intelligence</h3><span class="cap" data-i18n="ci.cap">Research · every day</span><p data-i18n="ci.hp">Watches every competitor every day: prices, products, site and hiring changes, news, ads and reviews, with weekly strategy reports.</p>
+   <dl class="mini"><div><dt>127</dt><dd><span data-i18n="m.nodes">nodes</span></dd></div><div><dt>25–40 <span data-i18n="m.h">h</span></dt><dd><span data-i18n="m.saved">saved per month</span></dd></div><div><dt>$15–50</dt><dd><span data-i18n="m.cost">to run per month</span></dd></div></dl><div class="chips"><span>OpenAI</span><span>Jina Reader</span><span>Google News</span><span>Meta Ad Library</span><span>Google Places</span><span>Telegram</span></div>
+   <div class="cta"><a class="btn light" href="competitor-market-intelligence.html"><span class="fx"></span><span data-i18n="b.open">Open the system</span><span class="ic" aria-hidden="true"></span></a><a class="btn ghost" href="competitor-market-intelligence.html#demo"><span class="fx"></span><span data-i18n="b.demo">Try the demo</span><span class="ic" aria-hidden="true"></span></a></div></div></div>
+  <a class="shell dk" href="competitor-market-intelligence.html" aria-label="Competitor &amp; Market Intelligence"><div class="stage night"><span class="beam" aria-hidden="true"></span><span class="haze" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span><img src="img/competitor-market-intelligence-map.svg" alt="Map of the Competitor &amp; Market Intelligence workflow, drawn from the real n8n file" loading="lazy"></div></a>
+  <ul class="kf"><li><span data-i18n="ci.kf1">Daily price and product tracking</span></li><li><span data-i18n="ci.kf2">Site and hiring changes explained</span></li><li><span data-i18n="ci.kf3">News radar every 3 hours</span></li><li><span data-i18n="ci.kf4">Competitor ads, explained</span></li><li><span data-i18n="ci.kf5">Complaints turned into chances</span></li><li><span data-i18n="ci.kf6">Weekly reports and battlecards</span></li></ul>
+ </article>
+  <p class="note rv" data-i18n="h.note">Running costs are rough estimates in US dollars from December 2026 and depend on volume and hosting. Each system page lists every service it needs.</p>
+ </div>
+</section>
+<section class="ctc" id="contact" data-tone="dark">
+ <div class="wrap g ch">
+  <h2 class="rv"><span data-i18n="h.c.h">Have a project <em>in mind?</em></span></h2>
+  <p class="lead rv"><span data-i18n="h.c.p">Ads, an automation or Shorts. Write to me and tell me what you need.</span></p>
+ </div>
+ <div class="cstage" id="cstage">
+  <span class="beam" aria-hidden="true"></span><span class="floor" aria-hidden="true"></span>
+  <div class="wrap">
+   <span class="cap" data-i18n="c.find">Write to me directly</span>
+   <span class="user">Fuad Agalarov</span>
+   <span class="user-r" aria-hidden="true">Fuad Agalarov</span>
+   <a class="btn light out main" href="mailto:agalarovfuad562@gmail.com?subject=n8n%20automation%20for%20my%20business"><span class="fx"></span><span data-i18n="c.contact">Contact us</span><span class="ic" aria-hidden="true"></span></a>
+   <p class="mailline"><a href="mailto:agalarovfuad562@gmail.com?subject=n8n%20automation%20for%20my%20business">agalarovfuad562@gmail.com</a><button type="button" class="copy" data-copy="agalarovfuad562@gmail.com"><span data-i18n="c.copy">Copy</span></button></p>
+  </div>
+ </div>
+ 
+ <footer><div class="wrap">
+  <span data-i18n="c.foot1">© 2026 Fuad Agalarov · AI video ads, n8n automations, Shorts editing</span>
+  <span data-i18n="c.foot2">All videos and images were made with AI. Concept and spec ads are not client work. Demos use sample data.</span>
+ </div></footer>
+</section>
+</main>
+<script>
+const I18N={"en":{"k1":"AI Content Factory","k2":"Senior AI Accountant","k3":"Competitor &amp; Market Intelligence","c.allwork":"All work","c.contact":"Contact us","c.lang":"Language","m.nodes":"nodes","m.h":"h","m.saved":"saved per month","m.cost":"to run per month","cf.kf1":"Ideas from Telegram, links or YouTube","cf.kf2":"Real research with sources","cf.kf3":"A different text for each platform","cf.kf4":"An AI editor sends weak drafts back","cf.kf5":"One-tap approval in Telegram","cf.kf6":"Publishes, then learns from results","cf.cap":"Content · 4 platforms","cf.hp":"One idea in Telegram becomes researched, reviewed and scheduled posts for four platforms, published after your approval.","b.open":"Open the system","b.demo":"Try the demo","m.feat":"features","acc.kf1":"Reads invoices and receipts","acc.kf2":"Checks maths, VAT, tax ID and IBAN","acc.kf3":"Holds bills with a changed IBAN","acc.kf4":"Double-entry ledger in Google Sheets","acc.kf5":"Reminders and payment plans","acc.kf6":"Month-end close and CFO report","acc.cap":"Finance · any currency, any VAT rate","acc.hp":"Bills, expenses, sales invoices, collections, bank reconciliation, payment runs and month-end close, set up for your currency, VAT rate and tax rules.","ci.kf1":"Daily price and product tracking","ci.kf2":"Site and hiring changes explained","ci.kf3":"News radar every 3 hours","ci.kf4":"Competitor ads, explained","ci.kf5":"Complaints turned into chances","ci.kf6":"Weekly reports and battlecards","ci.cap":"Research · every day","ci.hp":"Watches every competitor every day: prices, products, site and hiring changes, news, ads and reviews, with weekly strategy reports.","h.r2.h":"n8n <em>automations<\/em>","h.r2.p":"Three complete systems, not simple chatbots. Each one replaces hours of manual work every week and keeps a person in control of the important decisions. Open one to see every stage and try a demo.","h.note":"Running costs are rough estimates in US dollars from December 2026 and depend on volume and hosting. Each system page lists every service it needs.","h.c.h":"Have a project <em>in mind?<\/em>","h.c.p":"Ads, an automation or Shorts. Write to me and tell me what you need.","c.find":"Write to me directly","c.copy":"Copy","c.foot1":"© 2026 Fuad Agalarov · AI video ads, n8n automations, Shorts editing","c.foot2":"All videos and images were made with AI. Concept and spec ads are not client work. Demos use sample data."},"az":{"k1":"AI Content Factory","k2":"Senior AI Accountant","k3":"Competitor &amp; Market Intelligence","c.allwork":"Bütün işlər","c.contact":"Bizimlə əlaqə","c.lang":"Dil","m.nodes":"node","m.h":"saat","m.saved":"ayda qənaət","m.cost":"aylıq xərc","cf.kf1":"Telegram, keçid və ya YouTube-dan ideyalar","cf.kf2":"Mənbələrlə real araşdırma","cf.kf3":"Hər platforma üçün ayrı mətn","cf.kf4":"AI redaktor zəif qaralamaları geri qaytarır","cf.kf5":"Telegram-da bir toxunuşla təsdiq","cf.kf6":"Paylaşır, sonra nəticələrdən öyrənir","cf.cap":"Kontent · 4 platforma","cf.hp":"Telegram-a göndərilən bir ideya dörd platforma üçün araşdırılmış, yoxlanılmış və planlaşdırılmış postlara çevrilir, sizin təsdiqinizdən sonra paylaşılır.","b.open":"Sistemi aç","b.demo":"Demonu sına","m.feat":"imkan","acc.kf1":"Faktura və qəbzləri oxuyur","acc.kf2":"Hesablamanı, ƏDV-ni, vergi nömrəsini və IBAN-ı yoxlayır","acc.kf3":"IBAN-ı dəyişmiş fakturaları saxlayır","acc.kf4":"Google Sheets-də ikili yazılışla jurnal","acc.kf5":"Xatırlatmalar və ödəniş planları","acc.kf6":"Ay sonu bağlanışı və CFO hesabatı","acc.cap":"Maliyyə · istənilən valyuta və ƏDV dərəcəsi","acc.hp":"Hesab-fakturalar, xərclər, satış fakturaları, borcların yığılması, bank üzləşdirməsi, ödəniş planı və ay sonu bağlanışı. Sizin valyuta, ƏDV dərəcəsi və vergi qaydalarınıza uyğun qurulur.","ci.kf1":"Gündəlik qiymət və məhsul izləməsi","ci.kf2":"Sayt və işə qəbul dəyişikliklərinin izahı","ci.kf3":"Hər 3 saatdan bir xəbər radarı","ci.kf4":"Rəqib reklamlarının izahı","ci.kf5":"Şikayətlərdən fürsət çıxarır","ci.kf6":"Həftəlik hesabatlar və battlecard-lar","ci.cap":"Araşdırma · hər gün","ci.hp":"Hər gün bütün rəqibləri izləyir: qiymətlər, məhsullar, sayt və işə qəbul dəyişiklikləri, xəbərlər, reklamlar və rəylər. Hər həftə strategiya hesabatı göndərir.","h.r2.h":"n8n <em>avtomatlaşdırma<\/em>","h.r2.p":"Sadə çatbotlar yox, üç tam sistem. Hər biri hər həftə saatlarla əl işini əvəz edir, vacib qərarları isə insana saxlayır. Bütün mərhələləri görmək və demonu sınamaq üçün birini açın.","h.note":"İşlətmə xərcləri 2026-cı ilin dekabrına aid ABŞ dolları ilə təxmini rəqəmlərdir, həcmdən və hostinqdən asılıdır. Hər sistemin səhifəsində lazım olan bütün xidmətlər göstərilib.","h.c.h":"Ağlınızda <em>layihə var?<\/em>","h.c.p":"Reklam, avtomatlaşdırma və ya Shorts. Mənə yazın və nəyə ehtiyacınız olduğunu deyin.","c.find":"Mənə birbaşa yazın","c.copy":"Kopyala","c.foot1":"© 2026 Fuad Agalarov · AI video reklamlar, n8n avtomatlaşdırma, Shorts montajı","c.foot2":"Bütün video və şəkillər AI ilə hazırlanıb. Konsept və spec reklamlar müştəri sifarişi deyil. Demolar nümunə məlumatla işləyir."},"ru":{"k1":"AI Content Factory","k2":"Senior AI Accountant","k3":"Competitor &amp; Market Intelligence","c.allwork":"Все работы","c.contact":"Связаться с нами","c.lang":"Язык","m.nodes":"узлов","m.h":"ч","m.saved":"экономия в месяц","m.cost":"расходы в месяц","cf.kf1":"Идеи из Telegram, ссылок и YouTube","cf.kf2":"Настоящий ресёрч с источниками","cf.kf3":"Свой текст для каждой площадки","cf.kf4":"AI-редактор возвращает слабые черновики","cf.kf5":"Одобрение в Telegram одним нажатием","cf.kf6":"Публикует и учится на результатах","cf.cap":"Контент · 4 площадки","cf.hp":"Одна идея в Telegram превращается в проверенные посты для четырёх площадок с расписанием, и они выходят после вашего одобрения.","b.open":"Открыть систему","b.demo":"Попробовать демо","m.feat":"функций","acc.kf1":"Читает счета и чеки","acc.kf2":"Проверяет расчёты, НДС, налоговый номер и IBAN","acc.kf3":"Задерживает счета со сменённым IBAN","acc.kf4":"Двойная запись в Google Sheets","acc.kf5":"Напоминания и планы платежей","acc.kf6":"Закрытие месяца и отчёт CFO","acc.cap":"Финансы · любая валюта и ставка НДС","acc.hp":"Счета поставщиков, расходы, счета клиентам, работа с долгами, сверка с банком, план платежей и закрытие месяца, с настройкой под вашу валюту, ставку НДС и налоговые правила.","ci.kf1":"Ежедневный контроль цен и товаров","ci.kf2":"Объясняет изменения на сайте и в вакансиях","ci.kf3":"Радар новостей каждые 3 часа","ci.kf4":"Разбор рекламы конкурентов","ci.kf5":"Жалобы превращает в возможности","ci.kf6":"Еженедельные отчёты и battlecards","ci.cap":"Аналитика · каждый день","ci.hp":"Каждый день следит за всеми конкурентами: цены, товары, изменения на сайте и в вакансиях, новости, реклама и отзывы, плюс еженедельные стратегические отчёты.","h.r2.h":"Автоматизация <em>n8n<\/em>","h.r2.p":"Три полноценные системы, а не простые чат-боты. Каждая заменяет часы ручной работы в неделю, а важные решения оставляет за человеком. Откройте любую, чтобы увидеть все этапы и попробовать демо.","h.note":"Расходы указаны примерно, в долларах США, на декабрь 2026 года и зависят от объёма и хостинга. На странице каждой системы перечислены все нужные сервисы.","h.c.h":"Есть <em>идея проекта?<\/em>","h.c.p":"Реклама, автоматизация или Shorts. Напишите мне, что вам нужно.","c.find":"Напишите мне напрямую","c.copy":"Копировать","c.foot1":"© 2026 Fuad Agalarov · AI-видеореклама, автоматизация n8n, монтаж Shorts","c.foot2":"Все видео и изображения созданы с помощью AI. Концепт- и спек-ролики не являются работами для клиентов. Демо работают на тестовых данных."},"tr":{"k1":"AI Content Factory","k2":"Senior AI Accountant","k3":"Competitor &amp; Market Intelligence","c.allwork":"Tüm işler","c.contact":"Bize ulaşın","c.lang":"Dil","m.nodes":"node","m.h":"saat","m.saved":"aylık tasarruf","m.cost":"aylık maliyet","cf.kf1":"Telegram, bağlantı veya YouTube'dan fikirler","cf.kf2":"Kaynaklı gerçek araştırma","cf.kf3":"Her platform için ayrı metin","cf.kf4":"AI editör zayıf taslakları geri gönderir","cf.kf5":"Telegram'da tek dokunuşla onay","cf.kf6":"Yayınlar, sonra sonuçlardan öğrenir","cf.cap":"İçerik · 4 platform","cf.hp":"Telegram'a gönderilen tek bir fikir, dört platform için araştırılmış, kontrol edilmiş ve zamanlanmış gönderilere dönüşür; onayınızdan sonra yayınlanır.","b.open":"Sistemi aç","b.demo":"Demoyu dene","m.feat":"özellik","acc.kf1":"Fatura ve fişleri okur","acc.kf2":"Hesapları, KDV'yi, vergi numarasını ve IBAN'ı kontrol eder","acc.kf3":"IBAN'ı değişen faturaları bekletir","acc.kf4":"Google Sheets'te çift kayıtlı defter","acc.kf5":"Hatırlatmalar ve ödeme planları","acc.kf6":"Ay sonu kapanışı ve CFO raporu","acc.cap":"Finans · her para birimi, her KDV oranı","acc.hp":"Faturalar, giderler, satış faturaları, tahsilat, banka mutabakatı, ödeme planı ve ay sonu kapanışı; para biriminize, KDV oranınıza ve vergi kurallarınıza göre kurulur.","ci.kf1":"Günlük fiyat ve ürün takibi","ci.kf2":"Site ve işe alım değişikliklerini açıklar","ci.kf3":"3 saatte bir haber radarı","ci.kf4":"Rakip reklamlarının analizi","ci.kf5":"Şikayetleri fırsata çevirir","ci.kf6":"Haftalık raporlar ve battlecard'lar","ci.cap":"Araştırma · her gün","ci.hp":"Her gün tüm rakipleri izler: fiyatlar, ürünler, site ve işe alım değişiklikleri, haberler, reklamlar ve yorumlar. Her hafta strateji raporu gönderir.","h.r2.h":"n8n <em>otomasyonları<\/em>","h.r2.p":"Basit sohbet botları değil, üç eksiksiz sistem. Her biri her hafta saatlerce elle yapılan işi üstlenir, önemli kararları ise insana bırakır. Tüm aşamaları görmek ve demoyu denemek için birini açın.","h.note":"İşletme maliyetleri Aralık 2026 itibarıyla ABD doları cinsinden kaba tahminlerdir; hacme ve barındırmaya bağlıdır. Her sistemin sayfasında gereken tüm servisler listelenir.","h.c.h":"Aklınızda <em>bir proje mi var?<\/em>","h.c.p":"Reklam, otomasyon ya da Shorts. Bana yazın, neye ihtiyacınız olduğunu anlatın.","c.find":"Bana doğrudan yazın","c.copy":"Kopyala","c.foot1":"© 2026 Fuad Agalarov · AI video reklamlar, n8n otomasyonları, Shorts kurgusu","c.foot2":"Tüm video ve görseller AI ile üretildi. Konsept ve spec reklamlar müşteri işi değildir. Demolar örnek veriyle çalışır."}};
+
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+let LANG='en';const ONLANG=[];
+const tx=k=>{const d=I18N[LANG]||I18N.en;return (d[k]!=null?d[k]:I18N.en[k]||'').replace(/<[^>]+>/g,'')};
+
+/* lights up on scroll */
+const els=document.querySelectorAll('.rv,.steps,.cstage');
+if(!('IntersectionObserver' in window)||RM){els.forEach(e=>e.classList.add('in'));document.querySelectorAll('.steps li').forEach(li=>li.classList.add('lit'))}
+else{
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);
+  if(t.classList.contains('steps'))t.querySelectorAll('li').forEach((li,i)=>setTimeout(()=>li.classList.add('lit'),350+i*520));
+ }),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+ els.forEach(e=>io.observe(e));
+}
+
+/* nav changes tone over dark rooms */
+if('IntersectionObserver' in window){
+ const nav=$('nav'),dark=new Set();
+ const tio=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?dark.add(e.target):dark.delete(e.target));nav.classList.toggle('dark',dark.size>0)},{rootMargin:'-36px 0px -92% 0px'});
+ document.querySelectorAll('[data-tone="dark"]').forEach(s=>tio.observe(s));
+}
+
+/* buttons: magnetic pull + ripple */
+if(!RM){
+ document.querySelectorAll('.btn').forEach(b=>{
+  if(FINE){
+   b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left-r.width/2)*.16).toFixed(1)+'px');b.style.setProperty('--my',((e.clientY-r.top-r.height/2)*.32).toFixed(1)+'px')});
+   b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','0px');b.style.setProperty('--my','0px')});
+  }
+  b.addEventListener('pointerdown',e=>{const h=b.querySelector('.fx');if(!h)return;const r=h.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height)*2.2;s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;h.appendChild(s);setTimeout(()=>s.remove(),800)});
+ });
+}
+
+/* the contact light leans toward the pointer (desktop only) */
+if(FINE&&!RM&&$('cstage')){
+ const el=$('cstage');
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;el.style.setProperty('--lx',(.5+(x-.5)*.4).toFixed(3))});
+ el.addEventListener('pointerleave',()=>el.style.setProperty('--lx','.5'));
+}
+
+/* video: one at a time, with sound */
+const vids=[...document.querySelectorAll('.phone video')];
+document.querySelectorAll('.phone').forEach(ph=>{
+ const v=ph.querySelector('video'),b=ph.querySelector('.play');if(!v||!b)return;
+ const show=()=>b.classList.toggle('on',!v.paused);
+ b.addEventListener('click',()=>{
+  if(v.paused){vids.forEach(o=>{if(o!==v)o.pause()});v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}else v.pause();
+ });
+ v.addEventListener('click',()=>v.pause());
+ v.addEventListener('play',show);v.addEventListener('pause',show);v.addEventListener('ended',()=>{v.load();show()});
+});
+
+/* e-mail: the address is copied too, so the click still helps where no mail app opens */
+const toast=(()=>{let el,tm;return m=>{if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}
+ el.textContent=m;el.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>el.classList.remove('on'),3200)}})();
+const copyMail=a=>{const done=()=>toast(tx('c.copied')+': '+a);
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(a).then(done,done);else done()};
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-copy]');if(c){copyMail(c.getAttribute('data-copy'));return}
+ const a=e.target.closest('a[href^="mailto:"]');if(a)copyMail(a.getAttribute('href').slice(7).split('?')[0]);
+});
+
+/* language menu, as on the ad page; the choice is shared through localStorage 'fa-lang' */
+function setLang(l){
+ if(!I18N[l])l='en';LANG=l;const d=I18N[l];
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const v=d[el.dataset.i18n];if(v!=null)el.innerHTML=v});
+ document.querySelectorAll('[data-lang]').forEach(b=>{const on=b.dataset.lang===l;b.setAttribute('aria-current',on?'true':'false');if(on)$('langcur').textContent=b.textContent});
+ document.querySelectorAll('.rv').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in')});
+ ONLANG.forEach(f=>f(l));
+ try{localStorage.setItem('fa-lang',l)}catch(e){}
+}
+function initLang(){
+ let l='en';try{l=localStorage.getItem('fa-lang')||'en'}catch(e){}
+ const q=new URLSearchParams(location.search).get('lang');if(q)l=q;
+ const box=$('lang'),btn=box.querySelector('.lang-btn'),opts=[...box.querySelectorAll('[data-lang]')];
+ const open=o=>{box.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false')};
+ btn.addEventListener('click',()=>{const o=!box.classList.contains('open');open(o);if(o)(opts.find(b=>b.getAttribute('aria-current')==='true')||opts[0]).focus()});
+ opts.forEach((b,i)=>{b.addEventListener('click',()=>{setLang(b.dataset.lang);open(false);btn.focus()});
+  b.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();opts[(i+1)%opts.length].focus()}if(e.key==='ArrowUp'){e.preventDefault();opts[(i-1+opts.length)%opts.length].focus()}})});
+ document.addEventListener('click',e=>{if(!box.contains(e.target))open(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open')){open(false);btn.focus()}});
+ setLang(l);
+}
+
+/* ?ref=kings-loot → "Hi Kings Loot team", and the brand name in the e-mail subject */
+(()=>{const r=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();
+ if(!/^[a-z0-9][a-z0-9-]{1,39}$/.test(r))return;
+ const name=r.split('-').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
+ const pill=document.querySelector('.hero .status [data-i18n]');
+ const hi={en:'Hi '+name+' team, this page is for you',az:'Salam, '+name+' komandası, bu səhifə sizin üçündür',ru:'Здравствуйте, команда '+name+', эта страница для вас',tr:'Merhaba '+name+' ekibi, bu sayfa sizin için'};
+ if(pill)ONLANG.push(l=>{pill.textContent=hi[l]||hi.en});
+ const m=document.querySelector('.cstage a[href^="mailto:"]');
+ if(m)m.href=m.href.replace(/subject=[^&]*/,'subject='+encodeURIComponent('Work for '+name));
+})();
+
+/* visit log: one row per visit, video play and contact click, into Supabase (insert-only table), as on the ad page */
+const SB_URL='https://mnzvpswjeldihozzokpm.supabase.co',SB_KEY='sb_publishable_nR2o5i1oDP6xyXrQ2wKc6w_mIppUemk';
+const geo=(()=>{try{const c=sessionStorage.getItem('geo');if(c)return Promise.resolve(JSON.parse(c))}catch(e){}
+ return Promise.race([fetch('https://get.geojs.io/v1/ip/geo.json').then(r=>r.json()).then(d=>{const g={city:d.city||null,region:d.region||null,country:d.country||null,org:d.organization_name||null};
+  try{sessionStorage.setItem('geo',JSON.stringify(g))}catch(e){}return g}),new Promise(r=>setTimeout(()=>r({}),2500))]).catch(()=>({}))})();
+const track=(event,extra={})=>{
+ if(!SB_URL||!SB_KEY||!/github\.io$/.test(location.hostname))return;
+ const q=new URLSearchParams(location.search),ua=navigator.userAgent;
+ const row={event,ref:q.get('ref')||q.get('utm_source')||null,path:location.pathname,referrer:document.referrer||null,
+  device:/Mobi|Android|iPhone|iPad/.test(ua)?'mobile':'desktop',screen:screen.width+'x'+screen.height,...extra};
+ geo.then(g=>fetch(SB_URL+'/rest/v1/site_events',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({...row,...g})})).catch(()=>{});
+};
+track('visit');
+document.querySelectorAll('.phone video').forEach(v=>v.addEventListener('play',()=>{if(!v.dataset.logged){v.dataset.logged=1;track('play',{video:v.src.split('/').pop().replace('.mp4','')})}}));
+document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.addEventListener('click',()=>track('contact')));
+
+
+initLang();
+window.__lOK=true;
+</script>
+</body>
+</html>
