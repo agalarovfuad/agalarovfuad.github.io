@@ -442,6 +442,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
 }
 @media(prefers-reduced-transparency:reduce){.navin{background:var(--paper)}.nav.dark .navin{background:#17181B}}
+.alts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 12px;margin-top:18px;position:relative;z-index:2}
+.alts>.cap{color:var(--dim);margin-right:4px}
+.alts .btn.alt{margin-top:0;min-height:48px;padding:4px 4px 4px 18px;font-size:15px;gap:12px}
+.alts .btn.alt .ic{width:40px;height:40px;border-radius:8px}
 </style>
 </head>
 <body>
@@ -522,6 +526,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
    <span class="user">Fuad Agalarov</span>
    <span class="user-r" aria-hidden="true">Fuad Agalarov</span>
    <a class="btn light out main" href="mailto:agalarovfuad562@gmail.com?subject=Video%20ads%20for%20my%20brand"><span class="fx"></span><span data-i18n="ctc.btn">Contact us</span><span class="ic" aria-hidden="true"></span></a>
+   <p class="alts"><span class="cap" data-i18n="ctc.or">or</span><a class="btn ghost out alt" href="https://www.fiverr.com/fuadagalarov" target="_blank" rel="noopener" data-ch="fiverr"><span class="fx"></span><span data-i18n="ctc.fiverr">Message me on Fiverr</span><span class="ic" aria-hidden="true"></span></a></p>
   </div>
  </div>
  <footer><div class="wrap">
@@ -564,7 +569,7 @@ en:{
 "s3h":"You test and scale","s3p":"Delivered as ready-to-run 9:16 files in 3 days, with full usage rights for paid ads. Revisions included.",
 "ctc.h":"See it on your <em>own product</em> first.",
 "ctc.p":"Send me your product and I'll make a free 8 to 10 second test video. If you like it, we go from there.",
-"ctc.find":"Write to me directly","ctc.btn":"Contact us",
+"ctc.find":"Write to me directly","ctc.btn":"Contact us","ctc.or":"or","ctc.fiverr":"Message me on Fiverr",
 "foot.c":"© 2026 Fuad Agalarov · AI video ads for e-commerce brands",
 "foot.n":"All videos and images on this page were made with AI. Concept and spec ads are not client work.",
 "play":"Play","prev":"Previous ads","next":"Next ads","lang":"Language"
@@ -600,7 +605,7 @@ az:{
 "s3h":"Siz test edib böyüdürsünüz","s3p":"3 gün ərzində yayına hazır 9:16 fayllar, ödənişli reklam üçün tam istifadə hüququ ilə. Düzəlişlər daxildir.",
 "ctc.h":"Əvvəlcə <em>öz məhsulunuzda</em> görün.",
 "ctc.p":"Məhsulunuzu göndərin, sizə 8-10 saniyəlik pulsuz test video hazırlayım. Bəyənsəniz, davam edərik.",
-"ctc.find":"Mənə birbaşa yazın","ctc.btn":"Bizimlə əlaqə",
+"ctc.find":"Mənə birbaşa yazın","ctc.btn":"Bizimlə əlaqə","ctc.or":"və ya","ctc.fiverr":"Fiverr-də yazın",
 "foot.c":"© 2026 Fuad Agalarov · e-ticarət brendləri üçün AI video reklamlar",
 "foot.n":"Bu səhifədəki bütün video və şəkillər AI ilə hazırlanıb. Konsept və spec reklamlar müştəri sifarişi deyil.",
 "play":"Oynat","prev":"Əvvəlki reklamlar","next":"Növbəti reklamlar","lang":"Dil"
@@ -636,7 +641,7 @@ ru:{
 "s3h":"Вы тестируете и масштабируете","s3p":"Готовые к запуску файлы 9:16 через 3 дня, с полными правами на использование в платной рекламе. Правки включены.",
 "ctc.h":"Сначала посмотрите на <em>своём товаре.</em>",
 "ctc.p":"Пришлите товар, и я сделаю бесплатное тест-видео на 8-10 секунд. Если понравится, продолжим.",
-"ctc.find":"Напишите мне напрямую","ctc.btn":"Связаться с нами",
+"ctc.find":"Напишите мне напрямую","ctc.btn":"Связаться с нами","ctc.or":"или","ctc.fiverr":"Написать на Fiverr",
 "foot.c":"© 2026 Fuad Agalarov · AI-видеореклама для e-commerce брендов",
 "foot.n":"Все видео и изображения на этой странице созданы с помощью AI. Концепт- и спек-ролики не являются работами для клиентов.",
 "play":"Воспроизвести","prev":"Предыдущие ролики","next":"Следующие ролики","lang":"Язык"
@@ -672,7 +677,7 @@ tr:{
 "s3h":"Siz test edip büyütün","s3p":"3 gün içinde yayına hazır 9:16 dosyalar, ücretli reklamlar için tam kullanım haklarıyla. Revizyonlar dahil.",
 "ctc.h":"Önce <em>kendi ürününüzde</em> görün.",
 "ctc.p":"Ürününüzü gönderin, size 8-10 saniyelik ücretsiz bir test videosu hazırlayayım. Beğenirseniz oradan devam ederiz.",
-"ctc.find":"Bana doğrudan yazın","ctc.btn":"Bize ulaşın",
+"ctc.find":"Bana doğrudan yazın","ctc.btn":"Bize ulaşın","ctc.or":"veya","ctc.fiverr":"Fiverr'da yazın",
 "foot.c":"© 2026 Fuad Agalarov · e-ticaret markaları için AI video reklamlar",
 "foot.n":"Bu sayfadaki tüm video ve görseller AI ile üretildi. Konsept ve spec reklamlar müşteri işi değildir.",
 "play":"Oynat","prev":"Önceki reklamlar","next":"Sonraki reklamlar","lang":"Dil"
@@ -805,6 +810,9 @@ const track=(event,extra={})=>{
 track('visit');
 document.querySelectorAll('.phone video').forEach(v=>v.addEventListener('play',()=>{if(!v.dataset.logged){v.dataset.logged=1;track('play',{video:v.src.split('/').pop().replace('.mp4','')})}}));
 document.querySelector('.cstage .btn').addEventListener('click',()=>track('contact'));
+document.querySelectorAll('a[data-ch]').forEach(a=>a.addEventListener('click',()=>track('contact',{video:a.dataset.ch})));
+(()=>{const t0=Date.now();let sent=false;const leave=()=>{if(sent)return;sent=true;track('leave',{video:String(Math.round((Date.now()-t0)/1000))})};
+ addEventListener('pagehide',leave);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')leave()})})();
 window.__lOK=true;
 </script>
 <script>
